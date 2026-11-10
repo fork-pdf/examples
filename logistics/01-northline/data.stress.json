@@ -1,0 +1,41 @@
+{
+  "carrier": {
+    "name": "Northline Express",
+    "shortName": "Northline",
+    "mark": "N",
+    "tagline": "Domestic & international parcel network",
+    "website": "northline.example",
+    "support": "northline.example/help"
+  },
+  "shipFrom": {
+    "name": "Ardent Fulfilment",
+    "address1": "Unit 7, 42 Bermondsey Street",
+    "address2": "London",
+    "postcode": "SE1 3UD",
+    "country": "United Kingdom"
+  },
+  "shipTo": {
+    "name": "The Northumberland Facilities Management Partnership",
+    "company": "North East Estates Holdings Ltd",
+    "address1": "Unit 14, North East Logistics Park",
+    "address2": "Tyne Tunnel Trading Estate, Wallsend",
+    "postcode": "NE28 6UL",
+    "country": "United Kingdom",
+    "phone": "+44 191 555 0177"
+  },
+  "shipment": {
+    "date": "10 Nov 2026",
+    "service": "FREIGHT 48",
+    "network": "UK FREIGHT",
+    "weight": "18.6 kg",
+    "dimensions": "80 × 60 × 45 cm",
+    "parcel": "4 of 4",
+    "sortCode": "NCL-03",
+    "hub": "Newcastle Hub",
+    "orderRef": "ORD-2026-1187",
+    "reference": "Call before delivery · bays 4–6",
+    "instructions": "Call before delivery. Use bays 4-6 and ask for goods-in.",
+    "tracking": "NLX 9008 4471 2255",
+    "barcodeValue": "NLX900844712255"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "carrier": {
+    "name": "Northline Express",
+    "shortName": "Northline",
+    "mark": "N",
+    "tagline": "Domestic & international parcel network",
+    "website": "northline.example",
+    "support": "northline.example/help"
+  },
+  "shipFrom": {
+    "name": "Ardent Fulfilment",
+    "address1": "Unit 7, 42 Bermondsey Street",
+    "address2": "London",
+    "postcode": "SE1 3UD",
+    "country": "United Kingdom"
+  },
+  "shipTo": {
+    "name": "Priya Nair",
+    "company": "Halcyon Industrial Ltd",
+    "address1": "Halcyon Works, 14 River Road",
+    "address2": "Hunslet, Leeds",
+    "postcode": "LS10 1AB",
+    "country": "United Kingdom",
+    "phone": "+44 113 555 0190"
+  },
+  "shipment": {
+    "date": "10 Nov 2026",
+    "service": "MULTI-PARCEL",
+    "network": "UK FREIGHT",
+    "weight": "7.4 kg",
+    "dimensions": "60 × 40 × 30 cm",
+    "parcel": "2 of 3",
+    "sortCode": "LDS-12",
+    "hub": "Leeds Hub",
+    "orderRef": "ORD-2026-1186",
+    "reference": "Loading bay 3",
+    "instructions": "2 of 3 parcels. Deliver all parcels together.",
+    "tracking": "NLX 3312 8845 0076",
+    "barcodeValue": "NLX331288450076"
+  }
+}

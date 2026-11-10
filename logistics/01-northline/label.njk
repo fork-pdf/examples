@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Northline Express — a 100 × 150 mm shipping label rendered by the ForkPDF API.">
+  <title>Northline Express — {{ shipment.tracking }}</title>
+</head>
+<body>
+
+<div class="label" data-page="1" data-testid="label">
+  <header class="label-header">
+    <div class="carrier-brand">
+      <span class="carrier-mark" aria-hidden="true">{{ carrier.mark }}</span>
+      <div class="carrier-text">
+        <span class="carrier-name">{{ carrier.name }}</span>
+        <span class="carrier-tagline">{{ carrier.tagline }}</span>
+      </div>
+    </div>
+    <div class="service-block">
+      <span class="service-name">{{ shipment.service }}</span>
+      <strong class="service-network">{{ shipment.network }}</strong>
+      {% if shipment.customs %}<span class="customs">{{ shipment.customs }}</span>{% endif %}
+    </div>
+  </header>
+
+  <section class="barcode-block">
+    <div class="barcode-frame" data-label-id="barcode" data-label-type="barcode">
+      <img class="barcode" src="{{ barcode }}" alt="Code 128 barcode for tracking number {{ shipment.tracking }}" data-barcode-value="{{ shipment.barcodeValue }}">
+    </div>
+    <div class="tracking" data-label-id="tracking" data-label-type="text">
+      <span>Tracking</span>
+      <strong>{{ shipment.tracking }}</strong>
+    </div>
+  </section>
+
+  <section class="ship-to" data-label-id="ship-to" data-label-type="block">
+    <span class="block-label">Deliver to</span>
+    <p class="recipient">{{ shipTo.name }}</p>
+    {% if shipTo.company %}<p class="company">{{ shipTo.company }}</p>{% endif %}
+    <p class="address">{{ shipTo.address1 }}{% if shipTo.address2 %}<br>{{ shipTo.address2 }}{% endif %}</p>
+    <div class="postcode-line">
+      <span class="postcode" data-label-id="postcode" data-label-type="text">{{ shipTo.postcode }}</span>
+      <span class="country">{{ shipTo.country }}</span>
+    </div>
+    {% if shipTo.phone %}<p class="phone">{{ shipTo.phone }}</p>{% endif %}
+    <p class="instructions" data-label-id="instructions" data-label-type="text">
+      <span class="field-label">Delivery instructions</span>
+      {{ shipment.instructions }}
+    </p>
+  </section>
+
+  <section class="sort-block">
+    <div class="sort-main">
+      <span class="field-label">Sort</span>
+      <strong class="sort-code" data-label-id="sort-code" data-label-type="text">{{ shipment.sortCode }}</strong>
+    </div>
+    <div class="sort-hub">
+      <span class="field-label">Hub</span>
+      <strong>{{ shipment.hub }}</strong>
+    </div>
+  </section>
+
+  <section class="from-block" data-label-id="from" data-label-type="block">
+    <span class="field-label">From</span>
+    <p>
+      <strong>{{ shipFrom.name }}</strong><br>
+      {{ shipFrom.address1 }}, {{ shipFrom.address2 }} {{ shipFrom.postcode }}, {{ shipFrom.country }}
+    </p>
+    <p class="reference">{{ shipment.reference }}</p>
+  </section>
+
+  <section class="parcel-grid">
+    <div data-label-id="weight" data-label-type="text">
+      <span class="field-label">Weight</span>
+      <strong>{{ shipment.weight }}</strong>
+    </div>
+    <div data-label-id="dimensions" data-label-type="text">
+      <span class="field-label">Dimensions</span>
+      <strong>{{ shipment.dimensions }}</strong>
+    </div>
+    <div data-label-id="parcel-count" data-label-type="text">
+      <span class="field-label">Parcel</span>
+      <strong>{{ shipment.parcel }}</strong>
+    </div>
+    <div data-label-id="order-ref" data-label-type="text">
+      <span class="field-label">Order</span>
+      <strong>{{ shipment.orderRef }}</strong>
+    </div>
+  </section>
+
+  <footer class="label-footer">
+    <span>Handle with care</span>
+    <span class="arrows" aria-hidden="true">↑↑</span>
+    <span>{{ carrier.website }}</span>
+  </footer>
+</div>
+
+</body>
+</html>

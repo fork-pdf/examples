@@ -1,0 +1,417 @@
+{
+  "document": {
+    "number": "ARD-MSA-2026-014",
+    "type": "Master Services Agreement"
+  },
+  "sourcePdf": "ardent-msa.pdf",
+  "fieldMapPdf": "ardent-msa-fields.pdf",
+  "coordinateSystem": "top-left",
+  "pageSize": {
+    "width": 595.28,
+    "height": 841.94,
+    "unit": "pt"
+  },
+  "pageCount": 10,
+  "fields": [
+    {
+      "id": "provider-initials-p3",
+      "type": "initials",
+      "signer": "provider",
+      "label": "Ardent initials - page 3",
+      "required": true,
+      "page": 3,
+      "box": {
+        "x": 79.47,
+        "y": 782.01,
+        "width": 47.98,
+        "height": 6.75
+      },
+      "normalized": {
+        "x": 0.1335,
+        "y": 0.9288,
+        "width": 0.0806,
+        "height": 0.008
+      }
+    },
+    {
+      "id": "customer-initials-p3",
+      "type": "initials",
+      "signer": "customer",
+      "label": "Kestrel initials - page 3",
+      "required": true,
+      "page": 3,
+      "box": {
+        "x": 136.45,
+        "y": 782.01,
+        "width": 47.23,
+        "height": 6.75
+      },
+      "normalized": {
+        "x": 0.2292,
+        "y": 0.9288,
+        "width": 0.0793,
+        "height": 0.008
+      }
+    },
+    {
+      "id": "provider-initials-p4",
+      "type": "initials",
+      "signer": "provider",
+      "label": "Ardent initials - page 4",
+      "required": true,
+      "page": 4,
+      "box": {
+        "x": 79.47,
+        "y": 781.26,
+        "width": 47.98,
+        "height": 7.5
+      },
+      "normalized": {
+        "x": 0.1335,
+        "y": 0.9279,
+        "width": 0.0806,
+        "height": 0.0089
+      }
+    },
+    {
+      "id": "customer-initials-p4",
+      "type": "initials",
+      "signer": "customer",
+      "label": "Kestrel initials - page 4",
+      "required": true,
+      "page": 4,
+      "box": {
+        "x": 136.45,
+        "y": 781.26,
+        "width": 47.23,
+        "height": 7.5
+      },
+      "normalized": {
+        "x": 0.2292,
+        "y": 0.9279,
+        "width": 0.0793,
+        "height": 0.0089
+      }
+    },
+    {
+      "id": "provider-initials-p5",
+      "type": "initials",
+      "signer": "provider",
+      "label": "Ardent initials - page 5",
+      "required": true,
+      "page": 5,
+      "box": {
+        "x": 79.47,
+        "y": 781.26,
+        "width": 47.98,
+        "height": 6.75
+      },
+      "normalized": {
+        "x": 0.1335,
+        "y": 0.9279,
+        "width": 0.0806,
+        "height": 0.008
+      }
+    },
+    {
+      "id": "customer-initials-p5",
+      "type": "initials",
+      "signer": "customer",
+      "label": "Kestrel initials - page 5",
+      "required": true,
+      "page": 5,
+      "box": {
+        "x": 136.45,
+        "y": 781.26,
+        "width": 47.23,
+        "height": 6.75
+      },
+      "normalized": {
+        "x": 0.2292,
+        "y": 0.9279,
+        "width": 0.0793,
+        "height": 0.008
+      }
+    },
+    {
+      "id": "provider-initials-p6",
+      "type": "initials",
+      "signer": "provider",
+      "label": "Ardent initials - page 6",
+      "required": true,
+      "page": 6,
+      "box": {
+        "x": 79.47,
+        "y": 780.51,
+        "width": 47.98,
+        "height": 7.5
+      },
+      "normalized": {
+        "x": 0.1335,
+        "y": 0.927,
+        "width": 0.0806,
+        "height": 0.0089
+      }
+    },
+    {
+      "id": "customer-initials-p6",
+      "type": "initials",
+      "signer": "customer",
+      "label": "Kestrel initials - page 6",
+      "required": true,
+      "page": 6,
+      "box": {
+        "x": 136.45,
+        "y": 780.51,
+        "width": 47.23,
+        "height": 7.5
+      },
+      "normalized": {
+        "x": 0.2292,
+        "y": 0.927,
+        "width": 0.0793,
+        "height": 0.0089
+      }
+    },
+    {
+      "id": "provider-initials-p7",
+      "type": "initials",
+      "signer": "provider",
+      "label": "Ardent initials - page 7",
+      "required": true,
+      "page": 7,
+      "box": {
+        "x": 79.47,
+        "y": 780.51,
+        "width": 47.98,
+        "height": 6.75
+      },
+      "normalized": {
+        "x": 0.1335,
+        "y": 0.927,
+        "width": 0.0806,
+        "height": 0.008
+      }
+    },
+    {
+      "id": "customer-initials-p7",
+      "type": "initials",
+      "signer": "customer",
+      "label": "Kestrel initials - page 7",
+      "required": true,
+      "page": 7,
+      "box": {
+        "x": 136.45,
+        "y": 780.51,
+        "width": 47.23,
+        "height": 6.75
+      },
+      "normalized": {
+        "x": 0.2292,
+        "y": 0.927,
+        "width": 0.0793,
+        "height": 0.008
+      }
+    },
+    {
+      "id": "provider-signature",
+      "type": "signature",
+      "signer": "provider",
+      "label": "Signature - Ardent Systems Ltd",
+      "required": true,
+      "page": 8,
+      "box": {
+        "x": 47.98,
+        "y": 317.18,
+        "width": 233.16,
+        "height": 103.46
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.3767,
+        "width": 0.3917,
+        "height": 0.1229
+      }
+    },
+    {
+      "id": "customer-signature",
+      "type": "signature",
+      "signer": "customer",
+      "label": "Signature - Kestrel Labs Ltd",
+      "required": true,
+      "page": 8,
+      "box": {
+        "x": 314.13,
+        "y": 317.18,
+        "width": 233.16,
+        "height": 103.46
+      },
+      "normalized": {
+        "x": 0.5277,
+        "y": 0.3767,
+        "width": 0.3917,
+        "height": 0.1229
+      }
+    },
+    {
+      "id": "provider-date",
+      "type": "date",
+      "signer": "provider",
+      "label": "Date - Ardent Systems Ltd",
+      "required": true,
+      "page": 8,
+      "box": {
+        "x": 47.98,
+        "y": 485.12,
+        "width": 233.16,
+        "height": 20.99
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.5762,
+        "width": 0.3917,
+        "height": 0.0249
+      }
+    },
+    {
+      "id": "customer-date",
+      "type": "date",
+      "signer": "customer",
+      "label": "Date - Kestrel Labs Ltd",
+      "required": true,
+      "page": 8,
+      "box": {
+        "x": 314.13,
+        "y": 485.12,
+        "width": 233.16,
+        "height": 20.99
+      },
+      "normalized": {
+        "x": 0.5277,
+        "y": 0.5762,
+        "width": 0.3917,
+        "height": 0.0249
+      }
+    },
+    {
+      "id": "provider-initials-p8",
+      "type": "initials",
+      "signer": "provider",
+      "label": "Ardent initials - page 8",
+      "required": true,
+      "page": 8,
+      "box": {
+        "x": 79.47,
+        "y": 779.76,
+        "width": 47.98,
+        "height": 7.5
+      },
+      "normalized": {
+        "x": 0.1335,
+        "y": 0.9261,
+        "width": 0.0806,
+        "height": 0.0089
+      }
+    },
+    {
+      "id": "customer-initials-p8",
+      "type": "initials",
+      "signer": "customer",
+      "label": "Kestrel initials - page 8",
+      "required": true,
+      "page": 8,
+      "box": {
+        "x": 136.45,
+        "y": 779.76,
+        "width": 47.23,
+        "height": 7.5
+      },
+      "normalized": {
+        "x": 0.2292,
+        "y": 0.9261,
+        "width": 0.0793,
+        "height": 0.0089
+      }
+    },
+    {
+      "id": "provider-initials-p9",
+      "type": "initials",
+      "signer": "provider",
+      "label": "Ardent initials - page 9",
+      "required": true,
+      "page": 9,
+      "box": {
+        "x": 79.47,
+        "y": 779.76,
+        "width": 47.98,
+        "height": 6.75
+      },
+      "normalized": {
+        "x": 0.1335,
+        "y": 0.9261,
+        "width": 0.0806,
+        "height": 0.008
+      }
+    },
+    {
+      "id": "customer-initials-p9",
+      "type": "initials",
+      "signer": "customer",
+      "label": "Kestrel initials - page 9",
+      "required": true,
+      "page": 9,
+      "box": {
+        "x": 136.45,
+        "y": 779.76,
+        "width": 47.23,
+        "height": 6.75
+      },
+      "normalized": {
+        "x": 0.2292,
+        "y": 0.9261,
+        "width": 0.0793,
+        "height": 0.008
+      }
+    },
+    {
+      "id": "provider-initials-p10",
+      "type": "initials",
+      "signer": "provider",
+      "label": "Ardent initials - page 10",
+      "required": true,
+      "page": 10,
+      "box": {
+        "x": 79.47,
+        "y": 779.01,
+        "width": 47.98,
+        "height": 7.5
+      },
+      "normalized": {
+        "x": 0.1335,
+        "y": 0.9253,
+        "width": 0.0806,
+        "height": 0.0089
+      }
+    },
+    {
+      "id": "customer-initials-p10",
+      "type": "initials",
+      "signer": "customer",
+      "label": "Kestrel initials - page 10",
+      "required": true,
+      "page": 10,
+      "box": {
+        "x": 136.45,
+        "y": 779.01,
+        "width": 47.23,
+        "height": 7.5
+      },
+      "normalized": {
+        "x": 0.2292,
+        "y": 0.9253,
+        "width": 0.0793,
+        "height": 0.0089
+      }
+    }
+  ]
+}

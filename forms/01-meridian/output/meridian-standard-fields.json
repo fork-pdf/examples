@@ -1,0 +1,1331 @@
+{
+  "document": {
+    "number": "MER-SUP-2026-041",
+    "type": "Supplier Onboarding Form",
+    "version": "2.0"
+  },
+  "sourcePdf": "meridian-standard.pdf",
+  "coordinateSystem": "top-left",
+  "pageSize": {
+    "width": 595.28,
+    "height": 841.94,
+    "unit": "pt"
+  },
+  "pageCount": 4,
+  "fields": [
+    {
+      "id": "company_legal_name",
+      "type": "text",
+      "page": 1,
+      "required": true,
+      "box": {
+        "x": 47.98,
+        "y": 272.95,
+        "width": 499.31,
+        "height": 32.99
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.3242,
+        "width": 0.8388,
+        "height": 0.0392
+      }
+    },
+    {
+      "id": "company_trading_name",
+      "type": "text",
+      "page": 1,
+      "required": false,
+      "box": {
+        "x": 47.98,
+        "y": 314.18,
+        "width": 242.91,
+        "height": 32.24
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.3732,
+        "width": 0.4081,
+        "height": 0.0383
+      }
+    },
+    {
+      "id": "company_number",
+      "type": "text",
+      "page": 1,
+      "required": true,
+      "box": {
+        "x": 304.39,
+        "y": 314.18,
+        "width": 242.91,
+        "height": 32.24
+      },
+      "normalized": {
+        "x": 0.5113,
+        "y": 0.3732,
+        "width": 0.4081,
+        "height": 0.0383
+      }
+    },
+    {
+      "id": "company_country",
+      "type": "select",
+      "page": 1,
+      "required": true,
+      "box": {
+        "x": 47.98,
+        "y": 354.67,
+        "width": 242.91,
+        "height": 32.99
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.4213,
+        "width": 0.4081,
+        "height": 0.0392
+      }
+    },
+    {
+      "id": "incorporation_date",
+      "type": "date",
+      "page": 1,
+      "required": true,
+      "box": {
+        "x": 304.39,
+        "y": 354.67,
+        "width": 242.91,
+        "height": 32.99
+      },
+      "normalized": {
+        "x": 0.5113,
+        "y": 0.4213,
+        "width": 0.4081,
+        "height": 0.0392
+      }
+    },
+    {
+      "id": "company_website",
+      "type": "url",
+      "page": 1,
+      "required": false,
+      "box": {
+        "x": 47.98,
+        "y": 395.9,
+        "width": 242.91,
+        "height": 32.24
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.4702,
+        "width": 0.4081,
+        "height": 0.0383
+      }
+    },
+    {
+      "id": "company_industry",
+      "type": "text",
+      "page": 1,
+      "required": true,
+      "box": {
+        "x": 304.39,
+        "y": 395.9,
+        "width": 242.91,
+        "height": 32.24
+      },
+      "normalized": {
+        "x": 0.5113,
+        "y": 0.4702,
+        "width": 0.4081,
+        "height": 0.0383
+      }
+    },
+    {
+      "id": "addr_line1",
+      "type": "text",
+      "page": 1,
+      "required": true,
+      "box": {
+        "x": 47.98,
+        "y": 480.62,
+        "width": 499.31,
+        "height": 32.24
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.5708,
+        "width": 0.8388,
+        "height": 0.0383
+      }
+    },
+    {
+      "id": "addr_line2",
+      "type": "text",
+      "page": 1,
+      "required": false,
+      "box": {
+        "x": 47.98,
+        "y": 521.1,
+        "width": 499.31,
+        "height": 32.99
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.6189,
+        "width": 0.8388,
+        "height": 0.0392
+      }
+    },
+    {
+      "id": "addr_city",
+      "type": "text",
+      "page": 1,
+      "required": true,
+      "box": {
+        "x": 47.98,
+        "y": 562.34,
+        "width": 242.91,
+        "height": 32.24
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.6679,
+        "width": 0.4081,
+        "height": 0.0383
+      }
+    },
+    {
+      "id": "addr_postcode",
+      "type": "text",
+      "page": 1,
+      "required": true,
+      "box": {
+        "x": 304.39,
+        "y": 562.34,
+        "width": 242.91,
+        "height": 32.24
+      },
+      "normalized": {
+        "x": 0.5113,
+        "y": 0.6679,
+        "width": 0.4081,
+        "height": 0.0383
+      }
+    },
+    {
+      "id": "addr_country",
+      "type": "select",
+      "page": 1,
+      "required": true,
+      "box": {
+        "x": 47.98,
+        "y": 602.82,
+        "width": 499.31,
+        "height": 32.99
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.716,
+        "width": 0.8388,
+        "height": 0.0392
+      }
+    },
+    {
+      "id": "primary_name",
+      "type": "text",
+      "page": 1,
+      "required": true,
+      "box": {
+        "x": 47.98,
+        "y": 687.54,
+        "width": 242.91,
+        "height": 32.99
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.8166,
+        "width": 0.4081,
+        "height": 0.0392
+      }
+    },
+    {
+      "id": "primary_role",
+      "type": "text",
+      "page": 1,
+      "required": true,
+      "box": {
+        "x": 304.39,
+        "y": 687.54,
+        "width": 242.91,
+        "height": 32.99
+      },
+      "normalized": {
+        "x": 0.5113,
+        "y": 0.8166,
+        "width": 0.4081,
+        "height": 0.0392
+      }
+    },
+    {
+      "id": "primary_email",
+      "type": "email",
+      "page": 1,
+      "required": true,
+      "box": {
+        "x": 47.98,
+        "y": 728.78,
+        "width": 242.91,
+        "height": 32.24
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.8656,
+        "width": 0.4081,
+        "height": 0.0383
+      }
+    },
+    {
+      "id": "primary_phone",
+      "type": "tel",
+      "page": 1,
+      "required": true,
+      "box": {
+        "x": 304.39,
+        "y": 728.78,
+        "width": 242.91,
+        "height": 32.24
+      },
+      "normalized": {
+        "x": 0.5113,
+        "y": 0.8656,
+        "width": 0.4081,
+        "height": 0.0383
+      }
+    },
+    {
+      "id": "vat_number",
+      "type": "text",
+      "page": 2,
+      "required": false,
+      "box": {
+        "x": 47.98,
+        "y": 145.49,
+        "width": 242.91,
+        "height": 32.99
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.1728,
+        "width": 0.4081,
+        "height": 0.0392
+      }
+    },
+    {
+      "id": "tax_id",
+      "type": "text",
+      "page": 2,
+      "required": false,
+      "box": {
+        "x": 304.39,
+        "y": 145.49,
+        "width": 242.91,
+        "height": 32.99
+      },
+      "normalized": {
+        "x": 0.5113,
+        "y": 0.1728,
+        "width": 0.4081,
+        "height": 0.0392
+      }
+    },
+    {
+      "id": "tax_country",
+      "type": "select",
+      "page": 2,
+      "required": true,
+      "box": {
+        "x": 47.98,
+        "y": 186.73,
+        "width": 242.91,
+        "height": 32.24
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.2218,
+        "width": 0.4081,
+        "height": 0.0383
+      }
+    },
+    {
+      "id": "currency",
+      "type": "select",
+      "page": 2,
+      "required": true,
+      "box": {
+        "x": 304.39,
+        "y": 186.73,
+        "width": 242.91,
+        "height": 32.24
+      },
+      "normalized": {
+        "x": 0.5113,
+        "y": 0.2218,
+        "width": 0.4081,
+        "height": 0.0383
+      }
+    },
+    {
+      "id": "bank_account_name",
+      "type": "text",
+      "page": 2,
+      "required": true,
+      "box": {
+        "x": 47.98,
+        "y": 270.7,
+        "width": 499.31,
+        "height": 32.99
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.3215,
+        "width": 0.8388,
+        "height": 0.0392
+      }
+    },
+    {
+      "id": "bank_name",
+      "type": "text",
+      "page": 2,
+      "required": true,
+      "box": {
+        "x": 47.98,
+        "y": 311.93,
+        "width": 499.31,
+        "height": 32.99
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.3705,
+        "width": 0.8388,
+        "height": 0.0392
+      }
+    },
+    {
+      "id": "bank_account_number",
+      "type": "text",
+      "page": 2,
+      "required": true,
+      "box": {
+        "x": 47.98,
+        "y": 353.17,
+        "width": 242.91,
+        "height": 32.24
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.4195,
+        "width": 0.4081,
+        "height": 0.0383
+      }
+    },
+    {
+      "id": "bank_sort_code",
+      "type": "text",
+      "page": 2,
+      "required": false,
+      "box": {
+        "x": 304.39,
+        "y": 353.17,
+        "width": 242.91,
+        "height": 32.24
+      },
+      "normalized": {
+        "x": 0.5113,
+        "y": 0.4195,
+        "width": 0.4081,
+        "height": 0.0383
+      }
+    },
+    {
+      "id": "bank_iban",
+      "type": "text",
+      "page": 2,
+      "required": true,
+      "box": {
+        "x": 47.98,
+        "y": 393.65,
+        "width": 499.31,
+        "height": 32.99
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.4676,
+        "width": 0.8388,
+        "height": 0.0392
+      }
+    },
+    {
+      "id": "bank_swift",
+      "type": "text",
+      "page": 2,
+      "required": true,
+      "box": {
+        "x": 47.98,
+        "y": 434.89,
+        "width": 242.91,
+        "height": 32.24
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.5165,
+        "width": 0.4081,
+        "height": 0.0383
+      }
+    },
+    {
+      "id": "billing_name",
+      "type": "text",
+      "page": 2,
+      "required": true,
+      "box": {
+        "x": 47.98,
+        "y": 562.34,
+        "width": 242.91,
+        "height": 32.24
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.6679,
+        "width": 0.4081,
+        "height": 0.0383
+      }
+    },
+    {
+      "id": "billing_role",
+      "type": "text",
+      "page": 2,
+      "required": true,
+      "box": {
+        "x": 304.39,
+        "y": 562.34,
+        "width": 242.91,
+        "height": 32.24
+      },
+      "normalized": {
+        "x": 0.5113,
+        "y": 0.6679,
+        "width": 0.4081,
+        "height": 0.0383
+      }
+    },
+    {
+      "id": "billing_email",
+      "type": "email",
+      "page": 2,
+      "required": true,
+      "box": {
+        "x": 47.98,
+        "y": 602.82,
+        "width": 242.91,
+        "height": 32.99
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.716,
+        "width": 0.4081,
+        "height": 0.0392
+      }
+    },
+    {
+      "id": "billing_phone",
+      "type": "tel",
+      "page": 2,
+      "required": false,
+      "box": {
+        "x": 304.39,
+        "y": 602.82,
+        "width": 242.91,
+        "height": 32.99
+      },
+      "normalized": {
+        "x": 0.5113,
+        "y": 0.716,
+        "width": 0.4081,
+        "height": 0.0392
+      }
+    },
+    {
+      "id": "po_required",
+      "type": "select",
+      "page": 2,
+      "required": true,
+      "box": {
+        "x": 47.98,
+        "y": 644.06,
+        "width": 499.31,
+        "height": 32.99
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.765,
+        "width": 0.8388,
+        "height": 0.0392
+      }
+    },
+    {
+      "id": "ownership_1_name",
+      "type": "text",
+      "page": 3,
+      "required": false,
+      "box": {
+        "x": 47.98,
+        "y": 160.49,
+        "width": 149.19,
+        "height": 20.99
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.1906,
+        "width": 0.2506,
+        "height": 0.0249
+      }
+    },
+    {
+      "id": "ownership_1_role",
+      "type": "text",
+      "page": 3,
+      "required": false,
+      "box": {
+        "x": 202.42,
+        "y": 160.49,
+        "width": 114.71,
+        "height": 20.99
+      },
+      "normalized": {
+        "x": 0.34,
+        "y": 0.1906,
+        "width": 0.1927,
+        "height": 0.0249
+      }
+    },
+    {
+      "id": "ownership_1_percent",
+      "type": "text",
+      "page": 3,
+      "required": false,
+      "box": {
+        "x": 322.38,
+        "y": 160.49,
+        "width": 74.22,
+        "height": 20.99
+      },
+      "normalized": {
+        "x": 0.5416,
+        "y": 0.1906,
+        "width": 0.1247,
+        "height": 0.0249
+      }
+    },
+    {
+      "id": "ownership_1_country",
+      "type": "text",
+      "page": 3,
+      "required": false,
+      "box": {
+        "x": 401.85,
+        "y": 160.49,
+        "width": 145.45,
+        "height": 20.99
+      },
+      "normalized": {
+        "x": 0.6751,
+        "y": 0.1906,
+        "width": 0.2443,
+        "height": 0.0249
+      }
+    },
+    {
+      "id": "ownership_2_name",
+      "type": "text",
+      "page": 3,
+      "required": false,
+      "box": {
+        "x": 47.98,
+        "y": 191.98,
+        "width": 149.19,
+        "height": 20.99
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.228,
+        "width": 0.2506,
+        "height": 0.0249
+      }
+    },
+    {
+      "id": "ownership_2_role",
+      "type": "text",
+      "page": 3,
+      "required": false,
+      "box": {
+        "x": 202.42,
+        "y": 191.98,
+        "width": 114.71,
+        "height": 20.99
+      },
+      "normalized": {
+        "x": 0.34,
+        "y": 0.228,
+        "width": 0.1927,
+        "height": 0.0249
+      }
+    },
+    {
+      "id": "ownership_2_percent",
+      "type": "text",
+      "page": 3,
+      "required": false,
+      "box": {
+        "x": 322.38,
+        "y": 191.98,
+        "width": 74.22,
+        "height": 20.99
+      },
+      "normalized": {
+        "x": 0.5416,
+        "y": 0.228,
+        "width": 0.1247,
+        "height": 0.0249
+      }
+    },
+    {
+      "id": "ownership_2_country",
+      "type": "text",
+      "page": 3,
+      "required": false,
+      "box": {
+        "x": 401.85,
+        "y": 191.98,
+        "width": 145.45,
+        "height": 20.99
+      },
+      "normalized": {
+        "x": 0.6751,
+        "y": 0.228,
+        "width": 0.2443,
+        "height": 0.0249
+      }
+    },
+    {
+      "id": "ownership_3_name",
+      "type": "text",
+      "page": 3,
+      "required": false,
+      "box": {
+        "x": 47.98,
+        "y": 223.46,
+        "width": 149.19,
+        "height": 20.99
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.2654,
+        "width": 0.2506,
+        "height": 0.0249
+      }
+    },
+    {
+      "id": "ownership_3_role",
+      "type": "text",
+      "page": 3,
+      "required": false,
+      "box": {
+        "x": 202.42,
+        "y": 223.46,
+        "width": 114.71,
+        "height": 20.99
+      },
+      "normalized": {
+        "x": 0.34,
+        "y": 0.2654,
+        "width": 0.1927,
+        "height": 0.0249
+      }
+    },
+    {
+      "id": "ownership_3_percent",
+      "type": "text",
+      "page": 3,
+      "required": false,
+      "box": {
+        "x": 322.38,
+        "y": 223.46,
+        "width": 74.22,
+        "height": 20.99
+      },
+      "normalized": {
+        "x": 0.5416,
+        "y": 0.2654,
+        "width": 0.1247,
+        "height": 0.0249
+      }
+    },
+    {
+      "id": "ownership_3_country",
+      "type": "text",
+      "page": 3,
+      "required": false,
+      "box": {
+        "x": 401.85,
+        "y": 223.46,
+        "width": 145.45,
+        "height": 20.99
+      },
+      "normalized": {
+        "x": 0.6751,
+        "y": 0.2654,
+        "width": 0.2443,
+        "height": 0.0249
+      }
+    },
+    {
+      "id": "ownership_4_name",
+      "type": "text",
+      "page": 3,
+      "required": false,
+      "box": {
+        "x": 47.98,
+        "y": 254.95,
+        "width": 149.19,
+        "height": 20.99
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.3028,
+        "width": 0.2506,
+        "height": 0.0249
+      }
+    },
+    {
+      "id": "ownership_4_role",
+      "type": "text",
+      "page": 3,
+      "required": false,
+      "box": {
+        "x": 202.42,
+        "y": 254.95,
+        "width": 114.71,
+        "height": 20.99
+      },
+      "normalized": {
+        "x": 0.34,
+        "y": 0.3028,
+        "width": 0.1927,
+        "height": 0.0249
+      }
+    },
+    {
+      "id": "ownership_4_percent",
+      "type": "text",
+      "page": 3,
+      "required": false,
+      "box": {
+        "x": 322.38,
+        "y": 254.95,
+        "width": 74.22,
+        "height": 20.99
+      },
+      "normalized": {
+        "x": 0.5416,
+        "y": 0.3028,
+        "width": 0.1247,
+        "height": 0.0249
+      }
+    },
+    {
+      "id": "ownership_4_country",
+      "type": "text",
+      "page": 3,
+      "required": false,
+      "box": {
+        "x": 401.85,
+        "y": 254.95,
+        "width": 145.45,
+        "height": 20.99
+      },
+      "normalized": {
+        "x": 0.6751,
+        "y": 0.3028,
+        "width": 0.2443,
+        "height": 0.0249
+      }
+    },
+    {
+      "id": "insurance_pi",
+      "type": "text",
+      "page": 3,
+      "required": true,
+      "box": {
+        "x": 47.98,
+        "y": 333.67,
+        "width": 242.91,
+        "height": 32.24
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.3963,
+        "width": 0.4081,
+        "height": 0.0383
+      }
+    },
+    {
+      "id": "insurance_public",
+      "type": "text",
+      "page": 3,
+      "required": true,
+      "box": {
+        "x": 304.39,
+        "y": 333.67,
+        "width": 242.91,
+        "height": 32.24
+      },
+      "normalized": {
+        "x": 0.5113,
+        "y": 0.3963,
+        "width": 0.4081,
+        "height": 0.0383
+      }
+    },
+    {
+      "id": "insurance_employers",
+      "type": "text",
+      "page": 3,
+      "required": false,
+      "box": {
+        "x": 47.98,
+        "y": 374.16,
+        "width": 242.91,
+        "height": 32.99
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.4444,
+        "width": 0.4081,
+        "height": 0.0392
+      }
+    },
+    {
+      "id": "insurance_insurer",
+      "type": "text",
+      "page": 3,
+      "required": true,
+      "box": {
+        "x": 304.39,
+        "y": 374.16,
+        "width": 242.91,
+        "height": 32.99
+      },
+      "normalized": {
+        "x": 0.5113,
+        "y": 0.4444,
+        "width": 0.4081,
+        "height": 0.0392
+      }
+    },
+    {
+      "id": "insurance_expiry",
+      "type": "date",
+      "page": 3,
+      "required": true,
+      "box": {
+        "x": 47.98,
+        "y": 415.39,
+        "width": 499.31,
+        "height": 32.99
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.4934,
+        "width": 0.8388,
+        "height": 0.0392
+      }
+    },
+    {
+      "id": "cert_iso27001",
+      "type": "checkbox",
+      "page": 3,
+      "required": false,
+      "box": {
+        "x": 47.98,
+        "y": 500.11,
+        "width": 245.91,
+        "height": 24.74
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.594,
+        "width": 0.4131,
+        "height": 0.0294
+      }
+    },
+    {
+      "id": "cert_iso9001",
+      "type": "checkbox",
+      "page": 3,
+      "required": false,
+      "box": {
+        "x": 301.39,
+        "y": 500.11,
+        "width": 245.91,
+        "height": 24.74
+      },
+      "normalized": {
+        "x": 0.5063,
+        "y": 0.594,
+        "width": 0.4131,
+        "height": 0.0294
+      }
+    },
+    {
+      "id": "cert_cyber",
+      "type": "checkbox",
+      "page": 3,
+      "required": false,
+      "box": {
+        "x": 47.98,
+        "y": 530.85,
+        "width": 245.91,
+        "height": 24.74
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.6305,
+        "width": 0.4131,
+        "height": 0.0294
+      }
+    },
+    {
+      "id": "cert_modern_slavery",
+      "type": "checkbox",
+      "page": 3,
+      "required": false,
+      "box": {
+        "x": 301.39,
+        "y": 530.85,
+        "width": 245.91,
+        "height": 24.74
+      },
+      "normalized": {
+        "x": 0.5063,
+        "y": 0.6305,
+        "width": 0.4131,
+        "height": 0.0294
+      }
+    },
+    {
+      "id": "cert_dpa",
+      "type": "checkbox",
+      "page": 3,
+      "required": false,
+      "box": {
+        "x": 47.98,
+        "y": 561.59,
+        "width": 245.91,
+        "height": 23.99
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.667,
+        "width": 0.4131,
+        "height": 0.0285
+      }
+    },
+    {
+      "id": "attachment_incorporation",
+      "type": "checkbox",
+      "page": 3,
+      "required": false,
+      "box": {
+        "x": 47.98,
+        "y": 638.06,
+        "width": 245.91,
+        "height": 24.74
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.7578,
+        "width": 0.4131,
+        "height": 0.0294
+      }
+    },
+    {
+      "id": "attachment_insurance",
+      "type": "checkbox",
+      "page": 3,
+      "required": false,
+      "box": {
+        "x": 301.39,
+        "y": 638.06,
+        "width": 245.91,
+        "height": 24.74
+      },
+      "normalized": {
+        "x": 0.5063,
+        "y": 0.7578,
+        "width": 0.4131,
+        "height": 0.0294
+      }
+    },
+    {
+      "id": "attachment_iso",
+      "type": "checkbox",
+      "page": 3,
+      "required": false,
+      "box": {
+        "x": 47.98,
+        "y": 668.8,
+        "width": 245.91,
+        "height": 23.99
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.7944,
+        "width": 0.4131,
+        "height": 0.0285
+      }
+    },
+    {
+      "id": "attachment_modern_slavery",
+      "type": "checkbox",
+      "page": 3,
+      "required": false,
+      "box": {
+        "x": 301.39,
+        "y": 668.8,
+        "width": 245.91,
+        "height": 23.99
+      },
+      "normalized": {
+        "x": 0.5063,
+        "y": 0.7944,
+        "width": 0.4131,
+        "height": 0.0285
+      }
+    },
+    {
+      "id": "attachment_bank_letter",
+      "type": "checkbox",
+      "page": 3,
+      "required": false,
+      "box": {
+        "x": 47.98,
+        "y": 698.79,
+        "width": 245.91,
+        "height": 24.74
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.83,
+        "width": 0.4131,
+        "height": 0.0294
+      }
+    },
+    {
+      "id": "compliance_sanctions",
+      "type": "checkbox",
+      "page": 4,
+      "required": true,
+      "box": {
+        "x": 47.98,
+        "y": 144.74,
+        "width": 245.91,
+        "height": 24.74
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.1719,
+        "width": 0.4131,
+        "height": 0.0294
+      }
+    },
+    {
+      "id": "compliance_anti_bribery",
+      "type": "checkbox",
+      "page": 4,
+      "required": true,
+      "box": {
+        "x": 301.39,
+        "y": 144.74,
+        "width": 245.91,
+        "height": 24.74
+      },
+      "normalized": {
+        "x": 0.5063,
+        "y": 0.1719,
+        "width": 0.4131,
+        "height": 0.0294
+      }
+    },
+    {
+      "id": "compliance_conflict",
+      "type": "checkbox",
+      "page": 4,
+      "required": true,
+      "box": {
+        "x": 47.98,
+        "y": 175.48,
+        "width": 245.91,
+        "height": 24.74
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.2084,
+        "width": 0.4131,
+        "height": 0.0294
+      }
+    },
+    {
+      "id": "compliance_data_protection",
+      "type": "checkbox",
+      "page": 4,
+      "required": true,
+      "box": {
+        "x": 301.39,
+        "y": 175.48,
+        "width": 245.91,
+        "height": 24.74
+      },
+      "normalized": {
+        "x": 0.5063,
+        "y": 0.2084,
+        "width": 0.4131,
+        "height": 0.0294
+      }
+    },
+    {
+      "id": "supplier_notes",
+      "type": "textarea",
+      "page": 4,
+      "required": false,
+      "box": {
+        "x": 47.98,
+        "y": 251.95,
+        "width": 499.31,
+        "height": 80.22
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.2992,
+        "width": 0.8388,
+        "height": 0.0953
+      }
+    },
+    {
+      "id": "signatory_name",
+      "type": "text",
+      "page": 4,
+      "required": true,
+      "box": {
+        "x": 47.98,
+        "y": 384.65,
+        "width": 242.91,
+        "height": 32.24
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.4569,
+        "width": 0.4081,
+        "height": 0.0383
+      }
+    },
+    {
+      "id": "signatory_title",
+      "type": "text",
+      "page": 4,
+      "required": true,
+      "box": {
+        "x": 304.39,
+        "y": 384.65,
+        "width": 242.91,
+        "height": 32.24
+      },
+      "normalized": {
+        "x": 0.5113,
+        "y": 0.4569,
+        "width": 0.4081,
+        "height": 0.0383
+      }
+    },
+    {
+      "id": "signatory_email",
+      "type": "email",
+      "page": 4,
+      "required": true,
+      "box": {
+        "x": 47.98,
+        "y": 425.14,
+        "width": 242.91,
+        "height": 32.99
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.505,
+        "width": 0.4081,
+        "height": 0.0392
+      }
+    },
+    {
+      "id": "signatory_date",
+      "type": "date",
+      "page": 4,
+      "required": true,
+      "box": {
+        "x": 304.39,
+        "y": 425.14,
+        "width": 242.91,
+        "height": 32.99
+      },
+      "normalized": {
+        "x": 0.5113,
+        "y": 0.505,
+        "width": 0.4081,
+        "height": 0.0392
+      }
+    },
+    {
+      "id": "authorised_signature",
+      "type": "signature",
+      "page": 4,
+      "required": true,
+      "box": {
+        "x": 47.98,
+        "y": 462.63,
+        "width": 251.91,
+        "height": 65.98
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.5495,
+        "width": 0.4232,
+        "height": 0.0784
+      }
+    },
+    {
+      "id": "consent_declaration",
+      "type": "checkbox",
+      "page": 4,
+      "required": true,
+      "box": {
+        "x": 47.98,
+        "y": 545.09,
+        "width": 499.31,
+        "height": 24.74
+      },
+      "normalized": {
+        "x": 0.0806,
+        "y": 0.6474,
+        "width": 0.8388,
+        "height": 0.0294
+      }
+    }
+  ]
+}

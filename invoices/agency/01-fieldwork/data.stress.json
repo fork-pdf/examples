@@ -1,0 +1,189 @@
+{
+  "agency": {
+    "name": "Fieldwork",
+    "tagline": "Brand, product & campaigns",
+    "email": "hello@fieldwork.studio",
+    "website": "fieldwork.studio",
+    "vat": "VAT GB 987 6543 21"
+  },
+  "client": {
+    "name": "Northline Coffee",
+    "address": [
+      "Unit 4, 18 Bethnal Green Road",
+      "London E1 6GY"
+    ],
+    "email": "finance@northline.coffee"
+  },
+  "invoice": {
+    "number": "FW-2026-041",
+    "issued": "10 Nov 2026",
+    "due": "10 Dec 2026"
+  },
+  "retainer": {
+    "label": "Monthly retainer",
+    "period": "October 2026",
+    "includedHours": 80,
+    "fee": "£12,000.00",
+    "feeValue": 12000
+  },
+  "project": {
+    "name": "Northline — retail launch",
+    "po": "PO-88421",
+    "description": "Ongoing brand, digital and campaign support for the autumn retail launch across UK and EU markets, including packaging, campaign production, retail partner toolkits, motion, photography and launch-week support."
+  },
+  "payment": {
+    "method": "Bank transfer",
+    "accountName": "Fieldwork Studio Ltd",
+    "sortCode": "20-45-67",
+    "accountNumber": "87654321",
+    "iban": "GB12 NWBK 6016 1331 9268 19",
+    "reference": "FW-2026-041"
+  },
+  "notes": "Payment due within 30 days. Retainer hours are valid for the billing period shown.",
+  "tax": {
+    "label": "VAT 20%",
+    "rate": 0.2
+  },
+  "entries": [
+    {
+      "date": "02 Oct",
+      "team": "Strategy",
+      "description": "Retainer kickoff and October workstream planning",
+      "detail": "Discovery workshop, stakeholder interviews, category audit and a full workstream plan for the month. The engagement also covers category benchmarking, messaging tests and a launch narrative.",
+      "hours": 5,
+      "rate": "£150.00",
+      "amount": "£750.00",
+      "amountValue": 750
+    },
+    {
+      "date": "04 Oct",
+      "team": "Design",
+      "description": "Campaign art direction",
+      "detail": "Concept routes, casting, location scouting, reference boards and art direction for the retail launch shoot. The programme includes pre-production, casting, wardrobe, set builds and a two-day shoot.",
+      "hours": 8,
+      "rate": "£180.00",
+      "amount": "£1,440.00",
+      "amountValue": 1440
+    },
+    {
+      "date": "08 Oct",
+      "team": "Design",
+      "description": "Packaging system",
+      "detail": "Retail packaging, labels, production-ready artwork and print checks across the launch range. The system covers cartons, labels, inserts and retail-ready production files.",
+      "hours": 8,
+      "rate": "£180.00",
+      "amount": "£1,440.00",
+      "amountValue": 1440
+    },
+    {
+      "date": "11 Oct",
+      "team": "Build",
+      "description": "Landing page build",
+      "detail": "Responsive landing page, CMS setup, analytics and a reusable component library. The build includes CMS templates, analytics, SEO basics and accessibility checks.",
+      "hours": 9,
+      "rate": "£170.00",
+      "amount": "£1,530.00",
+      "amountValue": 1530
+    },
+    {
+      "date": "15 Oct",
+      "team": "Build",
+      "description": "Retail microsite QA",
+      "detail": "Cross-browser QA, accessibility pass, performance checks and handover notes. QA covers desktop, tablet, mobile, keyboard navigation and screen-reader checks.",
+      "hours": 7,
+      "rate": "£170.00",
+      "amount": "£1,190.00",
+      "amountValue": 1190
+    },
+    {
+      "date": "18 Oct",
+      "team": "Production",
+      "description": "Launch asset production",
+      "detail": "Retouching, resizing, final asset delivery and retail partner handoff. Assets include paid social, organic social, retail and partner formats.",
+      "hours": 10,
+      "rate": "£140.00",
+      "amount": "£1,400.00",
+      "amountValue": 1400
+    },
+    {
+      "date": "22 Oct",
+      "team": "Strategy",
+      "description": "Stakeholder review",
+      "detail": "Review session, feedback consolidation and November planning. The session covers feedback, decisions and the next-phase brief.",
+      "hours": 6,
+      "rate": "£150.00",
+      "amount": "£900.00",
+      "amountValue": 900
+    },
+    {
+      "date": "24 Oct",
+      "team": "Strategy",
+      "description": "November workstream planning",
+      "detail": "Priorities, milestones, stakeholder reviews and campaign calendar. The plan covers milestones, owners, dependencies and review dates.",
+      "hours": 6,
+      "rate": "£150.00",
+      "amount": "£900.00",
+      "amountValue": 900
+    },
+    {
+      "date": "26 Oct",
+      "team": "Design",
+      "description": "Social campaign templates",
+      "detail": "Paid and organic templates, stories, reels and launch-week scheduling.",
+      "hours": 6,
+      "rate": "£180.00",
+      "amount": "£1,080.00",
+      "amountValue": 1080
+    },
+    {
+      "date": "28 Oct",
+      "team": "Build",
+      "description": "CMS component library",
+      "detail": "Reusable components, documentation and editor handover.",
+      "hours": 5,
+      "rate": "£170.00",
+      "amount": "£850.00",
+      "amountValue": 850
+    },
+    {
+      "date": "30 Oct",
+      "team": "Production",
+      "description": "Retail POS assets",
+      "detail": "Print-ready point-of-sale, signage and partner artwork.",
+      "hours": 9,
+      "rate": "£140.00",
+      "amount": "£1,260.00",
+      "amountValue": 1260
+    },
+    {
+      "date": "01 Nov",
+      "team": "Strategy",
+      "description": "November planning",
+      "detail": "Campaign calendar, workstream priorities and measurement plan.",
+      "hours": 6,
+      "rate": "£150.00",
+      "amount": "£900.00",
+      "amountValue": 900
+    },
+    {
+      "date": "03 Nov",
+      "team": "Design",
+      "description": "Campaign toolkit",
+      "detail": "Social, email, retail and partner templates.",
+      "hours": 8,
+      "rate": "£180.00",
+      "amount": "£1,440.00",
+      "amountValue": 1440
+    },
+    {
+      "date": "05 Nov",
+      "team": "Design",
+      "description": "Packaging production",
+      "detail": "Final artwork, print checks and production files.",
+      "hours": 6,
+      "rate": "£180.00",
+      "amount": "£1,080.00",
+      "amountValue": 1080
+    }
+  ]
+}

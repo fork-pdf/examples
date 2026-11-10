@@ -1,0 +1,382 @@
+{
+  "company": {
+    "name": "Aurora Grid plc",
+    "shortName": "Aurora Grid",
+    "mark": "A",
+    "tagline": "Powering the transition",
+    "website": "auroragrid.example",
+    "email": "investors@auroragrid.example",
+    "registered": "Registered in England and Wales · No. 10488217"
+  },
+  "document": {
+    "title": "Quarterly Board Report",
+    "shortTitle": "Q3 2026 Board Report",
+    "reference": "AUR-BRD-2026-Q3",
+    "year": "2026",
+    "period": "Q3 2026",
+    "published": "28 October 2026",
+    "status": {
+      "label": "Board draft",
+      "key": "draft"
+    },
+    "classification": "Confidential",
+    "framework": "Management accounts",
+    "auditor": "Morrow & Finch LLP",
+    "pageCount": 10
+  },
+  "sections": [
+    {
+      "id": "executive",
+      "title": "Executive summary",
+      "page": 3
+    },
+    {
+      "id": "financial",
+      "title": "Financial performance",
+      "page": 4
+    },
+    {
+      "id": "margin",
+      "title": "Margin and cost",
+      "page": 5
+    },
+    {
+      "id": "segments",
+      "title": "Segment performance",
+      "page": 6
+    },
+    {
+      "id": "operations",
+      "title": "Operational review",
+      "page": 7
+    },
+    {
+      "id": "risk",
+      "title": "Risk and governance",
+      "page": 8
+    },
+    {
+      "id": "outlook",
+      "title": "Outlook",
+      "page": 9
+    },
+    {
+      "id": "appendix",
+      "title": "Appendix",
+      "page": 10
+    }
+  ],
+  "report": {
+    "headline": "Momentum through the third quarter.",
+    "intro": "Aurora Grid connects generation, networks, and customers across the UK and Northern Europe. This review sets out the year’s financial performance, operational progress, and the investment plan behind our next phase of growth.",
+    "coverStats": [
+      {
+        "label": "Q3 revenue",
+        "value": "£188m"
+      },
+      {
+        "label": "Adjusted EBITDA",
+        "value": "£41m"
+      },
+      {
+        "label": "EBITDA margin",
+        "value": "22.0%"
+      },
+      {
+        "label": "Net debt / EBITDA",
+        "value": "2.3x"
+      }
+    ],
+    "kpis": [
+      {
+        "label": "Q3 revenue",
+        "value": "£188m",
+        "change": "+10.7%",
+        "note": "vs Q2 2026"
+      },
+      {
+        "label": "Adjusted EBITDA",
+        "value": "£41m",
+        "change": "+14.6%",
+        "note": "vs Q2 2026"
+      },
+      {
+        "label": "EBITDA margin",
+        "value": "22.0%",
+        "change": "+0.7pp",
+        "note": "vs Q2 2026"
+      },
+      {
+        "label": "Net debt / EBITDA",
+        "value": "2.3x",
+        "change": "0.1x lower",
+        "note": "vs Q2 2026"
+      }
+    ],
+    "boardRecommendation": "The board is asked to approve the FY2027 capital envelope, note the updated risk register, and approve the Celtic Link commissioning plan.",
+    "scorecard": [
+      [
+        "Revenue",
+        "£531m",
+        "£597m",
+        "£580m"
+      ],
+      [
+        "Adjusted EBITDA",
+        "£102m",
+        "£121m",
+        "£118m"
+      ],
+      [
+        "EBITDA margin",
+        "19.2%",
+        "20.3%",
+        "20.0%"
+      ],
+      [
+        "Net debt / EBITDA",
+        "2.5x",
+        "2.4x",
+        "≤ 2.5x"
+      ],
+      [
+        "Connected capacity",
+        "1.6 GW",
+        "1.8 GW",
+        "1.8 GW"
+      ]
+    ],
+    "executiveNarrative": [
+      "Trading in the third quarter was strong. Revenue reached £188m, up 10.7% on the prior quarter, with Grid Services contributing more than half of the sequential increase.",
+      "The Celtic Link programme remains on schedule for first power in Q1 2027. Mobilisation costs of £3m were incurred in the quarter and are included in the reported margin.",
+      "The board is asked to note the updated risk register and approve the FY2027 capital envelope outlined on page 10."
+    ],
+    "ceoQuote": "We are moving from a portfolio of assets to an integrated energy platform. The next phase is about converting that platform into durable, low-carbon cash flow.",
+    "priorities": [
+      {
+        "title": "Grow the platform",
+        "text": "Scale grid services, flexibility, and long-term network contracts across the UK and Northern Europe."
+      },
+      {
+        "title": "Invest with discipline",
+        "text": "Deliver Celtic Link and the committed connection pipeline within the board’s risk and return framework."
+      },
+      {
+        "title": "Protect the core",
+        "text": "Maintain network availability, safety performance, and the trust of customers and regulators."
+      }
+    ],
+    "financial": {
+      "quarters": [
+        "Q4 25",
+        "Q1 26",
+        "Q2 26",
+        "Q3 26"
+      ],
+      "revenue": [
+        156,
+        171,
+        188,
+        204
+      ],
+      "margin": [
+        20.1,
+        21.3,
+        22,
+        22.8
+      ],
+      "narrative": [
+        "Revenue growth was broad-based across network services and flexibility. Q3 included the first full quarter of the East Anglia storage contract.",
+        "Cash conversion remained above 90%, and net debt reduced by £12m despite continued investment in the connection pipeline."
+      ],
+      "highlights": [
+        [
+          "Revenue",
+          "£188m",
+          "+10.7%"
+        ],
+        [
+          "Adjusted EBITDA",
+          "£41m",
+          "+14.6%"
+        ],
+        [
+          "Operating profit",
+          "£25m",
+          "+12.2%"
+        ],
+        [
+          "Net debt / EBITDA",
+          "2.3x",
+          "0.1x lower"
+        ]
+      ]
+    },
+    "margin": {
+      "narrative": [
+        "Gross margin improved by 0.8pp as higher-margin flexibility services grew and procurement savings offset wage inflation.",
+        "Administrative costs increased by £2m, reflecting the Celtic Link mobilisation and a planned increase in engineering capability."
+      ],
+      "rows": [
+        [
+          "Cost of sales",
+          "£132m",
+          "70.2%"
+        ],
+        [
+          "Gross margin",
+          "£56m",
+          "29.8%"
+        ],
+        [
+          "Administrative costs",
+          "£15m",
+          "8.0%"
+        ],
+        [
+          "Adjusted EBITDA margin",
+          "£41m",
+          "22.0%"
+        ]
+      ]
+    },
+    "segments": {
+      "narrative": "Grid Services continues to grow faster than the group, while Infrastructure remains the largest source of stable cash flow. Renewables is performing in line with the operating plan.",
+      "data": [
+        {
+          "name": "Infrastructure",
+          "value": 44,
+          "amount": "£83m",
+          "note": "Transmission and distribution assets"
+        },
+        {
+          "name": "Grid Services",
+          "value": 33,
+          "amount": "£62m",
+          "note": "Flexibility, maintenance, and operations"
+        },
+        {
+          "name": "Renewables",
+          "value": 23,
+          "amount": "£43m",
+          "note": "Wind, solar, and storage"
+        }
+      ]
+    },
+    "operations": {
+      "narrative": "Network availability was 99.5% in the quarter. The team completed 14 planned outages, reduced overdue maintenance by 18%, and energised 420 MW of new capacity.",
+      "items": [
+        {
+          "label": "Network availability",
+          "value": "99.5%",
+          "note": "Up 0.4pp quarter on quarter"
+        },
+        {
+          "label": "New capacity",
+          "value": "420 MW",
+          "note": "Energised in Q3"
+        },
+        {
+          "label": "Overdue maintenance",
+          "value": "−18%",
+          "note": "Versus Q2 2026"
+        }
+      ]
+    },
+    "risks": {
+      "narrative": "The risk profile is stable. The board’s focus is on delivery assurance for Celtic Link, regulatory development in flexibility markets, and operational technology resilience.",
+      "rows": [
+        [
+          "Celtic Link delivery",
+          "High",
+          "Stage-gate assurance and weekly commissioning reviews",
+          "COO"
+        ],
+        [
+          "Flexibility regulation",
+          "Medium",
+          "Policy engagement and market design scenarios",
+          "General Counsel"
+        ],
+        [
+          "Supply chain",
+          "Medium",
+          "Dual sourcing and framework agreements",
+          "CFO"
+        ],
+        [
+          "Cyber and OT",
+          "High",
+          "Segmented networks and quarterly incident exercises",
+          "CIO"
+        ],
+        [
+          "Climate resilience",
+          "Medium",
+          "Asset adaptation plan and flood-risk review",
+          "COO"
+        ]
+      ]
+    },
+    "outlook": {
+      "narrative": "The board is asked to approve the FY2027 planning assumptions and the next tranche of the connection investment programme.",
+      "targets": [
+        {
+          "label": "FY2027 revenue growth",
+          "value": "8–10%",
+          "note": "Planning assumption"
+        },
+        {
+          "label": "EBITDA margin",
+          "value": "22%+",
+          "note": "Q3 run-rate"
+        },
+        {
+          "label": "FY2027 capex",
+          "value": "£95–110m",
+          "note": "Board approval requested"
+        }
+      ]
+    },
+    "appendix": {
+      "note": "Management accounts are unaudited. Adjusted EBITDA excludes mobilisation costs and share-based payments. The board pack is confidential.",
+      "rows": [
+        [
+          "Q4 2025",
+          "£156m",
+          "£31m",
+          "20.1%",
+          "£19m"
+        ],
+        [
+          "Q1 2026",
+          "£171m",
+          "£36m",
+          "21.3%",
+          "£22m"
+        ],
+        [
+          "Q2 2026",
+          "£188m",
+          "£41m",
+          "22.0%",
+          "£24m"
+        ],
+        [
+          "Q3 2026",
+          "£204m",
+          "£47m",
+          "22.8%",
+          "£26m"
+        ],
+        [
+          "FY2026 plan",
+          "£760m",
+          "£165m",
+          "21.7%",
+          "£98m"
+        ]
+      ]
+    }
+  }
+}

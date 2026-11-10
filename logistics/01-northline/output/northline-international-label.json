@@ -1,0 +1,218 @@
+{
+  "carrier": "Northline Express",
+  "tracking": "NLX 7754 2208 1963",
+  "orderRef": "ORD-2026-1185",
+  "sourcePdf": "northline-international.pdf",
+  "coordinateSystem": "top-left",
+  "unit": "pt",
+  "pageSize": {
+    "width": 283.46,
+    "height": 425.2
+  },
+  "pageCount": 1,
+  "elements": [
+    {
+      "id": "barcode",
+      "type": "barcode",
+      "page": 1,
+      "box": {
+        "x": 16.5,
+        "y": 56.25,
+        "width": 250.47,
+        "height": 74.24
+      },
+      "normalized": {
+        "x": 0.0582,
+        "y": 0.1323,
+        "width": 0.8836,
+        "height": 0.1746
+      }
+    },
+    {
+      "id": "tracking",
+      "type": "text",
+      "page": 1,
+      "box": {
+        "x": 16.5,
+        "y": 132.74,
+        "width": 250.47,
+        "height": 8.25
+      },
+      "normalized": {
+        "x": 0.0582,
+        "y": 0.3122,
+        "width": 0.8836,
+        "height": 0.0194
+      }
+    },
+    {
+      "id": "ship-to",
+      "type": "block",
+      "page": 1,
+      "box": {
+        "x": 16.5,
+        "y": 152.99,
+        "width": 250.47,
+        "height": 120.74
+      },
+      "normalized": {
+        "x": 0.0582,
+        "y": 0.3598,
+        "width": 0.8836,
+        "height": 0.284
+      }
+    },
+    {
+      "id": "postcode",
+      "type": "text",
+      "page": 1,
+      "box": {
+        "x": 16.5,
+        "y": 210.73,
+        "width": 51.74,
+        "height": 18
+      },
+      "normalized": {
+        "x": 0.0582,
+        "y": 0.4956,
+        "width": 0.1825,
+        "height": 0.0423
+      }
+    },
+    {
+      "id": "instructions",
+      "type": "text",
+      "page": 1,
+      "box": {
+        "x": 16.5,
+        "y": 248.23,
+        "width": 250.47,
+        "height": 19.5
+      },
+      "normalized": {
+        "x": 0.0582,
+        "y": 0.5838,
+        "width": 0.8836,
+        "height": 0.0459
+      }
+    },
+    {
+      "id": "sort-code",
+      "type": "text",
+      "page": 1,
+      "box": {
+        "x": 24.75,
+        "y": 292.47,
+        "width": 45.74,
+        "height": 12.75
+      },
+      "normalized": {
+        "x": 0.0873,
+        "y": 0.6878,
+        "width": 0.1614,
+        "height": 0.03
+      }
+    },
+    {
+      "id": "from",
+      "type": "block",
+      "page": 1,
+      "box": {
+        "x": 16.5,
+        "y": 318.72,
+        "width": 250.47,
+        "height": 34.5
+      },
+      "normalized": {
+        "x": 0.0582,
+        "y": 0.7496,
+        "width": 0.8836,
+        "height": 0.0811
+      }
+    },
+    {
+      "id": "weight",
+      "type": "text",
+      "page": 1,
+      "box": {
+        "x": 16.5,
+        "y": 362.96,
+        "width": 57.74,
+        "height": 24.75
+      },
+      "normalized": {
+        "x": 0.0582,
+        "y": 0.8536,
+        "width": 0.2037,
+        "height": 0.0582
+      }
+    },
+    {
+      "id": "dimensions",
+      "type": "text",
+      "page": 1,
+      "box": {
+        "x": 78.74,
+        "y": 362.96,
+        "width": 74.99,
+        "height": 24.75
+      },
+      "normalized": {
+        "x": 0.2778,
+        "y": 0.8536,
+        "width": 0.2646,
+        "height": 0.0582
+      }
+    },
+    {
+      "id": "parcel-count",
+      "type": "text",
+      "page": 1,
+      "box": {
+        "x": 158.23,
+        "y": 362.96,
+        "width": 43.49,
+        "height": 24.75
+      },
+      "normalized": {
+        "x": 0.5582,
+        "y": 0.8536,
+        "width": 0.1534,
+        "height": 0.0582
+      }
+    },
+    {
+      "id": "order-ref",
+      "type": "text",
+      "page": 1,
+      "box": {
+        "x": 206.22,
+        "y": 362.96,
+        "width": 60.74,
+        "height": 24.75
+      },
+      "normalized": {
+        "x": 0.7275,
+        "y": 0.8536,
+        "width": 0.2143,
+        "height": 0.0582
+      }
+    }
+  ],
+  "barcode": {
+    "value": "NLX775422081963",
+    "loaded": true,
+    "imageBox": {
+      "x": 26.25,
+      "y": 61.5,
+      "width": 230.97,
+      "height": 64.49
+    },
+    "quietZone": {
+      "top": 5.25,
+      "right": 9.75,
+      "bottom": 4.5,
+      "left": 9.75
+    }
+  }
+}

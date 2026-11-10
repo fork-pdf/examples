@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ardent Systems — a long-form contract packet rendered by the ForkPDF API.">
+  <title>{{ document.type }} — {{ document.number }}</title>
+</head>
+<body{% if showFieldMap %} class="show-field-map"{% endif %}>
+
+{% macro statusBadge(status, extraClass) %}
+<span class="status status--{{ status.key }}{% if extraClass %} {{ extraClass }}{% endif %}">{{ status.label }}</span>
+{% endmacro %}
+
+{% macro brand(provider) %}
+<div class="brand">
+  <span class="brand-mark" aria-hidden="true">A</span>
+  <span class="brand-name">{{ provider.name }}</span>
+</div>
+{% endmacro %}
+
+{% macro runningHeader(provider, document, context) %}
+<header class="page-header">
+  <div class="header-brand">
+    <span class="header-mark" aria-hidden="true">A</span>
+    <span class="header-name">{{ provider.name }}</span>
+  </div>
+  <div class="header-meta">
+    <span>{{ context }}</span>
+    <span>{{ document.number }} · {{ document.classification }}</span>
+  </div>
+</header>
+{% endmacro %}
+
+{% macro pageFooter(document, provider, customer, pageNumber, totalPages, showInitials) %}
+<footer class="page-footer" data-testid="footer-{{ pageNumber }}">
+  {% if showInitials %}
+  <div class="initials" data-testid="initials">
+    <span class="initials-label">Initials</span>
+    <span
+      class="initials-party"
+      data-field-id="provider-initials-p{{ pageNumber }}"
+      data-field-type="initials"
+      data-signer="provider"
+      data-field-label="{{ provider.shortName }} initials - page {{ pageNumber }}"
+      data-required="true"
+    ><b>{{ provider.initials }}</b><i></i></span>
+    <span
+      class="initials-party"
+      data-field-id="customer-initials-p{{ pageNumber }}"
+      data-field-type="initials"
+      data-signer="customer"
+      data-field-label="{{ customer.shortName }} initials - page {{ pageNumber }}"
+      data-required="true"
+    ><b>{{ customer.initials }}</b><i></i></span>
+  </div>
+  {% else %}
+  <span class="footer-note">{{ document.classification }} · {{ document.owner }}</span>
+  {% endif %}
+  <span class="footer-page">Page {{ pageNumber }} of {{ totalPages }}</span>
+</footer>
+{% endmacro %}
+
+{% macro contractBlock(block) %}
+{% if block.kind == 'heading' %}
+<section class="contract-block block-heading" data-block data-block-id="{{ block.id }}" data-block-kind="heading" data-section="{{ block.section }}">
+  <span class="clause-ref">{{ block.section }}</span>
+  <h2 class="clause-heading">{{ block.title }}</h2>
+</section>
+{% elif block.kind == 'para' %}
+<div class="contract-block block-para" data-block data-block-id="{{ block.id }}" data-block-kind="para" data-section="{{ block.section }}">
+  <span class="clause-ref">{{ block.number }}</span>
+  <p class="clause-text">{% if block.lead %}<strong class="lead-term">{{ block.lead }}</strong> {% endif %}{{ block.text }}</p>
+</div>
+{% elif block.kind == 'list' %}
+<div class="contract-block block-list" data-block data-block-id="{{ block.id }}" data-block-kind="list" data-section="{{ block.section }}">
+  <span class="clause-ref">{{ block.number }}</span>
+  <div class="clause-text">
+    <p>{{ block.text }}</p>
+    <ol class="clause-list">
+      {% for item in block.items %}<li>{{ item }}</li>{% endfor %}
+    </ol>
+  </div>
+</div>
+{% elif block.kind == 'preamble' %}
+<div class="contract-block block-preamble" data-block data-block-id="{{ block.id }}" data-block-kind="preamble">
+  <span class="clause-ref">§</span>
+  <div class="clause-text">
+    <p class="preamble-label">{{ block.lead }}</p>
+    <p>{{ block.text }}</p>
+  </div>
+</div>
+{% elif block.kind == 'callout' %}
+<div class="contract-block block-callout" data-block data-block-id="{{ block.id }}" data-block-kind="callout" data-section="{{ block.section }}">
+  <span class="clause-ref">{{ block.section }}</span>
+  <div class="callout">
+    <p class="callout-label">{{ block.label }}</p>
+    <p>{{ block.text }}</p>
+  </div>
+</div>
+{% endif %}
+{% endmacro %}
+
+{% macro signatureCard(party, role, fieldPrefix) %}
+<div class="signature-card">
+  <p class="signature-role">{{ role }}</p>
+  <p class="signature-party">{{ party.name }}</p>
+  <div
+    class="signature-space"
+    data-field-id="{{ fieldPrefix }}-signature"
+    data-field-type="signature"
+    data-signer="{{ fieldPrefix }}"
+    data-field-label="Signature - {{ party.name }}"
+    data-required="true"
+  ></div>
+  <div class="signature-line"></div>
+  <p class="signature-label">Signature</p>
+  <dl class="signature-details">
+    <div><dt>Name</dt><dd>{{ party.signatoryName }}</dd></div>
+    <div><dt>Title</dt><dd>{{ party.signatoryTitle }}</dd></div>
+    <div
+      class="date-field"
+      data-field-id="{{ fieldPrefix }}-date"
+      data-field-type="date"
+      data-signer="{{ fieldPrefix }}"
+      data-field-label="Date - {{ party.name }}"
+      data-required="true"
+    ><dt>Date</dt><dd>____________________</dd></div>
+  </dl>
+</div>
+{% endmacro %}
+
+{% set pageSizes = pageSizes | default([]) %}
+{% if pageSizes.length == 0 %}
+  {% if blocks.length <= 4 %}
+    {% set pageSizes = [blocks.length] %}
+  {% else %}
+    {% set pageSizes = [] %}
+    {% set remaining = blocks.length %}
+    {% for i in range(0, blocks.length) %}
+      {% if remaining > 0 %}
+        {% if remaining > 4 %}
+          {% set take = 4 %}
+        {% else %}
+          {% set take = remaining %}
+        {% endif %}
+        {% set pageSizes = pageSizes.concat([take]) %}
+        {% set remaining = remaining - take %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+{% endif %}
+
+{% set bodyPageCount = pageSizes.length %}
+{% set signaturePageNumber = 3 + bodyPageCount %}
+{% set totalPages = 3 + bodyPageCount + schedules.length %}
+
+{% set tocEntries = [] %}
+{% set tocBlockIndex = 0 %}
+{% set tocPageIndex = 0 %}
+{% for size in pageSizes %}
+  {% set tocPageBlocks = blocks.slice(tocBlockIndex, tocBlockIndex + size) %}
+  {% for block in tocPageBlocks %}
+    {% if block.kind == 'heading' %}
+      {% set tocEntries = tocEntries.concat([[block.section, block.title, tocPageIndex + 3]]) %}
+    {% endif %}
+  {% endfor %}
+  {% set tocBlockIndex = tocBlockIndex + size %}
+  {% set tocPageIndex = tocPageIndex + 1 %}
+{% endfor %}
+
+<main
+  class="page page--cover"
+  data-page="1"
+  data-page-budget="{{ pageBudget | default(totalPages) }}"
+  data-total-pages="{{ totalPages }}"
+  data-field-map="{% if showFieldMap %}true{% else %}false{% endif %}"
+  data-testid="page-1"
+>
+  <header class="cover-top">
+    {{ brand(provider) }}
+    {{ statusBadge(document.status, 'status--cover') }}
+  </header>
+
+  <section class="cover-main">
+    <p class="cover-eyebrow">Legal document · {{ document.classification }}</p>
+    <h1 class="cover-title">{{ document.type }}</h1>
+    <p class="cover-summary">{{ document.summary }}</p>
+    {% if document.parentAgreement %}
+    <p class="cover-parent">Issued under {{ document.parentAgreement }}</p>
+    {% endif %}
+
+    <div class="cover-parties">
+      <div class="cover-party">
+        <p class="eyebrow">Supplier</p>
+        <p class="party-name">{{ provider.name }}</p>
+        <p class="party-meta">{{ provider.address | join(', ') }}<br>{{ provider.companyNumber }}</p>
+      </div>
+      <div class="cover-amp" aria-hidden="true">&amp;</div>
+      <div class="cover-party">
+        <p class="eyebrow">Customer</p>
+        <p class="party-name">{{ customer.name }}</p>
+        <p class="party-meta">{{ customer.address | join(', ') }}<br>{{ customer.companyNumber }}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cover-meta" aria-label="Document details">
+    <div><span>Effective date</span><strong>{{ document.effectiveDate }}</strong></div>
+    <div><span>Reference</span><strong>{{ document.number }}</strong></div>
+    <div><span>Version</span><strong>{{ document.version }}</strong></div>
+    <div><span>Governing law</span><strong>{{ document.governingLaw }}</strong></div>
+  </section>
+
+  {{ pageFooter(document, provider, customer, 1, totalPages, false) }}
+</main>
+
+<main
+  class="page page--contents"
+  data-page="2"
+  data-page-budget="{{ pageBudget | default(totalPages) }}"
+  data-total-pages="{{ totalPages }}"
+  data-testid="page-2"
+>
+  <header class="contents-header">
+    {{ brand(provider) }}
+    <span class="contents-header-note">{{ document.shortTitle }} · {{ document.number }}</span>
+  </header>
+
+  <section class="contents-layout">
+    <div class="contents-main">
+      <p class="eyebrow">Agreement map</p>
+      <h1 class="contents-title">Contents</h1>
+
+      <div class="toc-list" data-testid="toc">
+        {% for entry in tocEntries %}
+        <div class="toc-row" data-toc-entry data-toc-section="{{ entry[0] }}" data-toc-page="{{ entry[2] }}">
+          <span class="toc-number">{{ entry[0] }}</span>
+          <span class="toc-title">{{ entry[1] }}</span>
+          <span class="toc-leader" aria-hidden="true"></span>
+          <span class="toc-page">{{ entry[2] }}</span>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="toc-secondary">
+        <p class="eyebrow">Execution and schedules</p>
+        <div class="toc-row toc-row--secondary">
+          <span class="toc-number">·</span>
+          <span class="toc-title">Execution</span>
+          <span class="toc-leader" aria-hidden="true"></span>
+          <span class="toc-page">{{ signaturePageNumber }}</span>
+        </div>
+        {% for schedule in schedules %}
+        <div class="toc-row toc-row--secondary">
+          <span class="toc-number">{{ schedule.id }}</span>
+          <span class="toc-title">{{ schedule.title }}</span>
+          <span class="toc-leader" aria-hidden="true"></span>
+          <span class="toc-page">{{ signaturePageNumber + loop.index }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <aside class="doc-control" aria-label="Document control">
+      <p class="eyebrow">Document control</p>
+      <div class="control-status">{{ statusBadge(document.status) }}</div>
+      <dl class="control-list">
+        <div><dt>Reference</dt><dd>{{ document.number }}</dd></div>
+        <div><dt>Version</dt><dd>{{ document.version }}</dd></div>
+        <div><dt>Effective</dt><dd>{{ document.effectiveDate }}</dd></div>
+        <div><dt>Owner</dt><dd>{{ document.owner }}</dd></div>
+        <div><dt>Governing law</dt><dd>{{ document.governingLaw }}</dd></div>
+        <div><dt>Jurisdiction</dt><dd>{{ document.jurisdiction }}</dd></div>
+      </dl>
+      <p class="control-summary">{{ document.summary }}</p>
+      <p class="control-note">This document is confidential and intended for the named Parties only.</p>
+    </aside>
+  </section>
+
+  {{ pageFooter(document, provider, customer, 2, totalPages, false) }}
+</main>
+
+{% set blockIndex = 0 %}
+{% set bodyPageIndex = 0 %}
+{% for size in pageSizes %}
+  {% set pageBlocks = blocks.slice(blockIndex, blockIndex + size) %}
+  {% if pageBlocks.length > 0 %}
+    {% set pageNumber = bodyPageIndex + 3 %}
+<main
+  class="page page--body"
+  data-page="{{ pageNumber }}"
+  data-page-sizes="{{ pageSizes | join(',') }}"
+  data-measure-pass="{{ measurePass | default(0) }}"
+  data-page-budget="{{ pageBudget | default(totalPages) }}"
+  data-total-pages="{{ totalPages }}"
+  data-testid="page-{{ pageNumber }}"
+>
+  {{ runningHeader(provider, document, document.type) }}
+
+  <section class="contract-body" data-testid="body-{{ pageNumber }}" aria-label="Contract clauses">
+    {% for block in pageBlocks %}
+      {{ contractBlock(block) }}
+    {% endfor %}
+  </section>
+
+  {{ pageFooter(document, provider, customer, pageNumber, totalPages, true) }}
+</main>
+    {% set bodyPageIndex = bodyPageIndex + 1 %}
+  {% endif %}
+  {% set blockIndex = blockIndex + size %}
+{% endfor %}
+
+<main
+  class="page page--signature"
+  data-page="{{ signaturePageNumber }}"
+  data-total-pages="{{ totalPages }}"
+  data-testid="signature"
+>
+  {{ runningHeader(provider, document, 'Execution') }}
+
+  <section class="signature-body" aria-label="Signature page">
+    <p class="eyebrow">Execution</p>
+    <h1 class="signature-title">Signatures</h1>
+    <p class="signature-intro">{{ execution.intro }}</p>
+
+    <div class="signature-grid">
+      {{ signatureCard(provider, 'Signed for and on behalf of the Supplier', 'provider') }}
+      {{ signatureCard(customer, 'Signed for and on behalf of the Customer', 'customer') }}
+    </div>
+
+    <div class="execution-meta">
+      <div><span>Agreement</span><strong>{{ document.number }}</strong></div>
+      <div><span>Effective date</span><strong>{{ document.effectiveDate }}</strong></div>
+      <div><span>Version</span><strong>{{ document.version }}</strong></div>
+      <div><span>Governing law</span><strong>{{ document.governingLaw }}</strong></div>
+    </div>
+
+    <p class="execution-note">{{ execution.note }}</p>
+  </section>
+
+  {{ pageFooter(document, provider, customer, signaturePageNumber, totalPages, true) }}
+</main>
+
+{% for schedule in schedules %}
+<main
+  class="page page--schedule"
+  data-page="{{ signaturePageNumber + loop.index }}"
+  data-total-pages="{{ totalPages }}"
+  data-testid="schedule-{{ schedule.id }}"
+>
+  {{ runningHeader(provider, document, 'Schedule ' ~ schedule.id) }}
+
+  <section class="schedule-body" aria-label="Schedule {{ schedule.id }}">
+    <div class="schedule-heading">
+      <p class="eyebrow">Schedule {{ schedule.id }}</p>
+      <h1 class="schedule-title">{{ schedule.title }}</h1>
+      <p class="schedule-intro">{{ schedule.intro }}</p>
+    </div>
+
+    <table class="schedule-table">
+      <colgroup>
+        {% for width in schedule.table.widths %}<col style="width: {{ width }}">{% endfor %}
+      </colgroup>
+      <thead>
+        <tr>
+          {% for column in schedule.table.columns %}<th scope="col">{{ column }}</th>{% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in schedule.table.rows %}
+        <tr>
+          {% for cell in row %}<td>{{ cell }}</td>{% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    {% if schedule.notes.length > 0 %}
+    <div class="schedule-notes">
+      <p class="eyebrow">Notes</p>
+      <ul>
+        {% for note in schedule.notes %}<li>{{ note }}</li>{% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </section>
+
+  {{ pageFooter(document, provider, customer, signaturePageNumber + loop.index, totalPages, true) }}
+</main>
+{% endfor %}
+
+</body>
+</html>

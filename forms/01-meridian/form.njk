@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Meridian Works — a fillable supplier onboarding form rendered by the ForkPDF API.">
+  <title>{{ document.type }} — {{ document.number }}</title>
+</head>
+<body>
+
+{% macro statusBadge(status) %}
+<span class="status status--{{ status.key }}">{{ status.label }}</span>
+{% endmacro %}
+
+{% macro pageHeader(buyer, document) %}
+<header class="form-header">
+  <div class="form-brand">
+    <span class="brand-mark" aria-hidden="true">{{ buyer.mark }}</span>
+    <div class="brand-text">
+      <span class="brand-name">{{ buyer.name }}</span>
+      <span class="brand-tagline">{{ buyer.tagline }}</span>
+    </div>
+  </div>
+  <div class="form-header-right">
+    <div class="form-header-meta">
+      <span class="form-kicker">{{ document.type }}</span>
+      <span class="form-ref">{{ document.number }} · v{{ document.version }}</span>
+    </div>
+    {{ statusBadge(document.status) }}
+  </div>
+</header>
+{% endmacro %}
+
+{% macro pageFooter(buyer, document, pageNumber, totalPages) %}
+<footer class="form-footer">
+  <span>{{ buyer.name }} · {{ document.shortTitle }} · {{ document.classification }}</span>
+  <span>Page {{ pageNumber }} of {{ totalPages }}</span>
+</footer>
+{% endmacro %}
+
+{% macro sectionHeader(number, title, note) %}
+<div class="section-header">
+  <span class="section-number">{{ number }}</span>
+  <div class="section-heading-text">
+    <h2>{{ title }}</h2>
+    {% if note %}<p>{{ note }}</p>{% endif %}
+  </div>
+</div>
+{% endmacro %}
+
+{% macro textField(id, label, value, type, required, span) %}
+<div
+  class="form-field{% if span %} {{ span }}{% endif %}"
+  data-field-id="{{ id }}"
+  data-field-type="{{ type }}"
+  data-field-label="{{ label }}"
+  data-required="{% if required %}true{% else %}false{% endif %}"
+>
+  <label for="f-{{ id }}">{{ label }}{% if required %}<span class="required">*</span>{% endif %}</label>
+  <input id="f-{{ id }}" name="{{ id }}" type="{{ type }}" value="{{ value | default('') }}">
+</div>
+{% endmacro %}
+
+{% macro dateField(id, label, value, required, span) %}
+<div
+  class="form-field{% if span %} {{ span }}{% endif %}"
+  data-field-id="{{ id }}"
+  data-field-type="date"
+  data-field-label="{{ label }}"
+  data-required="{% if required %}true{% else %}false{% endif %}"
+>
+  <label for="f-{{ id }}">{{ label }}{% if required %}<span class="required">*</span>{% endif %}</label>
+  <input id="f-{{ id }}" name="{{ id }}" type="text" value="{{ value | default('') }}" placeholder="DD / MM / YYYY">
+</div>
+{% endmacro %}
+
+{% macro selectField(id, label, value, options, required, span) %}
+<div
+  class="form-field form-field--select{% if span %} {{ span }}{% endif %}"
+  data-field-id="{{ id }}"
+  data-field-type="select"
+  data-field-label="{{ label }}"
+  data-required="{% if required %}true{% else %}false{% endif %}"
+>
+  <label for="f-{{ id }}">{{ label }}{% if required %}<span class="required">*</span>{% endif %}</label>
+  <select id="f-{{ id }}" name="{{ id }}">
+    {% for option in options %}
+    <option value="{{ option }}"{% if option == value %} selected{% endif %}>{{ option }}</option>
+    {% endfor %}
+  </select>
+</div>
+{% endmacro %}
+
+{% macro checkField(id, label, checked, required) %}
+<label
+  class="check-field"
+  data-field-id="{{ id }}"
+  data-field-type="checkbox"
+  data-field-label="{{ label }}"
+  data-required="{% if required %}true{% else %}false{% endif %}"
+>
+  <input id="f-{{ id }}" name="{{ id }}" type="checkbox" value="yes"{% if checked %} checked{% endif %}>
+  <span>{{ label }}</span>
+</label>
+{% endmacro %}
+
+{% macro signatureField(id, label) %}
+<div class="signature-field">
+  <div
+    class="signature-space"
+    data-field-id="{{ id }}"
+    data-field-type="signature"
+    data-field-label="{{ label }}"
+    data-required="true"
+  ></div>
+  <div class="signature-line"></div>
+  <span class="signature-label">{{ label }}</span>
+</div>
+{% endmacro %}
+
+{% macro tableField(id, label, value, type) %}
+<div
+  class="table-field"
+  data-field-id="{{ id }}"
+  data-field-type="{{ type }}"
+  data-field-label="{{ label }}"
+  data-required="false"
+>
+  <input id="f-{{ id }}" name="{{ id }}" type="{{ type }}" value="{{ value | default('') }}" aria-label="{{ label }}">
+</div>
+{% endmacro %}
+
+{% set totalPages = pageBudget | default(4) %}
+
+<main
+  class="page"
+  data-page="1"
+  data-page-budget="{{ pageBudget | default(4) }}"
+  data-total-pages="{{ totalPages }}"
+  data-testid="page-1"
+>
+  {{ pageHeader(buyer, document) }}
+
+  <div class="page-body">
+    <section class="intro-panel">
+      <div class="intro-copy">
+        <p class="eyebrow">Supplier onboarding</p>
+        <h1>Tell us about your business.</h1>
+        <p class="intro-summary">{{ document.summary }}</p>
+      </div>
+      <div class="intro-instructions">
+        <p class="eyebrow">Before you start</p>
+        <ol>
+          {% for instruction in document.instructions %}<li>{{ instruction }}</li>{% endfor %}
+        </ol>
+      </div>
+    </section>
+
+    <section class="form-section">
+      {{ sectionHeader('01', 'Company details', 'Use the name shown on your certificate of incorporation.') }}
+      <div class="field-grid">
+        {{ textField('company_legal_name', 'Legal company name', supplier.legalName, 'text', true, 'span-2') }}
+        {{ textField('company_trading_name', 'Trading name', supplier.tradingName, 'text', false) }}
+        {{ textField('company_number', 'Company registration number', supplier.companyNumber, 'text', true) }}
+        {{ selectField('company_country', 'Country of incorporation', supplier.country, options.countries, true) }}
+        {{ dateField('incorporation_date', 'Incorporation date', supplier.incorporationDate, true) }}
+        {{ textField('company_website', 'Website', supplier.website, 'url', false) }}
+        {{ textField('company_industry', 'Industry / sector', supplier.industry, 'text', true) }}
+      </div>
+    </section>
+
+    <section class="form-section">
+      {{ sectionHeader('02', 'Registered address', 'The registered office must match the official company record.') }}
+      <div class="field-grid">
+        {{ textField('addr_line1', 'Address line 1', supplier.registeredAddress.line1, 'text', true, 'span-2') }}
+        {{ textField('addr_line2', 'Address line 2', supplier.registeredAddress.line2, 'text', false, 'span-2') }}
+        {{ textField('addr_city', 'City', supplier.registeredAddress.city, 'text', true) }}
+        {{ textField('addr_postcode', 'Postcode', supplier.registeredAddress.postcode, 'text', true) }}
+        {{ selectField('addr_country', 'Country', supplier.registeredAddress.country, options.countries, true, 'span-2') }}
+      </div>
+    </section>
+
+    <section class="form-section">
+      {{ sectionHeader('03', 'Primary contact', 'This person will receive onboarding and compliance correspondence.') }}
+      <div class="field-grid">
+        {{ textField('primary_name', 'Full name', supplier.primaryContact.name, 'text', true) }}
+        {{ textField('primary_role', 'Role / position', supplier.primaryContact.role, 'text', true) }}
+        {{ textField('primary_email', 'Email address', supplier.primaryContact.email, 'email', true) }}
+        {{ textField('primary_phone', 'Telephone', supplier.primaryContact.phone, 'tel', true) }}
+      </div>
+    </section>
+  </div>
+
+  {{ pageFooter(buyer, document, 1, totalPages) }}
+</main>
+
+<main
+  class="page"
+  data-page="2"
+  data-page-budget="{{ pageBudget | default(4) }}"
+  data-total-pages="{{ totalPages }}"
+  data-testid="page-2"
+>
+  {{ pageHeader(buyer, document) }}
+
+  <div class="page-body">
+    <section class="form-section">
+      {{ sectionHeader('04', 'Tax and currency', 'Provide the tax identifiers used for supplier payments and reporting.') }}
+      <div class="field-grid">
+        {{ textField('vat_number', 'VAT / GST registration number', supplier.tax.vatNumber, 'text', false) }}
+        {{ textField('tax_id', 'Tax identifier', supplier.tax.taxId, 'text', false) }}
+        {{ selectField('tax_country', 'Tax country', supplier.tax.taxCountry, options.countries, true) }}
+        {{ selectField('currency', 'Payment currency', supplier.tax.currency, options.currencies, true) }}
+      </div>
+    </section>
+
+    <section class="form-section">
+      {{ sectionHeader('05', 'Bank and remittance details', 'The account name must match the supplier legal name.') }}
+      <div class="field-grid">
+        {{ textField('bank_account_name', 'Account holder name', supplier.bank.accountName, 'text', true, 'span-2') }}
+        {{ textField('bank_name', 'Bank name', supplier.bank.bankName, 'text', true, 'span-2') }}
+        {{ textField('bank_account_number', 'Account number', supplier.bank.accountNumber, 'text', true) }}
+        {{ textField('bank_sort_code', 'Sort code / routing number', supplier.bank.sortCode, 'text', false) }}
+        {{ textField('bank_iban', 'IBAN', supplier.bank.iban, 'text', true, 'span-2') }}
+        {{ textField('bank_swift', 'SWIFT / BIC', supplier.bank.swift, 'text', true) }}
+      </div>
+      <div class="callout">
+        <span class="callout-label">Payment control</span>
+        <p>Changes to bank details require a countersigned change form and a call-back verification with the primary contact.</p>
+      </div>
+    </section>
+
+    <section class="form-section">
+      {{ sectionHeader('06', 'Billing contact', 'Invoices and remittance advice will be sent to this contact.') }}
+      <div class="field-grid">
+        {{ textField('billing_name', 'Full name', supplier.billingContact.name, 'text', true) }}
+        {{ textField('billing_role', 'Role / position', supplier.billingContact.role, 'text', true) }}
+        {{ textField('billing_email', 'Email address', supplier.billingContact.email, 'email', true) }}
+        {{ textField('billing_phone', 'Telephone', supplier.billingContact.phone, 'tel', false) }}
+        {{ selectField('po_required', 'Purchase order required?', supplier.billingContact.poRequired, options.yesNo, true, 'span-2') }}
+      </div>
+    </section>
+  </div>
+
+  {{ pageFooter(buyer, document, 2, totalPages) }}
+</main>
+
+<main
+  class="page"
+  data-page="3"
+  data-page-budget="{{ pageBudget | default(4) }}"
+  data-total-pages="{{ totalPages }}"
+  data-testid="page-3"
+>
+  {{ pageHeader(buyer, document) }}
+
+  <div class="page-body">
+    <section class="form-section">
+      {{ sectionHeader('07', 'Ownership and control', 'List directors and beneficial owners holding 25% or more. Leave unused rows blank.') }}
+      <table class="ownership-table">
+        <colgroup>
+          <col style="width: 31%">
+          <col style="width: 24%">
+          <col style="width: 16%">
+          <col style="width: 29%">
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">Full name</th>
+            <th scope="col">Role</th>
+            <th scope="col">Ownership</th>
+            <th scope="col">Country</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for i in range(0, 4) %}
+          {% set owner = supplier.ownership[i] %}
+          <tr>
+            <td>{{ tableField('ownership_' ~ (i + 1) ~ '_name', 'Owner ' ~ (i + 1) ~ ' name', owner.name, 'text') }}</td>
+            <td>{{ tableField('ownership_' ~ (i + 1) ~ '_role', 'Owner ' ~ (i + 1) ~ ' role', owner.role, 'text') }}</td>
+            <td>{{ tableField('ownership_' ~ (i + 1) ~ '_percent', 'Owner ' ~ (i + 1) ~ ' ownership', owner.ownership, 'text') }}</td>
+            <td>{{ tableField('ownership_' ~ (i + 1) ~ '_country', 'Owner ' ~ (i + 1) ~ ' country', owner.country, 'text') }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="form-section">
+      {{ sectionHeader('08', 'Insurance', 'Provide the current policy limits and expiry date for the cover relevant to the services.') }}
+      <div class="field-grid">
+        {{ textField('insurance_pi', 'Professional indemnity', supplier.insurance.professionalIndemnity, 'text', true) }}
+        {{ textField('insurance_public', 'Public liability', supplier.insurance.publicLiability, 'text', true) }}
+        {{ textField('insurance_employers', 'Employers liability', supplier.insurance.employersLiability, 'text', false) }}
+        {{ textField('insurance_insurer', 'Insurer', supplier.insurance.insurer, 'text', true) }}
+        {{ dateField('insurance_expiry', 'Policy expiry', supplier.insurance.expiry, true, 'span-2') }}
+      </div>
+    </section>
+
+    <section class="form-section">
+      {{ sectionHeader('09', 'Certifications', 'Tick the certifications that apply. Attach current certificates where available.') }}
+      <div class="check-grid">
+        {{ checkField('cert_iso27001', 'ISO 27001 information security', supplier.certifications.iso27001, false) }}
+        {{ checkField('cert_iso9001', 'ISO 9001 quality management', supplier.certifications.iso9001, false) }}
+        {{ checkField('cert_cyber', 'Cyber insurance', supplier.certifications.cyber, false) }}
+        {{ checkField('cert_modern_slavery', 'Modern slavery statement', supplier.certifications.modernSlavery, false) }}
+        {{ checkField('cert_dpa', 'Data processing agreement', supplier.certifications.dpa, false) }}
+      </div>
+    </section>
+
+    <section class="form-section">
+      {{ sectionHeader('10', 'Documents attached', 'Tick the supporting documents included with this submission.') }}
+      <div class="check-grid">
+        {{ checkField('attachment_incorporation', 'Certificate of incorporation', supplier.attachments.incorporation, false) }}
+        {{ checkField('attachment_insurance', 'Insurance certificates', supplier.attachments.insurance, false) }}
+        {{ checkField('attachment_iso', 'ISO / quality certificates', supplier.attachments.iso, false) }}
+        {{ checkField('attachment_modern_slavery', 'Modern slavery statement', supplier.attachments.modernSlavery, false) }}
+        {{ checkField('attachment_bank_letter', 'Bank confirmation letter', supplier.attachments.bankLetter, false) }}
+      </div>
+    </section>
+  </div>
+
+  {{ pageFooter(buyer, document, 3, totalPages) }}
+</main>
+
+<main
+  class="page"
+  data-page="4"
+  data-page-budget="{{ pageBudget | default(4) }}"
+  data-total-pages="{{ totalPages }}"
+  data-testid="page-4"
+>
+  {{ pageHeader(buyer, document) }}
+
+  <div class="page-body">
+    <section class="form-section">
+      {{ sectionHeader('11', 'Compliance declarations', 'Confirm that the statements below are true for your organisation.') }}
+      <div class="check-grid check-grid--two">
+        {{ checkField('compliance_sanctions', 'Not subject to sanctions or export restrictions', supplier.compliance.sanctions, true) }}
+        {{ checkField('compliance_anti_bribery', 'Compliant with applicable anti-bribery laws', supplier.compliance.antiBribery, true) }}
+        {{ checkField('compliance_conflict', 'No conflict of interest with Meridian personnel', supplier.compliance.conflict, true) }}
+        {{ checkField('compliance_data_protection', 'Compliant with applicable data protection laws', supplier.compliance.dataProtection, true) }}
+      </div>
+    </section>
+
+    <section class="form-section">
+      {{ sectionHeader('12', 'Additional information', 'Tell us anything else that should be considered during onboarding.') }}
+      <div class="form-field" data-field-id="supplier_notes" data-field-type="textarea" data-field-label="Additional information" data-required="false">
+        <label for="f-supplier_notes">Notes</label>
+        <textarea id="f-supplier_notes" name="supplier_notes" rows="4">{{ supplier.notes }}</textarea>
+      </div>
+    </section>
+
+    <section class="form-section">
+      {{ sectionHeader('13', 'Authorised signatory', 'The signatory confirms that the information in this form is accurate and complete.') }}
+      <div class="field-grid">
+        {{ textField('signatory_name', 'Full name', supplier.signatory.name, 'text', true) }}
+        {{ textField('signatory_title', 'Role / position', supplier.signatory.title, 'text', true) }}
+        {{ textField('signatory_email', 'Email address', supplier.signatory.email, 'email', true) }}
+        {{ dateField('signatory_date', 'Date', supplier.signatory.date, true) }}
+      </div>
+      <div class="signature-row">
+        {{ signatureField('authorised_signature', 'Authorised signature') }}
+        <div class="signature-note">
+          <span class="callout-label">Declaration</span>
+          <p>I confirm that I am authorised to sign on behalf of the supplier and that the information provided is accurate.</p>
+        </div>
+      </div>
+      {{ checkField('consent_declaration', 'I consent to Meridian processing this information for supplier onboarding and compliance review.', supplier.consent, true) }}
+    </section>
+
+    <section class="internal-panel">
+      <div class="internal-head">
+        <span class="callout-label">Meridian use only</span>
+        <span>Internal review</span>
+      </div>
+      <div class="internal-grid">
+        <div><span>Reviewer</span><i></i></div>
+        <div><span>Risk rating</span><i></i></div>
+        <div><span>Approval</span><i></i></div>
+        <div><span>Date</span><i></i></div>
+      </div>
+    </section>
+  </div>
+
+  {{ pageFooter(buyer, document, 4, totalPages) }}
+</main>
+
+</body>
+</html>

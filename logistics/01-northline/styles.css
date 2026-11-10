@@ -1,0 +1,456 @@
+/* ==========================================================================
+   Northline Express — 100 × 150 mm shipping label
+   Thermal black & white
+   --------------------------------------------------------------------------
+   Print stability rules:
+   - Exact 100 × 150 mm page, no A4 scaling.
+   - Fonts inlined as data URIs by render.ts.
+   - Barcode is an image with a white quiet-zone frame.
+   - No full-page ink coverage.
+   ========================================================================== */
+
+:root {
+  --paper: #ffffff;
+  --ink: #101112;
+  --ink-soft: #3d4145;
+  --muted: #676d72;
+  --line: #1b1d1f;
+  --line-soft: #c8cdd0;
+
+  --page-width: 100mm;
+  --page-height: 150mm;
+  --label-pad-x: 6mm;
+  --label-pad-top: 5mm;
+  --label-pad-bottom: 4.5mm;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: #ffffff;
+}
+
+body {
+  margin: 0;
+  padding: 12mm 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  color: var(--ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+/* --------------------------------------------------------------------------
+   Label shell
+   -------------------------------------------------------------------------- */
+
+.label {
+  position: relative;
+  width: var(--page-width);
+  height: var(--page-height);
+  padding: var(--label-pad-top) var(--label-pad-x) var(--label-pad-bottom);
+  display: flex;
+  flex-direction: column;
+  gap: 2mm;
+  background: var(--paper);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  box-shadow: 0 1mm 4mm rgba(16, 17, 18, 0.12);
+}
+
+/* --------------------------------------------------------------------------
+   Header
+   -------------------------------------------------------------------------- */
+
+.label-header {
+  flex: none;
+  height: 13mm;
+  padding: 2mm 2.8mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 4mm;
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.carrier-brand {
+  display: flex;
+  align-items: flex-start;
+  gap: 2.4mm;
+  min-width: 0;
+}
+
+.carrier-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 7mm;
+  height: 7mm;
+  background: #ffffff;
+  color: var(--ink);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.carrier-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7mm;
+  min-width: 0;
+}
+
+.carrier-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 8.6px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.carrier-tagline {
+  font-size: 4.8px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: #b9bec2;
+}
+
+.service-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.7mm;
+  text-align: right;
+}
+
+.service-name {
+  font-size: 5.3px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #d9dcde;
+}
+
+.service-network {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 8.8px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.customs {
+  padding: 0.5mm 1.2mm;
+  border: 0.4mm solid #ffffff;
+  font-size: 5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   Barcode
+   -------------------------------------------------------------------------- */
+
+.barcode-block {
+  flex: none;
+  height: 32mm;
+  display: flex;
+  flex-direction: column;
+  gap: 1mm;
+}
+
+.barcode-frame {
+  height: 26mm;
+  padding: 1.5mm 3mm;
+  border: 0.5mm solid var(--ink);
+  background: #ffffff;
+}
+
+.barcode {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.tracking {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 3mm;
+  padding: 0 0.5mm;
+}
+
+.tracking span {
+  font-size: 4.8px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tracking strong {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 8.2px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Destination
+   -------------------------------------------------------------------------- */
+
+.ship-to {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 2.5mm 0 2mm;
+  border-bottom: 1.5px solid var(--line);
+  overflow: hidden;
+}
+
+.block-label,
+.field-label {
+  display: block;
+  font-size: 4.8px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.recipient {
+  margin: 1.2mm 0 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+
+.company {
+  margin: 0.7mm 0 0;
+  font-size: 8px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.address {
+  margin: 1.3mm 0 0;
+  font-size: 8.2px;
+  line-height: 1.32;
+  color: var(--ink-soft);
+}
+
+.postcode-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4mm;
+  margin-top: 1.8mm;
+}
+
+.postcode {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.country {
+  font-size: 6.2px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  text-align: right;
+}
+
+.phone {
+  margin: 1.2mm 0 0;
+  font-size: 6.5px;
+  line-height: 1.2;
+  color: var(--muted);
+}
+
+.instructions {
+  margin: auto 0 0;
+  padding-top: 1.8mm;
+  border-top: 1px solid var(--line-soft);
+  font-size: 6.1px;
+  line-height: 1.3;
+  color: var(--ink-soft);
+}
+
+.instructions .field-label {
+  margin-bottom: 0.8mm;
+}
+
+/* --------------------------------------------------------------------------
+   Sort / from / parcel details
+   -------------------------------------------------------------------------- */
+
+.sort-block {
+  flex: none;
+  height: 12mm;
+  padding: 1.6mm 2.4mm;
+  border: 0.7mm solid var(--ink);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5mm;
+}
+
+.sort-main,
+.sort-hub {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5mm;
+}
+
+.sort-main {
+  flex: none;
+}
+
+.sort-hub {
+  align-items: flex-end;
+  text-align: right;
+  min-width: 0;
+}
+
+.sort-code {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.sort-hub strong {
+  font-size: 6.3px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.from-block {
+  flex: none;
+  min-height: 12mm;
+  padding: 0 0 1.6mm;
+  border-bottom: 1px solid var(--line-soft);
+  display: grid;
+  grid-template-columns: 12mm 1fr;
+  gap: 2mm;
+  align-items: start;
+}
+
+.from-block p {
+  margin: 0;
+  font-size: 5.8px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.from-block strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.from-block .reference {
+  grid-column: 2;
+  margin-top: 0.8mm;
+  font-size: 5.3px;
+  color: var(--muted);
+}
+
+.parcel-grid {
+  flex: none;
+  min-height: 12mm;
+  padding: 1.6mm 0;
+  border-bottom: 1.2px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 0.75fr 1.05fr;
+  gap: 2mm;
+}
+
+.parcel-grid div {
+  min-width: 0;
+}
+
+.parcel-grid strong {
+  display: block;
+  margin-top: 0.8mm;
+  font-size: 6.2px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+
+.label-footer {
+  flex: none;
+  height: 5mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 3mm;
+  font-size: 5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.arrows {
+  font-size: 11px;
+  line-height: 0.7;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+}
+
+/* --------------------------------------------------------------------------
+   Print
+   -------------------------------------------------------------------------- */
+
+@page {
+  size: 100mm 150mm;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff;
+    padding: 0;
+    margin: 0;
+    display: block;
+  }
+
+  .label {
+    box-shadow: none;
+    margin: 0;
+  }
+}

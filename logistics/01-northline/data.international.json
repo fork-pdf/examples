@@ -1,0 +1,42 @@
+{
+  "carrier": {
+    "name": "Northline Express",
+    "shortName": "Northline",
+    "mark": "N",
+    "tagline": "Domestic & international parcel network",
+    "website": "northline.example",
+    "support": "northline.example/help"
+  },
+  "shipFrom": {
+    "name": "Ardent Fulfilment",
+    "address1": "Unit 7, 42 Bermondsey Street",
+    "address2": "London",
+    "postcode": "SE1 3UD",
+    "country": "United Kingdom"
+  },
+  "shipTo": {
+    "name": "Lukas Weber",
+    "company": "Nordwind Components GmbH",
+    "address1": "Hafenstrasse 18",
+    "address2": "Building C, Hamburg",
+    "postcode": "20457",
+    "country": "Germany",
+    "phone": "+49 40 555 0182"
+  },
+  "shipment": {
+    "date": "10 Nov 2026",
+    "service": "EXPRESS EU",
+    "network": "EUROPE PRIORITY",
+    "weight": "5.8 kg",
+    "dimensions": "40 × 30 × 18 cm",
+    "parcel": "1 of 1",
+    "sortCode": "HAM-08",
+    "hub": "Hamburg Gateway",
+    "orderRef": "ORD-2026-1185",
+    "reference": "Customs ref: DE-2026-8841",
+    "instructions": "Customs clearance required. Call recipient before delivery.",
+    "tracking": "NLX 7754 2208 1963",
+    "barcodeValue": "NLX775422081963",
+    "customs": "CIF · DE"
+  }
+}

@@ -1,0 +1,328 @@
+{
+  "provider": {
+    "name": "Ardent Systems Ltd",
+    "shortName": "Ardent",
+    "tagline": "Product engineering & cloud operations",
+    "address": [
+      "17 Clerkenwell Green",
+      "London EC1R 0DP"
+    ],
+    "companyNumber": "Company No. 10482217",
+    "email": "legal@ardent.systems",
+    "website": "ardent.systems",
+    "initials": "AS",
+    "signatoryName": "Maya Chen",
+    "signatoryTitle": "Managing Director"
+  },
+  "customer": {
+    "name": "Kestrel Labs Ltd",
+    "shortName": "Kestrel",
+    "address": [
+      "42 Bermondsey Street",
+      "London SE1 3UD"
+    ],
+    "companyNumber": "Company No. 11890452",
+    "contact": "Elena Ward",
+    "email": "legal@kestrellabs.io",
+    "initials": "KL",
+    "signatoryName": "Elena Ward",
+    "signatoryTitle": "Chief Operating Officer"
+  },
+  "execution": {
+    "intro": "This Agreement is entered into by the Parties as of the Effective Date. Each Party confirms that it has authority to enter into this Agreement and has received independent legal advice or had the opportunity to obtain it.",
+    "note": "This Agreement may be executed in any number of counterparts, each of which is an original and all of which together constitute one instrument. Electronic signatures are permitted."
+  },
+  "document": {
+    "type": "Statement of Work",
+    "shortTitle": "SOW",
+    "number": "ARD-SOW-2026-031",
+    "version": "0.9",
+    "status": {
+      "label": "Draft",
+      "key": "draft"
+    },
+    "effectiveDate": "15 December 2026",
+    "governingLaw": "England and Wales",
+    "jurisdiction": "London",
+    "classification": "Confidential",
+    "owner": "Delivery & Commercial",
+    "parentAgreement": "Master Services Agreement ARD-MSA-2026-014",
+    "summary": "A platform modernisation programme covering discovery, architecture, cloud foundations, two production releases, and structured handover."
+  },
+  "blocks": [
+    {
+      "id": "preamble",
+      "kind": "preamble",
+      "lead": "Statement of work",
+      "text": "This Statement of Work is issued under the Master Services Agreement between Ardent Systems Ltd and Kestrel Labs Ltd dated 01 December 2026. It describes the platform modernisation programme for the Kestrel customer platform."
+    },
+    {
+      "id": "1-h",
+      "kind": "heading",
+      "section": "1",
+      "title": "Scope"
+    },
+    {
+      "id": "1.1",
+      "kind": "para",
+      "section": "1",
+      "number": "1.1",
+      "text": "Ardent will review the current platform, define a target architecture, establish a delivery baseline, and support the migration of the customer portal and billing services to a managed cloud environment."
+    },
+    {
+      "id": "1.2",
+      "kind": "para",
+      "section": "1",
+      "number": "1.2",
+      "text": "The engagement includes discovery, architecture, platform engineering, delivery support, and a structured handover. Items outside this scope require a change order under clause 2.3 of the Master Services Agreement."
+    },
+    {
+      "id": "2-h",
+      "kind": "heading",
+      "section": "2",
+      "title": "Deliverables"
+    },
+    {
+      "id": "2.1",
+      "kind": "list",
+      "section": "2",
+      "number": "2.1",
+      "text": "Ardent will deliver the following artefacts and outcomes:",
+      "items": [
+        "a current-state assessment and risk register;",
+        "a target architecture and migration plan;",
+        "a continuous integration and deployment pipeline;",
+        "observability dashboards, alerts, and operational runbooks;",
+        "two production releases of the customer portal; and",
+        "a handover pack and two training sessions."
+      ]
+    },
+    {
+      "id": "2.2",
+      "kind": "para",
+      "section": "2",
+      "number": "2.2",
+      "text": "Each Deliverable will be supplied in the format described in Schedule A. Ardent will provide reasonable supporting documentation and respond to review comments within five Business Days."
+    },
+    {
+      "id": "3-h",
+      "kind": "heading",
+      "section": "3",
+      "title": "Timetable and milestones"
+    },
+    {
+      "id": "3.1",
+      "kind": "para",
+      "section": "3",
+      "number": "3.1",
+      "text": "The programme is expected to run for twenty-four weeks from the Effective Date. The milestones and target dates are set out in Schedule A. Dates assume that Kestrel provides access and approvals within the agreed review periods."
+    },
+    {
+      "id": "3.2",
+      "kind": "para",
+      "section": "3",
+      "number": "3.2",
+      "text": "If a milestone is delayed by a Kestrel dependency, the Parties will agree a revised date and any resulting change to fees. Ardent will notify Kestrel as soon as a delay becomes apparent."
+    },
+    {
+      "id": "4-h",
+      "kind": "heading",
+      "section": "4",
+      "title": "Acceptance"
+    },
+    {
+      "id": "4.1",
+      "kind": "para",
+      "section": "4",
+      "number": "4.1",
+      "text": "Kestrel will review each Deliverable within ten Business Days and either accept it or provide written reasons for rejection. A Deliverable is accepted if Kestrel does not respond within the review period or uses it in production."
+    },
+    {
+      "id": "4.2",
+      "kind": "para",
+      "section": "4",
+      "number": "4.2",
+      "text": "If a Deliverable does not meet the agreed acceptance criteria, Ardent will correct it at no additional charge and resubmit it for review. The Parties will escalate unresolved acceptance issues to their engagement leads."
+    },
+    {
+      "id": "5-h",
+      "kind": "heading",
+      "section": "5",
+      "title": "Fees and payment"
+    },
+    {
+      "id": "5.1",
+      "kind": "para",
+      "section": "5",
+      "number": "5.1",
+      "text": "Fees are set out in Schedule B. Ardent will invoice monthly in arrears for time worked and milestone payments achieved during the preceding month."
+    },
+    {
+      "id": "5.2",
+      "kind": "para",
+      "section": "5",
+      "number": "5.2",
+      "text": "Kestrel will pay undisputed invoices within thirty days. Pre-approved expenses will be reimbursed at cost. All fees are exclusive of VAT."
+    },
+    {
+      "id": "6-h",
+      "kind": "heading",
+      "section": "6",
+      "title": "Assumptions"
+    },
+    {
+      "id": "6.1",
+      "kind": "para",
+      "section": "6",
+      "number": "6.1",
+      "text": "Kestrel will provide access to its product, engineering, security, and finance stakeholders, and will nominate a single engagement owner with authority to approve scope and acceptance decisions."
+    },
+    {
+      "id": "6.2",
+      "kind": "para",
+      "section": "6",
+      "number": "6.2",
+      "text": "Kestrel will provide development, staging, and production environments, together with any third-party licences required for the programme. Ardent will not be responsible for delays caused by missing access or third-party approvals."
+    },
+    {
+      "id": "7-h",
+      "kind": "heading",
+      "section": "7",
+      "title": "Governance"
+    },
+    {
+      "id": "7.1",
+      "kind": "para",
+      "section": "7",
+      "number": "7.1",
+      "text": "The Parties will hold a weekly delivery review and a monthly steering meeting. The review will cover progress, risks, dependencies, commercial changes, and upcoming decisions."
+    },
+    {
+      "id": "7.2",
+      "kind": "para",
+      "section": "7",
+      "number": "7.2",
+      "text": "Each Party will appoint an engagement lead. Decisions that affect scope, fees, or delivery dates must be recorded in writing and approved by both engagement leads."
+    },
+    {
+      "id": "8-h",
+      "kind": "heading",
+      "section": "8",
+      "title": "Term"
+    },
+    {
+      "id": "8.1",
+      "kind": "para",
+      "section": "8",
+      "number": "8.1",
+      "text": "This Statement of Work starts on 15 December 2026 and continues until the Services are completed or the Statement of Work is terminated in accordance with the Master Services Agreement."
+    },
+    {
+      "id": "8.2",
+      "kind": "para",
+      "section": "8",
+      "number": "8.2",
+      "text": "Termination of this Statement of Work does not terminate the Master Services Agreement. The provisions of the Master Services Agreement that survive termination continue to apply."
+    }
+  ],
+  "schedules": [
+    {
+      "id": "A",
+      "title": "Deliverables and milestones",
+      "intro": "The dates below are target dates and depend on Kestrel providing the agreed access, inputs, and approvals.",
+      "table": {
+        "columns": [
+          "Milestone",
+          "Deliverable",
+          "Target date"
+        ],
+        "widths": [
+          "20%",
+          "58%",
+          "22%"
+        ],
+        "rows": [
+          [
+            "M1",
+            "Current-state assessment, risk register, and target architecture",
+            "15 Jan 2027"
+          ],
+          [
+            "M2",
+            "Platform foundations, CI/CD pipeline, and observability baseline",
+            "26 Feb 2027"
+          ],
+          [
+            "M3",
+            "First production release of the customer portal",
+            "30 Apr 2027"
+          ],
+          [
+            "M4",
+            "Second production release and operational runbooks",
+            "28 May 2027"
+          ],
+          [
+            "M5",
+            "Handover pack, training, and transition sign-off",
+            "11 Jun 2027"
+          ]
+        ]
+      },
+      "notes": [
+        "Acceptance criteria will be agreed for each milestone before work starts.",
+        "Milestone dates may be adjusted by written agreement if a Kestrel dependency changes."
+      ]
+    },
+    {
+      "id": "B",
+      "title": "Fees and assumptions",
+      "intro": "The programme is priced on a time-and-materials basis with a monthly cap. The cap may be changed only by a signed change order.",
+      "table": {
+        "columns": [
+          "Resource",
+          "Allocation",
+          "Monthly cap"
+        ],
+        "widths": [
+          "40%",
+          "30%",
+          "30%"
+        ],
+        "rows": [
+          [
+            "Engagement lead",
+            "0.4 FTE",
+            "£18,400"
+          ],
+          [
+            "Principal engineer",
+            "0.8 FTE",
+            "£30,400"
+          ],
+          [
+            "Senior engineers (2)",
+            "2.0 FTE",
+            "£62,000"
+          ],
+          [
+            "Cloud operations engineer",
+            "0.6 FTE",
+            "£16,800"
+          ],
+          [
+            "Product designer",
+            "0.4 FTE",
+            "£10,400"
+          ]
+        ]
+      },
+      "notes": [
+        "The monthly cap is £138,000 excluding VAT and approved expenses.",
+        "Unused allocation does not roll over without written agreement.",
+        "Rates are valid for the initial twenty-four-week term."
+      ]
+    }
+  ],
+  "pageBudget": 16
+}

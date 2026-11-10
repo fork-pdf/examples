@@ -1,0 +1,22 @@
+{
+  "name": "forkpdf-fieldwork-agency-invoice-example",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "Fieldwork agency/retainer invoice template rendered through the ForkPDF API.",
+  "scripts": {
+    "render": "tsx render.ts",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "forkpdf": "^1.7.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

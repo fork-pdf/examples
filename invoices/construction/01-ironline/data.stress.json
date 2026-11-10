@@ -1,0 +1,170 @@
+{
+  "contractor": {
+    "name": "Ironline Construction",
+    "tagline": "Commercial build & fit-out",
+    "email": "billing@ironline.build",
+    "website": "ironline.build",
+    "vat": "VAT GB 372 4190 28",
+    "address": [
+      "Unit 7, 42 Bermondsey Street",
+      "London SE1 3UD"
+    ]
+  },
+  "owner": {
+    "name": "Bramble & Co.",
+    "address": [
+      "18 Curtain Road",
+      "London EC2A 3PT"
+    ],
+    "email": "projects@brambleandco.com",
+    "contact": "Elena Ward"
+  },
+  "architect": {
+    "name": "Morrow Architects",
+    "email": "cert@morrowarchitects.com"
+  },
+  "project": {
+    "name": "Bramble House — Cat B fit-out and retained facade works",
+    "number": "BRM-24-08",
+    "address": "18 Curtain Road, London EC2A 3PT",
+    "contractDate": "12 May 2026",
+    "applicationNumber": "03",
+    "period": "01 Oct – 31 Oct 2026",
+    "issued": "10 Nov 2026",
+    "due": "10 Dec 2026",
+    "status": "Submitted"
+  },
+  "contract": {
+    "originalSum": 778000,
+    "changeOrders": 0,
+    "retainageRate": 0.05,
+    "previousPayments": 220000
+  },
+  "payment": {
+    "method": "Bank transfer",
+    "accountName": "Ironline Construction Ltd",
+    "sortCode": "20-45-67",
+    "accountNumber": "87654321",
+    "iban": "GB12 NWBK 6016 1331 9268 19",
+    "reference": "BRM-24-08-03"
+  },
+  "notes": "This application is submitted for certification. Retainage is held at 5% of completed work.",
+  "tax": {
+    "label": "VAT 20%",
+    "rate": 0.2
+  },
+  "items": [
+    {
+      "item": "01",
+      "description": "Site setup and enabling works",
+      "detail": "Hoarding, welfare, temporary power, site clearance and the phased access strategy for the occupied ground floor.",
+      "scheduledValue": 48000,
+      "previousCompleted": 48000,
+      "thisPeriod": 0
+    },
+    {
+      "item": "02",
+      "description": "Groundworks and drainage",
+      "detail": "Excavation, foundations, drainage, service trenches and the connection strategy for the existing basement.",
+      "scheduledValue": 96000,
+      "previousCompleted": 72000,
+      "thisPeriod": 24000
+    },
+    {
+      "item": "03",
+      "description": "Frame and roof structure",
+      "detail": "Structural frame, roof structure, secondary steel and the coordination of the existing roof plant.",
+      "scheduledValue": 90000,
+      "previousCompleted": 54000,
+      "thisPeriod": 18000
+    },
+    {
+      "item": "04",
+      "description": "Roof structure and coverings",
+      "detail": "Roof deck, insulation, waterproofing, rooflights and the interfaces with the retained facade.",
+      "scheduledValue": 42000,
+      "previousCompleted": 30000,
+      "thisPeriod": 6000
+    },
+    {
+      "item": "05",
+      "description": "Roof coverings and rainwater",
+      "detail": "Membrane, parapets, outlets, rainwater goods and the new roof access strategy.",
+      "scheduledValue": 58000,
+      "previousCompleted": 40000,
+      "thisPeriod": 10000
+    },
+    {
+      "item": "06",
+      "description": "Facade and brickwork",
+      "detail": "Brick facade, masonry supports, cavity barriers and the cleaning and repair of retained brickwork.",
+      "scheduledValue": 78000,
+      "previousCompleted": 46000,
+      "thisPeriod": 16000
+    },
+    {
+      "item": "07",
+      "description": "Glazing and entrance screen",
+      "detail": "Windows, curtain wall, automatic entrance screen and the acoustic performance requirements.",
+      "scheduledValue": 40000,
+      "previousCompleted": 24000,
+      "thisPeriod": 8000
+    },
+    {
+      "item": "08",
+      "description": "Mechanical and HVAC",
+      "detail": "Heating, ventilation, cooling, controls and the coordination of the landlord’s existing services.",
+      "scheduledValue": 60000,
+      "previousCompleted": 36000,
+      "thisPeriod": 12000
+    },
+    {
+      "item": "09",
+      "description": "Plumbing and drainage",
+      "detail": "Above-ground drainage, sanitaryware, water services and the new welfare and kitchen connections.",
+      "scheduledValue": 36000,
+      "previousCompleted": 20000,
+      "thisPeriod": 8000
+    },
+    {
+      "item": "10",
+      "description": "Electrical and power",
+      "detail": "Power, lighting, distribution, fire alarm infrastructure and the metering strategy for the new demise.",
+      "scheduledValue": 50000,
+      "previousCompleted": 20000,
+      "thisPeriod": 10000
+    },
+    {
+      "item": "11",
+      "description": "Data, AV and security",
+      "detail": "Structured cabling, AV, access control, CCTV and the integration with the building management system.",
+      "scheduledValue": 38000,
+      "previousCompleted": 18000,
+      "thisPeriod": 8000
+    },
+    {
+      "item": "12",
+      "description": "Interiors and partitions",
+      "detail": "Partitions, ceilings, doors, finishes and the acoustic and fire-rated wall build-ups.",
+      "scheduledValue": 64000,
+      "previousCompleted": 12000,
+      "thisPeriod": 12000
+    },
+    {
+      "item": "13",
+      "description": "Joinery and feature stair",
+      "detail": "Bespoke joinery, reception desk, feature stair and the detailed interface with the retained structure.",
+      "scheduledValue": 56000,
+      "previousCompleted": 8000,
+      "thisPeriod": 8000
+    },
+    {
+      "item": "14",
+      "description": "Fit-out and furniture",
+      "detail": "Loose furniture, soft furnishings, installation and the phased handover across the two floors.",
+      "scheduledValue": 22000,
+      "previousCompleted": 4000,
+      "thisPeriod": 4000
+    }
+  ]
+}

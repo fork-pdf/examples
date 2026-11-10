@@ -1,0 +1,145 @@
+{
+  "buyer": {
+    "name": "Meridian Works Ltd",
+    "shortName": "Meridian",
+    "mark": "M",
+    "tagline": "Infrastructure, procurement & operations",
+    "address": [
+      "8 Finsbury Circus",
+      "London EC2M 7EB"
+    ],
+    "companyNumber": "Company No. 09217441",
+    "email": "suppliers@meridianworks.co.uk",
+    "website": "meridianworks.co.uk",
+    "formOwner": "Procurement & Supplier Risk"
+  },
+  "options": {
+    "countries": [
+      "United Kingdom",
+      "Ireland",
+      "Germany",
+      "France",
+      "Netherlands",
+      "Denmark",
+      "United States",
+      "Other"
+    ],
+    "currencies": [
+      "GBP",
+      "EUR",
+      "USD"
+    ],
+    "yesNo": [
+      "Yes",
+      "No"
+    ]
+  },
+  "document": {
+    "type": "Supplier Onboarding Form",
+    "shortTitle": "Supplier onboarding",
+    "version": "2.0",
+    "classification": "Confidential",
+    "owner": "Procurement & Supplier Risk",
+    "issued": "10 Nov 2026",
+    "due": "30 Nov 2026",
+    "summary": "Use this form to provide the company, tax, banking, insurance, and compliance information required to onboard a new supplier to Meridian Works.",
+    "instructions": [
+      "Complete all required fields using the legal name shown on your company registration documents.",
+      "Provide bank details that match the supplier legal name. Changes after submission require written confirmation.",
+      "Attach your certificate of incorporation, insurance certificates, and any relevant compliance certificates.",
+      "Meridian will review the submission and contact the primary contact within five business days."
+    ],
+    "number": "MER-SUP-2026-042",
+    "status": {
+      "label": "Submitted",
+      "key": "submitted"
+    }
+  },
+  "supplier": {
+    "legalName": "Nordwind Components GmbH",
+    "tradingName": "Nordwind",
+    "companyNumber": "HRB 884219",
+    "country": "Germany",
+    "incorporationDate": "21 Sep 2016",
+    "website": "nordwind-components.de",
+    "industry": "Precision components",
+    "registeredAddress": {
+      "line1": "Hafenstrasse 18",
+      "line2": "Building C",
+      "city": "Hamburg",
+      "postcode": "20457",
+      "country": "Germany"
+    },
+    "primaryContact": {
+      "name": "Lukas Weber",
+      "role": "Managing Director",
+      "email": "l.weber@nordwind-components.de",
+      "phone": "+49 40 555 0182"
+    },
+    "billingContact": {
+      "name": "Anna Keller",
+      "role": "Finance Lead",
+      "email": "finance@nordwind-components.de",
+      "phone": "+49 40 555 0183",
+      "poRequired": "Yes"
+    },
+    "tax": {
+      "vatNumber": "DE 811 907 123",
+      "taxId": "Tax No. 48/702/01944",
+      "taxCountry": "Germany",
+      "currency": "EUR"
+    },
+    "bank": {
+      "accountName": "Nordwind Components GmbH",
+      "bankName": "Commerzbank AG",
+      "accountNumber": "0532 0130 00",
+      "sortCode": "—",
+      "iban": "DE89 3704 0044 0532 0130 00",
+      "swift": "COBADEFFXXX"
+    },
+    "ownership": [
+      {
+        "name": "Lukas Weber",
+        "role": "Managing Director",
+        "ownership": "100%",
+        "country": "Germany"
+      }
+    ],
+    "insurance": {
+      "professionalIndemnity": "€3,000,000",
+      "publicLiability": "€10,000,000",
+      "employersLiability": "€5,000,000",
+      "insurer": "Allianz",
+      "expiry": "31 Dec 2027"
+    },
+    "certifications": {
+      "iso27001": false,
+      "iso9001": true,
+      "cyber": true,
+      "modernSlavery": false,
+      "dpa": true
+    },
+    "attachments": {
+      "incorporation": true,
+      "insurance": true,
+      "iso": true,
+      "modernSlavery": false,
+      "bankLetter": true
+    },
+    "compliance": {
+      "sanctions": true,
+      "antiBribery": true,
+      "conflict": false,
+      "dataProtection": true
+    },
+    "notes": "Nordwind is a supplier of precision components to industrial manufacturers across Germany, Denmark, and the Netherlands. Our quality management system is certified to ISO 9001.",
+    "signatory": {
+      "name": "Lukas Weber",
+      "title": "Managing Director",
+      "email": "l.weber@nordwind-components.de",
+      "date": "10 Nov 2026"
+    },
+    "consent": true
+  },
+  "pageBudget": 4
+}

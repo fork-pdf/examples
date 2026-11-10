@@ -1,0 +1,978 @@
+/* ==========================================================================
+   Ardent Systems — contract packet
+   Oxblood & Stone
+   --------------------------------------------------------------------------
+   Print stability rules:
+   - Fonts are inlined as data URIs by render.ts; no remote font requests.
+   - Fixed A4 canvas and fixed header/body/footer slots.
+   - White page background with no full-page ink coverage.
+   - No transitions, animations, lazy loading, or layout-affecting JS.
+   ========================================================================== */
+
+:root {
+  --paper: #ffffff;
+  --ink: #1c1917;
+  --ink-soft: #44403c;
+  --muted: #78716c;
+  --line: #e6e0d8;
+  --line-strong: #292524;
+  --oxblood: #6f1d2b;
+  --oxblood-dark: #4d131e;
+  --oxblood-soft: #fbf0f1;
+  --stone: #f5f2ed;
+  --stone-strong: #eae4da;
+  --green: #1f6d4a;
+  --green-soft: #eaf6ef;
+
+  --body-size: 10.3px;
+  --label-size: 6.4px;
+  --page-pad-top: 15mm;
+  --page-pad-x: 17mm;
+  --page-pad-bottom: 14mm;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: #ffffff;
+}
+
+body {
+  margin: 0;
+  padding: 12mm 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12mm;
+  color: var(--ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+/* --------------------------------------------------------------------------
+   Page canvas
+   -------------------------------------------------------------------------- */
+
+.page {
+  position: relative;
+  width: 210mm;
+  min-height: 297mm;
+  padding: var(--page-pad-top) var(--page-pad-x) var(--page-pad-bottom);
+  display: grid;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: var(--body-size);
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 1mm 5mm rgba(28, 25, 23, 0.08);
+  overflow: hidden;
+}
+
+.page--cover {
+  grid-template-rows: 14mm minmax(0, 1fr) 28mm 10mm;
+}
+
+.page--contents {
+  grid-template-rows: 12mm minmax(0, 1fr) 10mm;
+}
+
+.page--body,
+.page--signature,
+.page--schedule {
+  grid-template-rows: 12mm minmax(0, 1fr) 10mm;
+}
+
+/* --------------------------------------------------------------------------
+   Brand
+   -------------------------------------------------------------------------- */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 3.2mm;
+}
+
+.brand-mark,
+.header-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  background: var(--oxblood);
+  color: #ffffff;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.brand-mark {
+  width: 8.5mm;
+  height: 8.5mm;
+  font-size: 17px;
+}
+
+.header-mark {
+  width: 5.6mm;
+  height: 5.6mm;
+  font-size: 11px;
+}
+
+.brand-name {
+  font-family: 'Inter', sans-serif;
+  font-size: 9.2px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  margin: 0 0 1.4mm;
+  font-family: 'Inter', sans-serif;
+  font-size: var(--label-size);
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   Status
+   -------------------------------------------------------------------------- */
+
+.status {
+  display: inline-block;
+  padding: 1.1mm 2.1mm;
+  border-radius: 0.6mm;
+  font-family: 'Inter', sans-serif;
+  font-size: 6px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.status--signature {
+  color: var(--oxblood);
+  background: var(--oxblood-soft);
+}
+
+.status--draft {
+  color: var(--ink-soft);
+  background: var(--stone);
+}
+
+.status--executed {
+  color: var(--green);
+  background: var(--green-soft);
+}
+
+.status--cover {
+  padding: 1.4mm 2.6mm;
+  font-size: 6.4px;
+}
+
+/* --------------------------------------------------------------------------
+   Cover
+   -------------------------------------------------------------------------- */
+
+.cover-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 4mm;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.cover-main {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding-top: 24mm;
+  align-self: stretch;
+}
+
+.cover-eyebrow {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+}
+
+.cover-title {
+  max-width: 165mm;
+  margin: 6mm 0 0;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 62px;
+  font-weight: 600;
+  line-height: 0.94;
+  letter-spacing: -0.048em;
+  color: var(--ink);
+}
+
+.cover-summary {
+  max-width: 136mm;
+  margin: 7mm 0 0;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 12.6px;
+  line-height: 1.62;
+  color: var(--ink-soft);
+}
+
+.cover-parent {
+  margin: 3mm 0 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 7px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cover-parties {
+  display: grid;
+  grid-template-columns: 1fr 12mm 1fr;
+  gap: 0;
+  max-width: 164mm;
+  margin-top: auto;
+  padding-top: 5mm;
+  border-top: 1px solid var(--line-strong);
+}
+
+.cover-party {
+  min-width: 0;
+}
+
+.party-name {
+  margin: 1.4mm 0 1mm;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.party-meta {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 7.8px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.cover-amp {
+  align-self: center;
+  text-align: center;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 25px;
+  font-weight: 400;
+  color: var(--oxblood);
+}
+
+.cover-meta {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8mm;
+  align-self: end;
+  padding-top: 4mm;
+  border-top: 1px solid var(--line-strong);
+}
+
+.cover-meta div {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2mm;
+}
+
+.cover-meta span {
+  font-family: 'Inter', sans-serif;
+  font-size: 5.9px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cover-meta strong {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 9.4px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* --------------------------------------------------------------------------
+   Contents
+   -------------------------------------------------------------------------- */
+
+.contents-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 3.5mm;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.contents-header-note {
+  font-family: 'Inter', sans-serif;
+  font-size: 6.3px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.contents-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 54mm;
+  gap: 12mm;
+  height: 100%;
+  min-height: 0;
+  padding-top: 7mm;
+}
+
+.contents-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.contents-title {
+  margin: 0;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 43px;
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.toc-list {
+  margin-top: 7mm;
+}
+
+.toc-row {
+  display: flex;
+  align-items: baseline;
+  gap: 2.5mm;
+  padding: 2.55mm 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.toc-number {
+  flex: none;
+  width: 7mm;
+  font-family: 'Inter', sans-serif;
+  font-size: 6.5px;
+  font-weight: 600;
+  color: var(--oxblood);
+}
+
+.toc-title {
+  flex: none;
+  max-width: 108mm;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 9.3px;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.toc-leader {
+  flex: 1;
+  min-width: 2mm;
+  border-bottom: 1px dotted #c9c0b4;
+  transform: translateY(-0.8mm);
+}
+
+.toc-page {
+  flex: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 7.3px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.toc-secondary {
+  margin-top: auto;
+  padding-top: 3mm;
+  border-top: 1px solid var(--line-strong);
+}
+
+.toc-secondary .toc-row {
+  padding: 1.65mm 0;
+}
+
+.toc-row--secondary .toc-title {
+  color: var(--ink-soft);
+}
+
+.doc-control {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 5mm 5mm 5.5mm;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--oxblood);
+  background: var(--stone);
+}
+
+.control-status {
+  margin: 0 0 4mm;
+}
+
+.control-list {
+  margin: 0;
+}
+
+.control-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: 3mm;
+  padding: 1.8mm 0;
+  border-bottom: 1px solid var(--stone-strong);
+}
+
+.control-list dt {
+  font-family: 'Inter', sans-serif;
+  font-size: 5.7px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.control-list dd {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 7.2px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: right;
+  color: var(--ink-soft);
+}
+
+.control-summary {
+  margin: auto 0 0;
+  padding-top: 4mm;
+  border-top: 1px solid var(--stone-strong);
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 8px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.control-note {
+  margin: 3mm 0 0;
+  padding-top: 3mm;
+  border-top: 1px solid var(--stone-strong);
+  font-size: 6.8px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   Running header / footer
+   -------------------------------------------------------------------------- */
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10mm;
+  padding-bottom: 3mm;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 2.4mm;
+}
+
+.header-name {
+  font-family: 'Inter', sans-serif;
+  font-size: 7.2px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.header-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.8mm;
+  font-family: 'Inter', sans-serif;
+  font-size: 5.9px;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.page-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10mm;
+  padding-top: 3mm;
+  border-top: 1px solid var(--line-strong);
+  font-family: 'Inter', sans-serif;
+  font-size: 6px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.footer-note {
+  max-width: 120mm;
+}
+
+.footer-page {
+  flex: none;
+  color: var(--ink-soft);
+}
+
+.initials {
+  display: flex;
+  align-items: center;
+  gap: 3.2mm;
+}
+
+.initials-label {
+  font-size: 5.8px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  color: var(--muted);
+}
+
+.initials-party {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1.4mm;
+}
+
+.initials-party b {
+  font-size: 5.8px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--oxblood);
+}
+
+.initials-party i {
+  display: inline-block;
+  width: 13mm;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.show-field-map [data-field-type="signature"],
+.show-field-map [data-field-type="date"] {
+  outline: 1px dashed var(--oxblood);
+  outline-offset: 3px;
+}
+
+.show-field-map [data-field-type="initials"] {
+  outline: 1px dashed #b8a692;
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Contract body
+   -------------------------------------------------------------------------- */
+
+.contract-body {
+  min-height: 0;
+  padding-top: 4.5mm;
+}
+
+.contract-block {
+  position: relative;
+  padding-left: 24mm;
+  padding-bottom: 2.8mm;
+  break-inside: avoid;
+}
+
+.clause-ref {
+  position: absolute;
+  left: 0;
+  top: 0.25mm;
+  width: 18mm;
+  font-family: 'Inter', sans-serif;
+  font-size: 6.7px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+  color: var(--oxblood);
+}
+
+.clause-heading {
+  margin: 0;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 15.2px;
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.022em;
+  color: var(--ink);
+}
+
+.block-heading {
+  padding-top: 3.2mm;
+  padding-bottom: 2.4mm;
+}
+
+.contract-body > .block-heading:first-child {
+  padding-top: 0;
+}
+
+.block-heading .clause-ref {
+  top: 3.3mm;
+  font-size: 7.4px;
+}
+
+.contract-body > .block-heading:first-child .clause-ref {
+  top: 0.1mm;
+}
+
+.clause-text {
+  margin: 0;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 10.3px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.lead-term {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.clause-list {
+  margin: 1.6mm 0 0;
+  padding-left: 5mm;
+}
+
+.clause-list li {
+  margin: 0 0 0.9mm;
+  padding-left: 1.5mm;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 10.1px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.block-preamble .clause-text {
+  padding-left: 4mm;
+  border-left: 2px solid var(--oxblood);
+}
+
+.preamble-label {
+  margin: 0 0 1.4mm;
+  font-family: 'Inter', sans-serif;
+  font-size: 6.2px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+}
+
+.block-callout .callout {
+  padding: 3mm 4mm;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--oxblood);
+  background: var(--stone);
+}
+
+.callout-label {
+  margin: 0 0 1.2mm !important;
+  font-family: 'Inter', sans-serif;
+  font-size: 6px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+}
+
+.callout p {
+  margin: 0;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 9.2px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+/* --------------------------------------------------------------------------
+   Signature page
+   -------------------------------------------------------------------------- */
+
+.signature-body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  padding-top: 9mm;
+}
+
+.signature-title {
+  margin: 0;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.signature-intro {
+  max-width: 142mm;
+  margin: 7mm 0 0;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 10.8px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.signature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12mm;
+  margin-top: 26mm;
+}
+
+.signature-card {
+  min-height: 128mm;
+  padding-top: 5mm;
+  border-top: 2px solid var(--oxblood);
+}
+
+.signature-role {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 5.9px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.signature-party {
+  margin: 2mm 0 0;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.signature-space {
+  height: 36mm;
+}
+
+.signature-line {
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.signature-label {
+  margin: 1.4mm 0 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 5.8px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.signature-details {
+  margin: 5mm 0 0;
+}
+
+.signature-details div {
+  display: flex;
+  gap: 4mm;
+  padding: 1.6mm 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.signature-details dt {
+  width: 12mm;
+  flex: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 5.8px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.signature-details dd {
+  margin: 0;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 9.2px;
+  color: var(--ink-soft);
+}
+
+.execution-meta {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7mm;
+  margin-top: 12mm;
+  padding: 3mm 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.execution-meta div {
+  display: flex;
+  flex-direction: column;
+  gap: 1mm;
+}
+
+.execution-meta span {
+  font-family: 'Inter', sans-serif;
+  font-size: 5.8px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.execution-meta strong {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 8.4px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink-soft);
+}
+
+.execution-note {
+  max-width: 152mm;
+  margin: 8mm 0 0;
+  padding-top: 4mm;
+  border-top: 1px solid var(--line);
+  font-family: 'Inter', sans-serif;
+  font-size: 7.2px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   Schedules
+   -------------------------------------------------------------------------- */
+
+.schedule-body {
+  padding-top: 8mm;
+}
+
+.schedule-heading {
+  max-width: 158mm;
+}
+
+.schedule-title {
+  margin: 0;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 33px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.schedule-intro {
+  margin: 5mm 0 0;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 9.8px;
+  line-height: 1.62;
+  color: var(--ink-soft);
+}
+
+.schedule-table {
+  width: 100%;
+  margin-top: 10mm;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.schedule-table th {
+  padding: 0 2mm 2.2mm 0;
+  border-bottom: 1.5px solid var(--line-strong);
+  font-family: 'Inter', sans-serif;
+  font-size: 5.9px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--muted);
+}
+
+.schedule-table td {
+  padding: 3.8mm 2mm 3.8mm 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 8.9px;
+  line-height: 1.42;
+  color: var(--ink-soft);
+}
+
+.schedule-table tr:last-child td {
+  border-bottom: 1.5px solid var(--line-strong);
+}
+
+.schedule-table td:first-child {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.schedule-table th:last-child,
+.schedule-table td:last-child {
+  padding-right: 0;
+}
+
+.schedule-notes {
+  margin-top: 11mm;
+  padding-top: 4mm;
+  border-top: 1px solid var(--line-strong);
+}
+
+.schedule-notes ul {
+  margin: 0;
+  padding-left: 5mm;
+}
+
+.schedule-notes li {
+  margin: 0 0 1.4mm;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 8.4px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* --------------------------------------------------------------------------
+   Print
+   -------------------------------------------------------------------------- */
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff;
+    padding: 0;
+    margin: 0;
+    display: block;
+  }
+
+  .page {
+    box-shadow: none;
+    margin: 0;
+  }
+}

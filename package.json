@@ -1,0 +1,17 @@
+{
+  "name": "forkpdf-examples",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Production-ready HTML-to-PDF examples built with Nunjucks and the ForkPDF API.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "examples:install": "node scripts/examples.mjs install",
+    "examples:check": "node scripts/examples.mjs check",
+    "examples:verify": "node scripts/examples.mjs verify",
+    "check:links": "node scripts/check-links.mjs",
+    "check": "npm run examples:check && npm run check:links"
+  }
+}

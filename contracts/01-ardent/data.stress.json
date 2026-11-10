@@ -1,0 +1,896 @@
+{
+  "provider": {
+    "name": "Ardent Systems Ltd",
+    "shortName": "Ardent",
+    "tagline": "Product engineering & cloud operations",
+    "address": [
+      "17 Clerkenwell Green",
+      "London EC1R 0DP"
+    ],
+    "companyNumber": "Company No. 10482217",
+    "email": "legal@ardent.systems",
+    "website": "ardent.systems",
+    "initials": "AS",
+    "signatoryName": "Maya Chen",
+    "signatoryTitle": "Managing Director"
+  },
+  "customer": {
+    "name": "Kestrel Labs Ltd",
+    "shortName": "Kestrel",
+    "address": [
+      "42 Bermondsey Street",
+      "London SE1 3UD"
+    ],
+    "companyNumber": "Company No. 11890452",
+    "contact": "Elena Ward",
+    "email": "legal@kestrellabs.io",
+    "initials": "KL",
+    "signatoryName": "Elena Ward",
+    "signatoryTitle": "Chief Operating Officer"
+  },
+  "execution": {
+    "intro": "This Agreement is entered into by the Parties as of the Effective Date. Each Party confirms that it has authority to enter into this Agreement and has received independent legal advice or had the opportunity to obtain it.",
+    "note": "This Agreement may be executed in any number of counterparts, each of which is an original and all of which together constitute one instrument. Electronic signatures are permitted."
+  },
+  "document": {
+    "type": "Master Services Agreement",
+    "shortTitle": "MSA",
+    "number": "ARD-MSA-2026-014",
+    "version": "2.1",
+    "status": {
+      "label": "For signature",
+      "key": "signature"
+    },
+    "effectiveDate": "01 December 2026",
+    "governingLaw": "England and Wales",
+    "jurisdiction": "London",
+    "classification": "Confidential",
+    "owner": "Legal & Commercial",
+    "summary": "A long-form master services agreement for a multi-workstream engineering and cloud operations programme across several delivery teams and schedules."
+  },
+  "blocks": [
+    {
+      "id": "preamble",
+      "kind": "preamble",
+      "lead": "Background",
+      "text": "Ardent Systems Ltd is a product engineering and cloud operations consultancy. Kestrel Labs Ltd wishes to engage Ardent to provide the services described in one or more statements of work, and Ardent is willing to provide those services on the terms set out in this Agreement."
+    },
+    {
+      "id": "1-h",
+      "kind": "heading",
+      "section": "1",
+      "title": "Definitions"
+    },
+    {
+      "id": "1.1",
+      "kind": "para",
+      "section": "1",
+      "number": "1.1",
+      "text": "In this Agreement, the following terms have the meanings set out below."
+    },
+    {
+      "id": "1.2",
+      "kind": "para",
+      "section": "1",
+      "number": "1.2",
+      "text": "means any entity that directly or indirectly controls, is controlled by, or is under common control with a Party, where “control” means ownership of more than fifty percent of the voting rights or the ability to direct management.",
+      "lead": "Affiliate"
+    },
+    {
+      "id": "1.3",
+      "kind": "para",
+      "section": "1",
+      "number": "1.3",
+      "text": "means all information disclosed by or on behalf of a Party, whether orally, visually, in writing, or in any other form, that is marked as confidential or would reasonably be understood to be confidential, including business plans, source code, product roadmaps, security information, and customer data.",
+      "lead": "Confidential Information"
+    },
+    {
+      "id": "1.4",
+      "kind": "para",
+      "section": "1",
+      "number": "1.4",
+      "text": "means the documents, software, designs, reports, configurations, and other materials that Ardent is required to deliver to Kestrel under a Statement of Work.",
+      "lead": "Deliverable"
+    },
+    {
+      "id": "1.5",
+      "kind": "para",
+      "section": "1",
+      "number": "1.5",
+      "text": "means the services described in a Statement of Work, together with any incidental work reasonably required to deliver those services in accordance with this Agreement.",
+      "lead": "Services"
+    },
+    {
+      "id": "2-h",
+      "kind": "heading",
+      "section": "2",
+      "title": "Services and statements of work"
+    },
+    {
+      "id": "2.1",
+      "kind": "para",
+      "section": "2",
+      "number": "2.1",
+      "text": "Ardent will provide the Services in accordance with each statement of work agreed in writing by the Parties (each, a “Statement of Work” or “SOW”). Each SOW will describe the scope, deliverables, timetable, acceptance criteria, and fees for the relevant engagement."
+    },
+    {
+      "id": "2.2",
+      "kind": "para",
+      "section": "2",
+      "number": "2.2",
+      "text": "Each SOW forms part of this Agreement. If an SOW conflicts with the body of this Agreement, the body of this Agreement prevails unless the SOW expressly states that it overrides a specific clause and is signed by authorised representatives of both Parties."
+    },
+    {
+      "id": "2.3",
+      "kind": "para",
+      "section": "2",
+      "number": "2.3",
+      "text": "Either Party may request a change to an SOW. No change is binding unless it is recorded in a written change order or revised SOW signed by both Parties. The Parties will discuss the impact of the change on scope, timetable, fees, and dependencies before approving it."
+    },
+    {
+      "id": "2.4",
+      "kind": "para",
+      "section": "2",
+      "number": "2.4",
+      "text": "Ardent will perform the Services with reasonable skill and care, using suitably qualified personnel and following good industry practice. Ardent may use subcontractors, provided that Ardent remains responsible for their performance and compliance with this Agreement."
+    },
+    {
+      "id": "3-h",
+      "kind": "heading",
+      "section": "3",
+      "title": "Customer responsibilities"
+    },
+    {
+      "id": "3.1",
+      "kind": "para",
+      "section": "3",
+      "number": "3.1",
+      "text": "Kestrel will provide timely access to information, systems, environments, personnel, and approvals reasonably required for Ardent to perform the Services. Kestrel is responsible for the accuracy and completeness of information it provides."
+    },
+    {
+      "id": "3.2",
+      "kind": "para",
+      "section": "3",
+      "number": "3.2",
+      "text": "Kestrel will appoint a representative with authority to approve deliverables, change orders, and invoices. Ardent will appoint an engagement lead with equivalent authority. The representatives will meet regularly to review progress, risks, and dependencies."
+    },
+    {
+      "id": "3.3",
+      "kind": "para",
+      "section": "3",
+      "number": "3.3",
+      "text": "Each Party will comply with the laws and regulations applicable to its business and its performance under this Agreement, including applicable data protection, export control, anti-bribery, and sanctions laws."
+    },
+    {
+      "id": "3.4",
+      "kind": "para",
+      "section": "3",
+      "number": "3.4",
+      "text": "Dates and deadlines depend on Kestrel providing the agreed inputs and approvals. If a delay is caused by Kestrel, Ardent is entitled to a reasonable adjustment to the timetable and any affected fees, provided that Ardent notifies Kestrel promptly."
+    },
+    {
+      "id": "4-h",
+      "kind": "heading",
+      "section": "4",
+      "title": "Fees, expenses and payment"
+    },
+    {
+      "id": "4.1",
+      "kind": "para",
+      "section": "4",
+      "number": "4.1",
+      "text": "Kestrel will pay the fees set out in each SOW. Unless stated otherwise, fees are exclusive of value added tax and any other applicable taxes, which will be added where required by law."
+    },
+    {
+      "id": "4.2",
+      "kind": "para",
+      "section": "4",
+      "number": "4.2",
+      "text": "Ardent will invoice monthly in arrears unless an SOW states otherwise. Kestrel will pay each undisputed invoice within thirty days of the invoice date. All amounts are stated and payable in pounds sterling."
+    },
+    {
+      "id": "4.3",
+      "kind": "para",
+      "section": "4",
+      "number": "4.3",
+      "text": "Late payment will attract interest at the rate of four percent above the Bank of England base rate from the due date until payment is made, calculated daily. Ardent may suspend Services for invoices that remain unpaid for more than thirty days after written notice."
+    },
+    {
+      "id": "4.4",
+      "kind": "para",
+      "section": "4",
+      "number": "4.4",
+      "text": "Ardent will obtain Kestrel’s written approval before incurring travel or other material expenses. Approved expenses will be reimbursed at cost and supported by appropriate receipts."
+    },
+    {
+      "id": "4.5",
+      "kind": "para",
+      "section": "4",
+      "number": "4.5",
+      "text": "If Kestrel disputes an invoice in good faith, it will notify Ardent within ten Business Days, giving reasons and the amount disputed. Kestrel will pay the undisputed balance on time. The Parties will work in good faith to resolve the dispute promptly."
+    },
+    {
+      "id": "5-h",
+      "kind": "heading",
+      "section": "5",
+      "title": "Intellectual property"
+    },
+    {
+      "id": "5.1",
+      "kind": "para",
+      "section": "5",
+      "number": "5.1",
+      "text": "Each Party retains all rights in intellectual property that it owned or developed before this Agreement or independently of the Services. Nothing in this Agreement transfers ownership of a Party’s background intellectual property."
+    },
+    {
+      "id": "5.2",
+      "kind": "para",
+      "section": "5",
+      "number": "5.2",
+      "text": "Kestrel retains all rights in its data, trademarks, content, and other materials provided to Ardent. Kestrel grants Ardent a non-exclusive, royalty-free licence to use those materials solely to perform the Services."
+    },
+    {
+      "id": "5.3",
+      "kind": "para",
+      "section": "5",
+      "number": "5.3",
+      "text": "Subject to payment of the relevant fees, Ardent assigns to Kestrel all rights in the Deliverables created specifically for Kestrel under an SOW. Ardent retains ownership of its tools, methodologies, libraries, and pre-existing materials."
+    },
+    {
+      "id": "5.4",
+      "kind": "para",
+      "section": "5",
+      "number": "5.4",
+      "text": "To the extent that a Deliverable incorporates Ardent background materials, Ardent grants Kestrel a perpetual, non-exclusive, royalty-free licence to use those materials as part of the Deliverable and for Kestrel’s internal business purposes."
+    },
+    {
+      "id": "5.5",
+      "kind": "para",
+      "section": "5",
+      "number": "5.5",
+      "text": "Third-party software and open-source components are governed by their own licence terms. Ardent will identify material third-party components in an SOW or in the relevant Deliverable documentation."
+    },
+    {
+      "id": "6-h",
+      "kind": "heading",
+      "section": "6",
+      "title": "Confidentiality"
+    },
+    {
+      "id": "6.1",
+      "kind": "para",
+      "section": "6",
+      "number": "6.1",
+      "text": "Each Party will keep the other Party’s Confidential Information confidential and will use it only for the purposes of this Agreement. The receiving Party will apply at least the same degree of care that it applies to its own confidential information, and no less than reasonable care."
+    },
+    {
+      "id": "6.2",
+      "kind": "para",
+      "section": "6",
+      "number": "6.2",
+      "text": "A Party may disclose Confidential Information to its employees, Affiliates, professional advisers, and subcontractors who need to know it and who are bound by confidentiality obligations at least as protective as this clause. The disclosing Party remains responsible for its recipients’ compliance."
+    },
+    {
+      "id": "6.3",
+      "kind": "list",
+      "section": "6",
+      "number": "6.3",
+      "text": "The obligations in this clause do not apply to information that:",
+      "items": [
+        "is or becomes publicly available through no breach of this Agreement;",
+        "was lawfully known to the receiving Party before disclosure;",
+        "is independently developed without use of the Confidential Information; or",
+        "is received from a third party without a duty of confidence."
+      ]
+    },
+    {
+      "id": "6.4",
+      "kind": "para",
+      "section": "6",
+      "number": "6.4",
+      "text": "A Party may disclose Confidential Information where required by law, regulation, or a competent authority, provided that it gives the other Party prompt notice where lawful and reasonably co-operates with any request to limit the disclosure."
+    },
+    {
+      "id": "6.5",
+      "kind": "para",
+      "section": "6",
+      "number": "6.5",
+      "text": "On termination, each Party will return or destroy the other Party’s Confidential Information on request, except for copies retained in routine backup systems or as required by law. The confidentiality obligations survive for five years after termination, and indefinitely for trade secrets."
+    },
+    {
+      "id": "7-h",
+      "kind": "heading",
+      "section": "7",
+      "title": "Data protection and security"
+    },
+    {
+      "id": "7.1",
+      "kind": "para",
+      "section": "7",
+      "number": "7.1",
+      "text": "Each Party will comply with applicable data protection laws, including the UK GDPR and the Data Protection Act 2018. Where Ardent processes personal data on behalf of Kestrel, the Parties will enter into a data processing agreement that forms part of this Agreement."
+    },
+    {
+      "id": "7.2",
+      "kind": "para",
+      "section": "7",
+      "number": "7.2",
+      "text": "Ardent will implement and maintain appropriate technical and organisational measures to protect personal data and Kestrel’s Confidential Information against unauthorised access, loss, alteration, or disclosure."
+    },
+    {
+      "id": "7.3",
+      "kind": "para",
+      "section": "7",
+      "number": "7.3",
+      "text": "Ardent will notify Kestrel without undue delay after becoming aware of a personal data breach affecting Kestrel’s data. The notice will describe the nature of the breach, the data affected, the likely consequences, and the measures taken or proposed."
+    },
+    {
+      "id": "7.4",
+      "kind": "para",
+      "section": "7",
+      "number": "7.4",
+      "text": "Kestrel will ensure that it has a lawful basis for providing personal data to Ardent and will not instruct Ardent to process personal data in a way that would breach applicable law."
+    },
+    {
+      "id": "8-h",
+      "kind": "heading",
+      "section": "8",
+      "title": "Warranties"
+    },
+    {
+      "id": "8.1",
+      "kind": "para",
+      "section": "8",
+      "number": "8.1",
+      "text": "Each Party warrants that it has full power and authority to enter into this Agreement and that its signatory is duly authorised to bind it."
+    },
+    {
+      "id": "8.2",
+      "kind": "para",
+      "section": "8",
+      "number": "8.2",
+      "text": "Ardent warrants that the Services will be performed with reasonable skill and care and in accordance with the applicable SOW. If the Services fail to meet this warranty, Ardent will re-perform the affected Services at no additional charge or, if re-performance is not possible, refund the fees paid for the affected Services."
+    },
+    {
+      "id": "8.3",
+      "kind": "para",
+      "section": "8",
+      "number": "8.3",
+      "text": "Kestrel warrants that it has the rights necessary to provide its materials to Ardent and that Ardent’s use of those materials in accordance with this Agreement will not infringe the rights of any third party."
+    },
+    {
+      "id": "8.4",
+      "kind": "para",
+      "section": "8",
+      "number": "8.4",
+      "text": "Except as expressly stated in this Agreement, all other warranties, conditions, and representations, whether express or implied, are excluded to the fullest extent permitted by law. Nothing in this Agreement excludes liability for fraud, death, or personal injury caused by negligence."
+    },
+    {
+      "id": "9-h",
+      "kind": "heading",
+      "section": "9",
+      "title": "Indemnities"
+    },
+    {
+      "id": "9.1",
+      "kind": "para",
+      "section": "9",
+      "number": "9.1",
+      "text": "Ardent will indemnify Kestrel against any claim that the Deliverables, when used in accordance with this Agreement, infringe the intellectual property rights of a third party. Ardent may, at its option, obtain a licence, modify the affected Deliverable, or refund the fees paid for it."
+    },
+    {
+      "id": "9.2",
+      "kind": "para",
+      "section": "9",
+      "number": "9.2",
+      "text": "Kestrel will indemnify Ardent against any claim arising from Kestrel’s materials, data, or instructions, or from Kestrel’s use of a Deliverable in breach of this Agreement or applicable law."
+    },
+    {
+      "id": "9.3",
+      "kind": "para",
+      "section": "9",
+      "number": "9.3",
+      "text": "The indemnified Party will promptly notify the indemnifying Party of a claim, provide reasonable assistance, and allow the indemnifying Party to control the defence and settlement. The indemnified Party will not settle a claim without the indemnifying Party’s written consent."
+    },
+    {
+      "id": "10-h",
+      "kind": "heading",
+      "section": "10",
+      "title": "Limitation of liability"
+    },
+    {
+      "id": "10.1",
+      "kind": "para",
+      "section": "10",
+      "number": "10.1",
+      "text": "Subject to clause 10.3, each Party’s total aggregate liability arising under or in connection with this Agreement is limited to the greater of the fees paid or payable under the applicable SOW in the twelve months before the event giving rise to the claim, or one hundred thousand pounds."
+    },
+    {
+      "id": "10.2",
+      "kind": "para",
+      "section": "10",
+      "number": "10.2",
+      "text": "Subject to clause 10.3, neither Party is liable for loss of profit, loss of revenue, loss of anticipated savings, loss of business, or any indirect or consequential loss, whether arising in contract, tort, or otherwise."
+    },
+    {
+      "id": "10.3",
+      "kind": "para",
+      "section": "10",
+      "number": "10.3",
+      "text": "Nothing in this Agreement limits or excludes liability for fraud, fraudulent misrepresentation, death or personal injury caused by negligence, or any other liability that cannot be limited or excluded by law."
+    },
+    {
+      "id": "10-callout",
+      "kind": "callout",
+      "section": "10",
+      "label": "Liability note",
+      "text": "The cap in this clause applies separately to each SOW and does not accumulate across SOWs. The Parties will review the cap if the scope or risk profile of an engagement changes materially."
+    },
+    {
+      "id": "11-h",
+      "kind": "heading",
+      "section": "11",
+      "title": "Insurance"
+    },
+    {
+      "id": "11.1",
+      "kind": "para",
+      "section": "11",
+      "number": "11.1",
+      "text": "Ardent will maintain professional indemnity insurance, public liability insurance, and employers’ liability insurance at levels appropriate to the Services and customary for a business of its size and risk profile."
+    },
+    {
+      "id": "11.2",
+      "kind": "para",
+      "section": "11",
+      "number": "11.2",
+      "text": "On request, Ardent will provide certificates or other reasonable evidence of its insurance cover. Ardent will give Kestrel prompt notice if a policy is cancelled or materially reduced."
+    },
+    {
+      "id": "12-h",
+      "kind": "heading",
+      "section": "12",
+      "title": "Term and termination"
+    },
+    {
+      "id": "12.1",
+      "kind": "para",
+      "section": "12",
+      "number": "12.1",
+      "text": "This Agreement starts on the Effective Date and continues until terminated in accordance with this clause. Each SOW starts on the date stated in the SOW and continues for the period stated there or until the Services are completed."
+    },
+    {
+      "id": "12.2",
+      "kind": "para",
+      "section": "12",
+      "number": "12.2",
+      "text": "Either Party may terminate this Agreement for convenience on sixty days’ written notice. Termination does not affect any SOW that the Parties have agreed to continue, unless the terminating Party expressly terminates that SOW as well."
+    },
+    {
+      "id": "12.3",
+      "kind": "para",
+      "section": "12",
+      "number": "12.3",
+      "text": "Either Party may terminate this Agreement or an affected SOW immediately by written notice if the other Party commits a material breach that is not remedied within thirty days of notice, or becomes insolvent or unable to pay its debts."
+    },
+    {
+      "id": "12.4",
+      "kind": "para",
+      "section": "12",
+      "number": "12.4",
+      "text": "On termination, Kestrel will pay for Services performed and approved expenses incurred up to the effective date of termination. Ardent will provide reasonable transition assistance and return or destroy Kestrel’s materials in accordance with clause 6."
+    },
+    {
+      "id": "12.5",
+      "kind": "para",
+      "section": "12",
+      "number": "12.5",
+      "text": "Clauses that by their nature should survive termination will continue in effect, including clauses relating to confidentiality, intellectual property, payment, indemnities, liability, and governing law."
+    },
+    {
+      "id": "13-h",
+      "kind": "heading",
+      "section": "13",
+      "title": "Force majeure"
+    },
+    {
+      "id": "13.1",
+      "kind": "para",
+      "section": "13",
+      "number": "13.1",
+      "text": "Neither Party is liable for a failure or delay in performance caused by an event beyond its reasonable control, including natural disaster, war, terrorism, civil unrest, epidemic, failure of public infrastructure, or an act of government."
+    },
+    {
+      "id": "13.2",
+      "kind": "para",
+      "section": "13",
+      "number": "13.2",
+      "text": "The affected Party will notify the other Party promptly, use reasonable efforts to mitigate the effect, and resume performance as soon as reasonably practicable. The other Party may suspend affected obligations during the event."
+    },
+    {
+      "id": "13.3",
+      "kind": "para",
+      "section": "13",
+      "number": "13.3",
+      "text": "If a force majeure event continues for more than thirty days, either Party may terminate the affected SOW by written notice without liability for the unperformed portion."
+    },
+    {
+      "id": "14-h",
+      "kind": "heading",
+      "section": "14",
+      "title": "Notices"
+    },
+    {
+      "id": "14.1",
+      "kind": "para",
+      "section": "14",
+      "number": "14.1",
+      "text": "Notices under this Agreement must be in writing and delivered by hand, sent by recorded post, or sent by email to the addresses on the cover page. A notice is effective on delivery, or on the next Business Day if delivered outside normal business hours."
+    },
+    {
+      "id": "14.2",
+      "kind": "para",
+      "section": "14",
+      "number": "14.2",
+      "text": "A Party may change its notice details by giving the other Party ten Business Days’ written notice. Notices relating to breach, termination, or indemnities must also be sent by recorded post."
+    },
+    {
+      "id": "15-h",
+      "kind": "heading",
+      "section": "15",
+      "title": "Governing law and disputes"
+    },
+    {
+      "id": "15.1",
+      "kind": "para",
+      "section": "15",
+      "number": "15.1",
+      "text": "This Agreement and any dispute arising out of or in connection with it, including non-contractual disputes, are governed by the laws of England and Wales."
+    },
+    {
+      "id": "15.2",
+      "kind": "para",
+      "section": "15",
+      "number": "15.2",
+      "text": "The Parties submit to the exclusive jurisdiction of the courts of England and Wales. Before starting proceedings, the Parties will attempt in good faith to resolve the dispute through senior representatives for at least twenty Business Days."
+    },
+    {
+      "id": "16-h",
+      "kind": "heading",
+      "section": "16",
+      "title": "General"
+    },
+    {
+      "id": "16.1",
+      "kind": "para",
+      "section": "16",
+      "number": "16.1",
+      "text": "This Agreement, together with its SOWs and schedules, is the entire agreement between the Parties and supersedes all prior discussions, proposals, and understandings relating to its subject matter."
+    },
+    {
+      "id": "16.2",
+      "kind": "para",
+      "section": "16",
+      "number": "16.2",
+      "text": "No variation of this Agreement is effective unless made in writing and signed by authorised representatives of both Parties. A waiver of a breach is not a waiver of any subsequent breach."
+    },
+    {
+      "id": "16.3",
+      "kind": "para",
+      "section": "16",
+      "number": "16.3",
+      "text": "Neither Party may assign or transfer this Agreement without the other Party’s prior written consent, except to an Affiliate or in connection with a merger, acquisition, or sale of substantially all of its assets."
+    },
+    {
+      "id": "16.4",
+      "kind": "para",
+      "section": "16",
+      "number": "16.4",
+      "text": "If any provision of this Agreement is found to be invalid or unenforceable, the remaining provisions will continue in full force. The Parties will replace the invalid provision with a valid provision that gives effect to their original intention."
+    },
+    {
+      "id": "16.5",
+      "kind": "para",
+      "section": "16",
+      "number": "16.5",
+      "text": "A person who is not a Party to this Agreement has no right to enforce any of its terms under the Contracts (Rights of Third Parties) Act 1999."
+    },
+    {
+      "id": "16.6",
+      "kind": "para",
+      "section": "16",
+      "number": "16.6",
+      "text": "This Agreement may be executed in counterparts. Each counterpart is an original and all counterparts together constitute one instrument. Electronic signatures are permitted."
+    },
+    {
+      "id": "17-h",
+      "kind": "heading",
+      "section": "17",
+      "title": "Service levels and credits"
+    },
+    {
+      "id": "17.1",
+      "kind": "para",
+      "section": "17",
+      "number": "17.1",
+      "text": "Where an SOW identifies a service as business-critical, Ardent will use reasonable endeavours to meet the availability target stated in that SOW. Availability is measured monthly, excluding scheduled maintenance and events outside Ardent’s reasonable control."
+    },
+    {
+      "id": "17.2",
+      "kind": "para",
+      "section": "17",
+      "number": "17.2",
+      "text": "If Ardent fails to meet an agreed availability target in a calendar month, Kestrel may request a service credit calculated against the monthly fees for the affected service. Service credits are the sole remedy for the availability shortfall and may not exceed fifteen percent of the monthly fee."
+    },
+    {
+      "id": "18-h",
+      "kind": "heading",
+      "section": "18",
+      "title": "Transition and exit assistance"
+    },
+    {
+      "id": "18.1",
+      "kind": "para",
+      "section": "18",
+      "number": "18.1",
+      "text": "On expiry or termination of an SOW, Ardent will provide reasonable transition assistance for up to ninety days at the rates in effect immediately before termination. Assistance may include knowledge transfer, documentation, access handover, and support for a successor provider."
+    },
+    {
+      "id": "18.2",
+      "kind": "para",
+      "section": "18",
+      "number": "18.2",
+      "text": "Ardent will not be required to transfer ownership of its background materials or third-party tools. It will, however, provide the documentation and access reasonably necessary for Kestrel to continue receiving the Services or transition them to another provider."
+    },
+    {
+      "id": "18.3",
+      "kind": "para",
+      "section": "18",
+      "number": "18.3",
+      "text": "Any transition services that exceed the scope of this clause will be agreed in a separate SOW or change order. Fees for transition services will be invoiced monthly in arrears and paid in accordance with clause 4."
+    },
+    {
+      "id": "19-h",
+      "kind": "heading",
+      "section": "19",
+      "title": "Audit and assurance"
+    },
+    {
+      "id": "19.1",
+      "kind": "para",
+      "section": "19",
+      "number": "19.1",
+      "text": "Ardent will maintain records of the Services in sufficient detail to demonstrate compliance with this Agreement and the applicable SOW. Records will be retained for the period required by law and for at least three years after the end of the relevant engagement."
+    },
+    {
+      "id": "19.2",
+      "kind": "para",
+      "section": "19",
+      "number": "19.2",
+      "text": "Kestrel may request an audit of Ardent’s compliance with this Agreement no more than once in any twelve-month period, on at least thirty days’ written notice. Audits will be conducted during normal business hours and in a manner that does not disrupt the Services."
+    },
+    {
+      "id": "19.3",
+      "kind": "para",
+      "section": "19",
+      "number": "19.3",
+      "text": "Ardent will respond to reasonable security questionnaires and due-diligence requests within fifteen Business Days. If a request requires material additional work, the Parties will agree the scope and fees before the work starts."
+    },
+    {
+      "id": "19.4",
+      "kind": "para",
+      "section": "19",
+      "number": "19.4",
+      "text": "Each Party will bear its own costs of an audit, unless the audit reveals a material breach of this Agreement, in which case Ardent will reimburse Kestrel’s reasonable audit costs."
+    },
+    {
+      "id": "20-h",
+      "kind": "heading",
+      "section": "20",
+      "title": "Anti-bribery and sanctions"
+    },
+    {
+      "id": "20.1",
+      "kind": "para",
+      "section": "20",
+      "number": "20.1",
+      "text": "Each Party will comply with the Bribery Act 2010 and all other applicable anti-corruption laws. Neither Party will offer, promise, or accept any financial or other advantage to influence the outcome of a business decision."
+    },
+    {
+      "id": "20.2",
+      "kind": "para",
+      "section": "20",
+      "number": "20.2",
+      "text": "Each Party will comply with applicable sanctions and export-control laws. Neither Party will use the Services in connection with a sanctioned person, entity, or territory."
+    },
+    {
+      "id": "20.3",
+      "kind": "para",
+      "section": "20",
+      "number": "20.3",
+      "text": "A Party will notify the other Party promptly if it becomes aware of a breach or suspected breach of this clause. The Parties will co-operate in good faith to investigate and remediate the issue."
+    },
+    {
+      "id": "20.4",
+      "kind": "para",
+      "section": "20",
+      "number": "20.4",
+      "text": "A material breach of this clause is a material breach of this Agreement and may be grounds for immediate termination under clause 12.3."
+    },
+    {
+      "id": "21-h",
+      "kind": "heading",
+      "section": "21",
+      "title": "Publicity and references"
+    },
+    {
+      "id": "21.1",
+      "kind": "para",
+      "section": "21",
+      "number": "21.1",
+      "text": "Neither Party will issue a press release or public announcement about this Agreement without the other Party’s prior written consent, except where required by law or regulation."
+    },
+    {
+      "id": "21.2",
+      "kind": "para",
+      "section": "21",
+      "number": "21.2",
+      "text": "Ardent may identify Kestrel as a customer and describe the Services in a case study or reference only with Kestrel’s prior written approval. Kestrel may withdraw its approval at any time."
+    },
+    {
+      "id": "21.3",
+      "kind": "para",
+      "section": "21",
+      "number": "21.3",
+      "text": "Neither Party grants the other a licence to use its name, logo, or trademarks except as expressly set out in this clause or approved in writing."
+    }
+  ],
+  "schedules": [
+    {
+      "id": "A",
+      "title": "Services and deliverables",
+      "intro": "This Schedule describes the baseline workstreams for the initial engagement. Detailed acceptance criteria and delivery dates will be confirmed in each Statement of Work.",
+      "table": {
+        "columns": [
+          "Workstream",
+          "Deliverable",
+          "Timing"
+        ],
+        "widths": [
+          "24%",
+          "56%",
+          "20%"
+        ],
+        "rows": [
+          [
+            "Discovery and architecture",
+            "Current-state review, target architecture, delivery roadmap, and risk register",
+            "Weeks 1–3"
+          ],
+          [
+            "Platform engineering",
+            "Environment foundations, CI/CD pipeline, observability baseline, and runbooks",
+            "Weeks 2–8"
+          ],
+          [
+            "Product delivery",
+            "Two delivery squads, fortnightly releases, and product analytics instrumentation",
+            "Weeks 4–24"
+          ],
+          [
+            "Cloud operations",
+            "Incident process, cost guardrails, backup validation, and monthly service review",
+            "Weeks 6–24"
+          ],
+          [
+            "Handover",
+            "Technical documentation, training sessions, and transition plan",
+            "Weeks 22–24"
+          ]
+        ]
+      },
+      "notes": [
+        "Workstreams may run in parallel. Ardent will confirm resourcing and dependencies in the relevant SOW.",
+        "Any material change to scope, timing, or acceptance criteria will be handled through the change-control process in clause 2.3."
+      ]
+    },
+    {
+      "id": "B",
+      "title": "Fees and payment",
+      "intro": "Fees are charged on a time-and-materials basis unless an SOW states a fixed fee or milestone payment. Rates are exclusive of VAT and expenses.",
+      "table": {
+        "columns": [
+          "Role",
+          "Day rate",
+          "Typical allocation"
+        ],
+        "widths": [
+          "38%",
+          "24%",
+          "38%"
+        ],
+        "rows": [
+          [
+            "Engagement lead",
+            "£1,150",
+            "Planning, governance, and executive reporting"
+          ],
+          [
+            "Principal engineer",
+            "£950",
+            "Architecture, technical leadership, and reviews"
+          ],
+          [
+            "Senior engineer",
+            "£775",
+            "Delivery, integration, and platform engineering"
+          ],
+          [
+            "Cloud operations engineer",
+            "£700",
+            "Reliability, security operations, and cost control"
+          ],
+          [
+            "Product designer",
+            "£650",
+            "Product discovery, interaction design, and research"
+          ]
+        ]
+      },
+      "notes": [
+        "Invoices are issued monthly in arrears and are payable within thirty days.",
+        "Pre-approved travel and material expenses are reimbursed at cost.",
+        "Rates are reviewed annually and any change will be agreed in writing before it takes effect."
+      ]
+    },
+    {
+      "id": "C",
+      "title": "Security addendum",
+      "intro": "This Schedule records the minimum security controls that apply to the Services. Additional controls may be agreed for regulated data or customer-facing production systems.",
+      "table": {
+        "columns": [
+          "Control area",
+          "Requirement",
+          "Evidence"
+        ],
+        "widths": [
+          "26%",
+          "48%",
+          "26%"
+        ],
+        "rows": [
+          [
+            "Access control",
+            "Role-based access, least privilege, and quarterly access reviews",
+            "Access matrix and review record"
+          ],
+          [
+            "Encryption",
+            "Encryption in transit and at rest for customer data",
+            "Architecture and configuration note"
+          ],
+          [
+            "Vulnerability management",
+            "Dependency scanning and remediation targets by severity",
+            "Scan reports and remediation log"
+          ],
+          [
+            "Incident response",
+            "Documented escalation, notification, and post-incident review process",
+            "Runbook and incident summary"
+          ],
+          [
+            "Business continuity",
+            "Backup validation and restoration testing at least twice a year",
+            "Test results and recovery report"
+          ]
+        ]
+      },
+      "notes": [
+        "Ardent will notify Kestrel of material changes to these controls before they take effect.",
+        "Kestrel is responsible for configuring its own systems and user permissions in line with its internal policies."
+      ]
+    }
+  ],
+  "pageBudget": 30
+}

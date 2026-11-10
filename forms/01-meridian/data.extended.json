@@ -1,0 +1,163 @@
+{
+  "buyer": {
+    "name": "Meridian Works Ltd",
+    "shortName": "Meridian",
+    "mark": "M",
+    "tagline": "Infrastructure, procurement & operations",
+    "address": [
+      "8 Finsbury Circus",
+      "London EC2M 7EB"
+    ],
+    "companyNumber": "Company No. 09217441",
+    "email": "suppliers@meridianworks.co.uk",
+    "website": "meridianworks.co.uk",
+    "formOwner": "Procurement & Supplier Risk"
+  },
+  "options": {
+    "countries": [
+      "United Kingdom",
+      "Ireland",
+      "Germany",
+      "France",
+      "Netherlands",
+      "Denmark",
+      "United States",
+      "Other"
+    ],
+    "currencies": [
+      "GBP",
+      "EUR",
+      "USD"
+    ],
+    "yesNo": [
+      "Yes",
+      "No"
+    ]
+  },
+  "document": {
+    "type": "Supplier Onboarding Form",
+    "shortTitle": "Supplier onboarding",
+    "version": "2.0",
+    "classification": "Confidential",
+    "owner": "Procurement & Supplier Risk",
+    "issued": "10 Nov 2026",
+    "due": "30 Nov 2026",
+    "summary": "Use this form to provide the company, tax, banking, insurance, and compliance information required to onboard a new supplier to Meridian Works.",
+    "instructions": [
+      "Complete all required fields using the legal name shown on your company registration documents.",
+      "Provide bank details that match the supplier legal name. Changes after submission require written confirmation.",
+      "Attach your certificate of incorporation, insurance certificates, and any relevant compliance certificates.",
+      "Meridian will review the submission and contact the primary contact within five business days."
+    ],
+    "number": "MER-SUP-2026-044",
+    "status": {
+      "label": "Approved",
+      "key": "approved"
+    }
+  },
+  "supplier": {
+    "legalName": "Halcyon Industrial Ltd",
+    "tradingName": "Halcyon Industrial",
+    "companyNumber": "12884001",
+    "country": "United Kingdom",
+    "incorporationDate": "03 Feb 2021",
+    "website": "halcyonindustrial.co.uk",
+    "industry": "Industrial maintenance & fabrication",
+    "registeredAddress": {
+      "line1": "Halcyon Works, 14 River Road",
+      "line2": "Hunslet",
+      "city": "Leeds",
+      "postcode": "LS10 1AB",
+      "country": "United Kingdom"
+    },
+    "primaryContact": {
+      "name": "Priya Nair",
+      "role": "Head of Commercial",
+      "email": "priya@halcyonindustrial.co.uk",
+      "phone": "+44 113 555 0190"
+    },
+    "billingContact": {
+      "name": "Oliver Grant",
+      "role": "Finance Director",
+      "email": "finance@halcyonindustrial.co.uk",
+      "phone": "+44 113 555 0191",
+      "poRequired": "Yes"
+    },
+    "tax": {
+      "vatNumber": "GB 998 2210 44",
+      "taxId": "UTR 21884 7001",
+      "taxCountry": "United Kingdom",
+      "currency": "GBP"
+    },
+    "bank": {
+      "accountName": "Halcyon Industrial Ltd",
+      "bankName": "Lloyds Bank plc",
+      "accountNumber": "12345678",
+      "sortCode": "30-96-26",
+      "iban": "GB29 LOYD 3096 2612 3456 78",
+      "swift": "LOYDGB21"
+    },
+    "ownership": [
+      {
+        "name": "Priya Nair",
+        "role": "Director",
+        "ownership": "38%",
+        "country": "United Kingdom"
+      },
+      {
+        "name": "Oliver Grant",
+        "role": "Director",
+        "ownership": "27%",
+        "country": "United Kingdom"
+      },
+      {
+        "name": "Sofia Ahmed",
+        "role": "Shareholder",
+        "ownership": "20%",
+        "country": "United Kingdom"
+      },
+      {
+        "name": "Henrik Larsen",
+        "role": "Shareholder",
+        "ownership": "15%",
+        "country": "Denmark"
+      }
+    ],
+    "insurance": {
+      "professionalIndemnity": "£3,000,000",
+      "publicLiability": "£10,000,000",
+      "employersLiability": "£10,000,000",
+      "insurer": "Zurich",
+      "expiry": "30 Sep 2027"
+    },
+    "certifications": {
+      "iso27001": true,
+      "iso9001": true,
+      "cyber": true,
+      "modernSlavery": true,
+      "dpa": true
+    },
+    "attachments": {
+      "incorporation": true,
+      "insurance": true,
+      "iso": true,
+      "modernSlavery": true,
+      "bankLetter": true
+    },
+    "compliance": {
+      "sanctions": true,
+      "antiBribery": true,
+      "conflict": true,
+      "dataProtection": true
+    },
+    "notes": "Halcyon Industrial supports planned and reactive maintenance across manufacturing and logistics sites. Our integrated management system covers quality, environmental performance, and information security. A current modern slavery statement and insurance schedule are attached to this submission.",
+    "signatory": {
+      "name": "Priya Nair",
+      "title": "Head of Commercial",
+      "email": "priya@halcyonindustrial.co.uk",
+      "date": "10 Nov 2026"
+    },
+    "consent": true
+  },
+  "pageBudget": 4
+}

@@ -1,0 +1,41 @@
+{
+  "carrier": {
+    "name": "Northline Express",
+    "shortName": "Northline",
+    "mark": "N",
+    "tagline": "Domestic & international parcel network",
+    "website": "northline.example",
+    "support": "northline.example/help"
+  },
+  "shipFrom": {
+    "name": "Ardent Fulfilment",
+    "address1": "Unit 7, 42 Bermondsey Street",
+    "address2": "London",
+    "postcode": "SE1 3UD",
+    "country": "United Kingdom"
+  },
+  "shipTo": {
+    "name": "Daniel Rook",
+    "company": "Rook Engineering Ltd",
+    "address1": "Unit 4, 18 Tanner Street",
+    "address2": "Manchester",
+    "postcode": "M1 2AB",
+    "country": "United Kingdom",
+    "phone": "+44 161 555 0142"
+  },
+  "shipment": {
+    "date": "10 Nov 2026",
+    "service": "EXPRESS 24",
+    "network": "UK NEXT DAY",
+    "weight": "3.2 kg",
+    "dimensions": "32 × 24 × 12 cm",
+    "parcel": "1 of 1",
+    "sortCode": "MAN-24",
+    "hub": "Manchester Hub",
+    "orderRef": "ORD-2026-1184",
+    "reference": "Customer ref: KL-8841",
+    "instructions": "Signature required. Deliver to goods-in entrance.",
+    "tracking": "NLX 4821 9067 3314",
+    "barcodeValue": "NLX482190673314"
+  }
+}

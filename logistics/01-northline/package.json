@@ -1,0 +1,23 @@
+{
+  "name": "forkpdf-northline-shipping-label-example",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "Northline Express 100x150mm shipping label rendered through the ForkPDF API.",
+  "scripts": {
+    "render": "tsx render.ts",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "bwip-js": "^4.11.4",
+    "forkpdf": "^1.7.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

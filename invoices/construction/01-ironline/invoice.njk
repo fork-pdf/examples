@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ironline Construction — a construction progress-billing invoice rendered by the ForkPDF API.">
+  <title>Ironline Construction — Application {{ project.applicationNumber }}</title>
+</head>
+<body>
+
+{% macro money(value) %}{{ value.toLocaleString('en-GB', { style: 'currency', currency: 'GBP' }) }}{% endmacro %}
+
+{% macro brandHeader(contractor, project) %}
+<header class="invoice-header" data-testid="header">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <div>
+      <p class="brand-name">{{ contractor.name }}</p>
+      <p class="brand-tagline">{{ contractor.tagline }}</p>
+    </div>
+  </div>
+  <div class="invoice-meta">
+    <div class="invoice-meta-top">
+      <p class="invoice-kicker">Application for payment</p>
+      <span class="status status--{{ project.status | lower }}">{{ project.status }}</span>
+    </div>
+    <h1 class="invoice-title">Application</h1>
+    <dl class="meta-list">
+      <div>
+        <dt>Application</dt>
+        <dd>{{ project.applicationNumber }}</dd>
+      </div>
+      <div>
+        <dt>Issued</dt>
+        <dd>{{ project.issued }}</dd>
+      </div>
+      <div>
+        <dt>Due</dt>
+        <dd>{{ project.due }}</dd>
+      </div>
+    </dl>
+  </div>
+</header>
+{% endmacro %}
+
+{% macro continuationHeader(contractor, project) %}
+<header class="continuation-header">
+  <div class="continuation-brand">
+    <span class="continuation-mark" aria-hidden="true"></span>
+    <div class="continuation-brand-text">
+      <span class="continuation-name">{{ contractor.name }}</span>
+      <span class="continuation-tagline">{{ contractor.tagline }}</span>
+    </div>
+  </div>
+  <div class="continuation-meta">Application {{ project.applicationNumber }} · {{ project.number }} · Continued</div>
+</header>
+{% endmacro %}
+
+{% macro pageIntro(project, owner, contractor, architect, contract, contractSum, notes) %}
+<section class="page-intro" data-testid="parties">
+  <div class="intro-label">
+    <span class="signal-dot" aria-hidden="true"></span>
+    <span>{{ project.number }} · {{ project.period }} · Application {{ project.applicationNumber }}</span>
+  </div>
+  <div class="intro-grid">
+    <div class="intro-block">
+      <p class="eyebrow">Project</p>
+      <p class="project-name">{{ project.name }}</p>
+      <p class="project-address">{{ project.address }}</p>
+      <p class="project-meta">Contract {{ project.contractDate }}</p>
+    </div>
+    <div class="intro-block">
+      <p class="eyebrow">Owner</p>
+      <p class="project-name">{{ owner.name }}</p>
+      <address>
+        {% for line in owner.address %}{{ line }}<br>{% endfor %}
+        {{ owner.contact }} · {{ owner.email }}
+      </address>
+    </div>
+    <div class="intro-block">
+      <p class="eyebrow">Contractor / architect</p>
+      <p class="project-name">{{ contractor.name }}</p>
+      <p class="project-address">{{ architect.name }}<br>{{ architect.email }}</p>
+    </div>
+    <div class="intro-block intro-contract">
+      <p class="eyebrow">Contract</p>
+      <div class="contract-stats">
+        <div><span class="stat-label">Original</span><span class="stat-value">{{ money(contract.originalSum) }}</span></div>
+        <div><span class="stat-label">Changes</span><span class="stat-value">{{ money(contract.changeOrders) }}</span></div>
+        <div><span class="stat-label">To date</span><span class="stat-value">{{ money(contractSum) }}</span></div>
+        <div><span class="stat-label">Retainage</span><span class="stat-value">{{ (contract.retainageRate * 100) | round(0) }}%</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="intro-note"><span class="intro-note-label">Certification note</span>{{ notes }}</p>
+</section>
+{% endmacro %}
+
+{% macro sovTable(items, broughtForward, carriedForward) %}
+<table class="sov-table">
+  <colgroup>
+    <col style="width: 8%">
+    <col style="width: 34%">
+    <col style="width: 14%">
+    <col style="width: 13%">
+    <col style="width: 13%">
+    <col style="width: 13%">
+    <col style="width: 5%">
+  </colgroup>
+  <thead>
+    <tr>
+      <th scope="col">Item</th>
+      <th scope="col">Description</th>
+      <th scope="col" class="num">Scheduled</th>
+      <th scope="col" class="num">Previous</th>
+      <th scope="col" class="num">This period</th>
+      <th scope="col" class="num">Total</th>
+      <th scope="col" class="num">%</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% if broughtForward %}
+    <tr class="carry-row" data-role="brought-forward">
+      <td colspan="5">Brought forward</td>
+      <td class="num">{{ broughtForward }}</td>
+      <td></td>
+    </tr>
+    {% endif %}
+    {% for item in items %}
+      {% set itemTotal = item.previousCompleted + item.thisPeriod %}
+    <tr class="sov-row">
+      <td class="item-no">{{ item.item }}</td>
+      <td>
+        <span class="line-name">{{ item.description }}</span>
+        <span class="line-detail">{{ item.detail }}</span>
+      </td>
+      <td class="num">{{ money(item.scheduledValue) }}</td>
+      <td class="num">{{ money(item.previousCompleted) }}</td>
+      <td class="num">{{ money(item.thisPeriod) }}</td>
+      <td class="num">{{ money(itemTotal) }}</td>
+      <td class="num percent">{{ ((itemTotal / item.scheduledValue) * 100) | round(0) }}%</td>
+    </tr>
+    {% endfor %}
+    {% if carriedForward %}
+    <tr class="carry-row" data-role="carried-forward">
+      <td colspan="5">Carried forward</td>
+      <td class="num">{{ carriedForward }}</td>
+      <td></td>
+    </tr>
+    {% endif %}
+  </tbody>
+</table>
+{% endmacro %}
+
+{% macro totalsBlock(contract, contractSum, totalCompleted, retainage, currentDue, tax, totalDue, taxLabel) %}
+<section class="totals" data-testid="totals" aria-label="Payment summary">
+  <div class="totals-inner">
+    <div class="total-row">
+      <span class="label">Contract sum to date</span>
+      <span class="value">{{ money(contractSum) }}</span>
+    </div>
+    <div class="total-row">
+      <span class="label">Total completed</span>
+      <span class="value">{{ money(totalCompleted) }}</span>
+    </div>
+    <div class="total-row">
+      <span class="label">Retainage held ({{ (contract.retainageRate * 100) | round(0) }}%)</span>
+      <span class="value">{{ money(retainage) }}</span>
+    </div>
+    <div class="total-row">
+      <span class="label">Previous payments</span>
+      <span class="value">{{ money(contract.previousPayments) }}</span>
+    </div>
+    <div class="total-row">
+      <span class="label">Current payment due</span>
+      <span class="value">{{ money(currentDue) }}</span>
+    </div>
+    <div class="total-row">
+      <span class="label">{{ taxLabel }}</span>
+      <span class="value">{{ money(tax) }}</span>
+    </div>
+    <div class="total-row total-due" data-testid="total-due">
+      <span class="label">Total due</span>
+      <span class="value">{{ money(totalDue) }}</span>
+    </div>
+  </div>
+</section>
+{% endmacro %}
+
+{% macro approvalBlock(contractor, owner, architect, payment) %}
+<section class="approval" data-testid="approval" aria-label="Remittance and certification">
+  <div class="approval-remit">
+    <p class="eyebrow">Remittance</p>
+    <p class="payment-method">{{ payment.method }}</p>
+    <p>{{ payment.accountName }}<br>Sort {{ payment.sortCode }} · Account {{ payment.accountNumber }}<br>IBAN {{ payment.iban }}</p>
+    <p class="reference">Reference <strong>{{ payment.reference }}</strong></p>
+  </div>
+  <div class="signature">
+    <p class="eyebrow">Contractor certification</p>
+    <p class="signature-name">Signed for {{ contractor.name }}</p>
+    <div class="signature-line"></div>
+    <p class="signature-meta">Name / Position / Date</p>
+  </div>
+  <div class="signature">
+    <p class="eyebrow">Owner / architect approval</p>
+    <p class="signature-name">Signed for {{ owner.name }} / {{ architect.name }}</p>
+    <div class="signature-line"></div>
+    <p class="signature-meta">Name / Position / Date</p>
+  </div>
+</section>
+{% endmacro %}
+
+{% macro footerBlock(contractor, pageNumber, totalPages) %}
+<footer class="footer" data-testid="footer-{{ pageNumber }}">
+  <span>{{ contractor.email }} · {{ contractor.website }}</span>
+  <span>{{ contractor.vat }} · Page {{ pageNumber }} of {{ totalPages }}</span>
+</footer>
+{% endmacro %}
+
+{% set pageSizes = pageSizes | default([]) %}
+{% if pageSizes.length == 0 %}
+  {% if items.length <= 10 %}
+    {% set pageSizes = [items.length] %}
+  {% else %}
+    {% set pageSizes = [10] %}
+    {% set remaining = items.length - 10 %}
+    {% for i in range(0, items.length) %}
+      {% if remaining > 8 %}
+        {% set pageSizes = pageSizes.concat([12]) %}
+        {% set remaining = remaining - 12 %}
+      {% endif %}
+    {% endfor %}
+    {% if remaining > 0 %}
+      {% set pageSizes = pageSizes.concat([remaining]) %}
+    {% endif %}
+  {% endif %}
+{% endif %}
+
+{% set totalPages = 0 %}
+{% set start = 0 %}
+{% for size in pageSizes %}
+  {% if start < items.length %}
+    {% set totalPages = totalPages + 1 %}
+  {% endif %}
+  {% set start = start + size %}
+{% endfor %}
+{% set pageBudget = pageBudget | default(totalPages) %}
+
+{% set totalCompleted = 0 %}
+{% set thisPeriodTotal = 0 %}
+{% for item in items %}
+  {% set totalCompleted = totalCompleted + item.previousCompleted + item.thisPeriod %}
+  {% set thisPeriodTotal = thisPeriodTotal + item.thisPeriod %}
+{% endfor %}
+{% set contractSum = contract.originalSum + contract.changeOrders %}
+{% set retainage = totalCompleted * contract.retainageRate %}
+{% set currentDue = totalCompleted - retainage - contract.previousPayments %}
+{% set taxAmount = currentDue * tax.rate %}
+{% set totalDue = currentDue + taxAmount %}
+
+{% set start = 0 %}
+{% set running = 0 %}
+{% set pageNumber = 0 %}
+
+{% for size in pageSizes %}
+  {% set pageItems = items.slice(start, start + size) %}
+  {% if pageItems.length > 0 %}
+    {% set pageNumber = pageNumber + 1 %}
+
+    {% set pageSubtotal = 0 %}
+    {% for item in pageItems %}
+      {% set pageSubtotal = pageSubtotal + item.previousCompleted + item.thisPeriod %}
+    {% endfor %}
+
+    {% set broughtForward = null %}
+    {% if pageNumber > 1 %}
+      {% set broughtForward = running.toLocaleString('en-GB', { style: 'currency', currency: 'GBP' }) %}
+    {% endif %}
+
+    {% set carriedForward = null %}
+    {% if pageNumber < totalPages %}
+      {% set carriedForward = (running + pageSubtotal).toLocaleString('en-GB', { style: 'currency', currency: 'GBP' }) %}
+    {% endif %}
+
+    {% set pageClass = 'page--first' if pageNumber == 1 else ('page--last' if pageNumber == totalPages else 'page--middle') %}
+
+<main
+  class="page {{ pageClass }}"
+  data-layout="{{ 'single' if totalPages == 1 else 'multi-page' }}"
+  data-page-budget="{{ pageBudget }}"
+  data-page-sizes="{{ pageSizes | join(',') }}"
+  data-measure-pass="{{ measurePass | default(0) }}"
+  data-page="{{ pageNumber }}"
+  data-testid="page-{{ pageNumber }}"
+>
+  {% if pageNumber == 1 %}
+  {{ brandHeader(contractor, project) }}
+  {{ pageIntro(project, owner, contractor, architect, contract, contractSum, notes) }}
+  {% else %}
+  {{ continuationHeader(contractor, project) }}
+  {% endif %}
+
+  <section class="items" data-testid="items-{{ pageNumber }}" aria-label="Schedule of values">
+    {{ sovTable(pageItems, broughtForward, carriedForward) }}
+    {% if pageNumber == totalPages and totalPages > 1 %}
+    <section class="invoice-summary" data-testid="invoice-summary">
+      {{ totalsBlock(contract, contractSum, totalCompleted, retainage, currentDue, taxAmount, totalDue, tax.label) }}
+      {{ approvalBlock(contractor, owner, architect, payment) }}
+    </section>
+    {% endif %}
+  </section>
+
+  {% if pageNumber == totalPages and totalPages == 1 %}
+  {{ totalsBlock(contract, contractSum, totalCompleted, retainage, currentDue, taxAmount, totalDue, tax.label) }}
+  {{ approvalBlock(contractor, owner, architect, payment) }}
+  {% endif %}
+
+  {{ footerBlock(contractor, pageNumber, totalPages) }}
+</main>
+
+    {% set running = running + pageSubtotal %}
+  {% endif %}
+  {% set start = start + size %}
+{% endfor %}
+
+</body>
+</html>

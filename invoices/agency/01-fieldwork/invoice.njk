@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fieldwork — an agency retainer invoice template rendered by the ForkPDF API.">
+  <title>Fieldwork — Invoice {{ invoice.number }}</title>
+</head>
+<body>
+
+{% macro money(value) %}{{ value.toLocaleString('en-GB', { style: 'currency', currency: 'GBP' }) }}{% endmacro %}
+
+{% macro brandHeader(agency, invoice, project) %}
+<header class="invoice-header" data-testid="header">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <div>
+      <p class="brand-name">{{ agency.name }}</p>
+      <p class="brand-tagline">{{ agency.tagline }}</p>
+    </div>
+  </div>
+  <div class="invoice-meta">
+    <p class="invoice-kicker">Retainer invoice</p>
+    <h1 class="invoice-title">Invoice</h1>
+    <dl class="meta-list">
+      <div>
+        <dt>Number</dt>
+        <dd>{{ invoice.number }}</dd>
+      </div>
+      <div>
+        <dt>Issued</dt>
+        <dd>{{ invoice.issued }}</dd>
+      </div>
+      <div>
+        <dt>Due</dt>
+        <dd>{{ invoice.due }}</dd>
+      </div>
+      <div>
+        <dt>PO</dt>
+        <dd>{{ project.po }}</dd>
+      </div>
+    </dl>
+  </div>
+</header>
+{% endmacro %}
+
+{% macro continuationHeader(agency, invoice) %}
+<header class="continuation-header">
+  <div class="continuation-brand">
+    <span class="continuation-mark" aria-hidden="true"></span>
+    <div class="continuation-brand-text">
+      <span class="continuation-name">{{ agency.name }}</span>
+      <span class="continuation-tagline">{{ agency.tagline }}</span>
+    </div>
+  </div>
+  <div class="continuation-meta">Retainer invoice {{ invoice.number }} · Continued</div>
+</header>
+{% endmacro %}
+
+{% macro pageIntro(client, project, retainer, usedHours, overageValue, unusedValue) %}
+<section class="page-intro" data-testid="parties">
+  <div class="intro-label">
+    <span class="signal-dot" aria-hidden="true"></span>
+    <span>Retainer / {{ retainer.period }}</span>
+  </div>
+  <div class="intro-grid">
+    <div class="intro-block">
+      <p class="eyebrow">Billed to</p>
+      <p class="client-name">{{ client.name }}</p>
+      <address>
+        {% for line in client.address %}{{ line }}<br>{% endfor %}
+        {{ client.email }}
+      </address>
+    </div>
+    <div class="intro-block">
+      <p class="eyebrow">Project</p>
+      <p class="project-name">{{ project.name }}</p>
+      <p class="project-desc">{{ project.description }}</p>
+      <p class="project-meta">PO {{ project.po }}</p>
+    </div>
+    <div class="intro-block intro-retainer">
+      <p class="eyebrow">Retainer</p>
+      <div class="retainer-stats">
+        <div>
+          <span class="stat-label">Included</span>
+          <span class="stat-value">{{ retainer.includedHours }} h</span>
+        </div>
+        <div>
+          <span class="stat-label">Used</span>
+          <span class="stat-value">{{ usedHours }} h</span>
+        </div>
+        <div>
+          <span class="stat-label">{% if overageValue > 0 %}Overage{% else %}Unused{% endif %}</span>
+          <span class="stat-value">{% if overageValue > 0 %}{{ money(overageValue) }}{% else %}{{ money(unusedValue) }}{% endif %}</span>
+        </div>
+        <div>
+          <span class="stat-label">Fee</span>
+          <span class="stat-value">{{ retainer.fee }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endmacro %}
+
+{% macro entryTable(entries, broughtForward, carriedForward) %}
+<table class="entries-table">
+  <colgroup>
+    <col style="width: 9%">
+    <col style="width: 14%">
+    <col style="width: 44%">
+    <col style="width: 9%">
+    <col style="width: 12%">
+    <col style="width: 12%">
+  </colgroup>
+  <thead>
+    <tr>
+      <th scope="col">Date</th>
+      <th scope="col">Team</th>
+      <th scope="col">Work</th>
+      <th scope="col" class="num">Hours</th>
+      <th scope="col" class="num">Rate</th>
+      <th scope="col" class="num">Amount</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% if broughtForward %}
+    <tr class="carry-row" data-role="brought-forward">
+      <td colspan="5">Brought forward</td>
+      <td class="num">{{ broughtForward }}</td>
+    </tr>
+    {% endif %}
+    {% for entry in entries %}
+    <tr class="entry-row{% if entry.adjustment %} entry-row--adjustment{% endif %}">
+      <td class="date">{{ entry.date }}</td>
+      <td class="team">{{ entry.team }}</td>
+      <td>
+        <span class="entry-name">{{ entry.description }}</span>
+        <span class="entry-detail">{{ entry.detail }}</span>
+      </td>
+      <td class="num">{{ entry.adjustment and '—' or entry.hours }}</td>
+      <td class="num">{{ entry.rate }}</td>
+      <td class="num">{{ entry.amount }}</td>
+    </tr>
+    {% endfor %}
+    {% if carriedForward %}
+    <tr class="carry-row" data-role="carried-forward">
+      <td colspan="5">Carried forward</td>
+      <td class="num">{{ carriedForward }}</td>
+    </tr>
+    {% endif %}
+  </tbody>
+</table>
+{% endmacro %}
+
+{% macro totalsBlock(timeValue, adjustmentValue, subtotal, tax, total, taxLabel) %}
+<section class="totals" data-testid="totals" aria-label="Invoice totals">
+  <div class="totals-inner">
+    <div class="total-row">
+      <span class="label">Time &amp; materials</span>
+      <span class="value">{{ money(timeValue) }}</span>
+    </div>
+    {% if adjustmentValue != 0 %}
+    <div class="total-row">
+      <span class="label">Retainer balance</span>
+      <span class="value">{{ money(adjustmentValue) }}</span>
+    </div>
+    {% endif %}
+    <div class="total-row">
+      <span class="label">Subtotal</span>
+      <span class="value">{{ money(subtotal) }}</span>
+    </div>
+    <div class="total-row">
+      <span class="label">{{ taxLabel }}</span>
+      <span class="value">{{ money(tax) }}</span>
+    </div>
+    <div class="total-row total-due" data-testid="total-due">
+      <span class="label">Total due</span>
+      <span class="value">{{ money(total) }}</span>
+    </div>
+  </div>
+</section>
+{% endmacro %}
+
+{% macro paymentBlock(payment, notes) %}
+<section class="payment" data-testid="payment" aria-label="Payment details and notes">
+  <div class="payment-details">
+    <p class="eyebrow">Payment</p>
+    <p class="payment-method">{{ payment.method }}</p>
+    <p>
+      {{ payment.accountName }}<br>
+      Sort {{ payment.sortCode }} · Account {{ payment.accountNumber }}<br>
+      IBAN {{ payment.iban }}
+    </p>
+    <p class="reference">Reference <strong>{{ payment.reference }}</strong></p>
+  </div>
+  <div class="notes">
+    <p class="eyebrow">Notes</p>
+    <p>{{ notes }}</p>
+    <p class="thanks">Thank you.</p>
+  </div>
+  <div class="payment-side">
+    <p class="eyebrow">Pay by</p>
+    <p class="payment-ref">Bank<br>transfer</p>
+    <p class="payment-note">Please quote {{ payment.reference }} with your transfer.</p>
+  </div>
+</section>
+{% endmacro %}
+
+{% macro footerBlock(agency, pageNumber, totalPages) %}
+<footer class="footer" data-testid="footer-{{ pageNumber }}">
+  <span>{{ agency.email }} · {{ agency.website }}</span>
+  <span>{{ agency.vat }} · Page {{ pageNumber }} of {{ totalPages }}</span>
+</footer>
+{% endmacro %}
+
+{% set pageSizes = pageSizes | default([]) %}
+{% if pageSizes.length == 0 %}
+  {% if entries.length <= 12 %}
+    {% set pageSizes = [entries.length] %}
+  {% else %}
+    {% set pageSizes = [12] %}
+    {% set remaining = entries.length - 12 %}
+    {% for i in range(0, entries.length) %}
+      {% if remaining > 8 %}
+        {% set pageSizes = pageSizes.concat([14]) %}
+        {% set remaining = remaining - 14 %}
+      {% endif %}
+    {% endfor %}
+    {% if remaining > 0 %}
+      {% set pageSizes = pageSizes.concat([remaining]) %}
+    {% endif %}
+  {% endif %}
+{% endif %}
+
+{% set totalPages = 0 %}
+{% set start = 0 %}
+{% for size in pageSizes %}
+  {% if start < entries.length %}
+    {% set totalPages = totalPages + 1 %}
+  {% endif %}
+  {% set start = start + size %}
+{% endfor %}
+{% set pageBudget = pageBudget | default(totalPages) %}
+
+{% set usedHours = 0 %}
+{% set timeValue = 0 %}
+{% set adjustmentValue = 0 %}
+{% for entry in entries %}
+  {% if entry.adjustment %}
+    {% set adjustmentValue = adjustmentValue + entry.amountValue %}
+  {% else %}
+    {% set usedHours = usedHours + entry.hours %}
+    {% set timeValue = timeValue + entry.amountValue %}
+  {% endif %}
+{% endfor %}
+{% set subtotal = timeValue + adjustmentValue %}
+{% set tax = subtotal * tax.rate %}
+{% set total = subtotal + tax %}
+{% set unusedValue = retainer.feeValue - timeValue %}
+{% set overageValue = 0 %}
+{% if unusedValue < 0 %}
+  {% set overageValue = -unusedValue %}
+  {% set unusedValue = 0 %}
+{% endif %}
+
+{% set start = 0 %}
+{% set running = 0 %}
+{% set pageNumber = 0 %}
+
+{% for size in pageSizes %}
+  {% set pageEntries = entries.slice(start, start + size) %}
+  {% if pageEntries.length > 0 %}
+    {% set pageNumber = pageNumber + 1 %}
+
+    {% set pageSubtotal = 0 %}
+    {% for entry in pageEntries %}
+      {% set pageSubtotal = pageSubtotal + entry.amountValue %}
+    {% endfor %}
+
+    {% set broughtForward = null %}
+    {% if pageNumber > 1 %}
+      {% set broughtForward = running.toLocaleString('en-GB', { style: 'currency', currency: 'GBP' }) %}
+    {% endif %}
+
+    {% set carriedForward = null %}
+    {% if pageNumber < totalPages %}
+      {% set carriedForward = (running + pageSubtotal).toLocaleString('en-GB', { style: 'currency', currency: 'GBP' }) %}
+    {% endif %}
+
+    {% set pageClass = 'page--first' if pageNumber == 1 else ('page--last' if pageNumber == totalPages else 'page--middle') %}
+
+<main
+  class="page {{ pageClass }}"
+  data-layout="{{ 'single' if totalPages == 1 else 'multi-page' }}"
+  data-page-budget="{{ pageBudget }}"
+  data-page-sizes="{{ pageSizes | join(',') }}"
+  data-measure-pass="{{ measurePass | default(0) }}"
+  data-page="{{ pageNumber }}"
+  data-testid="page-{{ pageNumber }}"
+>
+  {% if pageNumber == 1 %}
+  {{ brandHeader(agency, invoice, project) }}
+  {{ pageIntro(client, project, retainer, usedHours, overageValue, unusedValue) }}
+  {% else %}
+  {{ continuationHeader(agency, invoice) }}
+  {% endif %}
+
+  <section class="items" data-testid="items-{{ pageNumber }}" aria-label="Retainer time entries">
+    {{ entryTable(pageEntries, broughtForward, carriedForward) }}
+    {% if pageNumber == totalPages and totalPages > 1 %}
+    <section class="invoice-summary" data-testid="invoice-summary">
+      {{ totalsBlock(timeValue, adjustmentValue, subtotal, tax, total, tax.label) }}
+      {{ paymentBlock(payment, notes) }}
+    </section>
+    {% endif %}
+  </section>
+
+  {% if pageNumber == totalPages and totalPages == 1 %}
+  {{ totalsBlock(timeValue, adjustmentValue, subtotal, tax, total, tax.label) }}
+  {{ paymentBlock(payment, notes) }}
+  {% endif %}
+
+  {{ footerBlock(agency, pageNumber, totalPages) }}
+</main>
+
+    {% set running = running + pageSubtotal %}
+  {% endif %}
+  {% set start = start + size %}
+{% endfor %}
+
+</body>
+</html>

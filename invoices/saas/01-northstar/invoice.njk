@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Northstar Cloud — a SaaS subscription invoice template rendered by the ForkPDF API.">
+  <title>Northstar Cloud — Invoice {{ invoice.number }}</title>
+</head>
+<body>
+
+{% macro money(value) %}{{ value.toLocaleString('en-GB', { style: 'currency', currency: 'GBP' }) }}{% endmacro %}
+
+{% macro brandHeader(vendor, invoice, customer) %}
+<header class="invoice-header" data-testid="header">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <div>
+      <p class="brand-name">{{ vendor.name }}</p>
+      <p class="brand-tagline">{{ vendor.tagline }}</p>
+    </div>
+  </div>
+  <div class="invoice-meta">
+    <div class="invoice-meta-top">
+      <p class="invoice-kicker">Subscription billing</p>
+      <span class="status status--{{ invoice.status | lower }}">{{ invoice.status }}</span>
+    </div>
+    <h1 class="invoice-title">Invoice</h1>
+    <dl class="meta-list">
+      <div>
+        <dt>Number</dt>
+        <dd>{{ invoice.number }}</dd>
+      </div>
+      <div>
+        <dt>Issued</dt>
+        <dd>{{ invoice.issued }}</dd>
+      </div>
+      <div>
+        <dt>Due</dt>
+        <dd>{{ invoice.due }}</dd>
+      </div>
+    </dl>
+  </div>
+</header>
+{% endmacro %}
+
+{% macro continuationHeader(vendor, invoice) %}
+<header class="continuation-header">
+  <div class="continuation-brand">
+    <span class="continuation-mark" aria-hidden="true"></span>
+    <div class="continuation-brand-text">
+      <span class="continuation-name">{{ vendor.name }}</span>
+      <span class="continuation-tagline">{{ vendor.tagline }}</span>
+    </div>
+  </div>
+  <div class="continuation-meta">Subscription invoice {{ invoice.number }} · Continued</div>
+</header>
+{% endmacro %}
+
+{% macro pageIntro(customer, plan, invoice, subscriptionValue, usageValue, total) %}
+<section class="page-intro" data-testid="parties">
+  <div class="intro-label">
+    <span class="signal-dot" aria-hidden="true"></span>
+    <span>{{ customer.accountId }} · {{ invoice.periodStart }} – {{ invoice.periodEnd }}</span>
+  </div>
+  <div class="intro-grid">
+    <div class="intro-block">
+      <p class="eyebrow">Billed to</p>
+      <p class="customer-name">{{ customer.name }}</p>
+      <address>
+        {% for line in customer.address %}{{ line }}<br>{% endfor %}
+        {{ customer.email }}
+      </address>
+    </div>
+    <div class="intro-block">
+      <p class="eyebrow">Plan</p>
+      <p class="plan-name">{{ plan.name }}</p>
+      <p class="plan-meta">{{ plan.seats }} seats · {{ plan.interval }} · {{ plan.unitPrice }} / seat</p>
+    </div>
+    <div class="intro-block">
+      <p class="eyebrow">Billing period</p>
+      <p class="period">{{ invoice.periodStart }} – {{ invoice.periodEnd }}</p>
+      <p class="period-meta">Payment due {{ invoice.due }}</p>
+    </div>
+    <div class="intro-block intro-amount">
+      <p class="eyebrow">Amount due</p>
+      <p class="amount-due">{{ money(total) }}</p>
+      <div class="amount-split">
+        <span>Subscription {{ money(subscriptionValue) }}</span>
+        <span>Usage {{ money(usageValue) }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+{% endmacro %}
+
+{% macro lineTable(items, broughtForward, carriedForward) %}
+<table class="lines-table">
+  <colgroup>
+    <col style="width: 13%">
+    <col style="width: 42%">
+    <col style="width: 8%">
+    <col style="width: 10%">
+    <col style="width: 13%">
+    <col style="width: 14%">
+  </colgroup>
+  <thead>
+    <tr>
+      <th scope="col">Type</th>
+      <th scope="col">Description</th>
+      <th scope="col" class="num">Qty</th>
+      <th scope="col">Unit</th>
+      <th scope="col" class="num">Unit price</th>
+      <th scope="col" class="num">Amount</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% if broughtForward %}
+    <tr class="carry-row" data-role="brought-forward">
+      <td colspan="5">Brought forward</td>
+      <td class="num">{{ broughtForward }}</td>
+    </tr>
+    {% endif %}
+    {% for item in items %}
+    <tr class="line-row">
+      <td><span class="line-type line-type--{{ item.type | lower }}">{{ item.type }}</span></td>
+      <td>
+        <span class="line-name">{{ item.description }}</span>
+        <span class="line-detail">{{ item.detail }}</span>
+      </td>
+      <td class="num">{{ item.quantity }}</td>
+      <td class="unit">{{ item.unit }}</td>
+      <td class="num">{{ item.unitPrice }}</td>
+      <td class="num{% if item.amountValue < 0 %} amount--credit{% endif %}">{{ item.amount }}</td>
+    </tr>
+    {% endfor %}
+    {% if carriedForward %}
+    <tr class="carry-row" data-role="carried-forward">
+      <td colspan="5">Carried forward</td>
+      <td class="num">{{ carriedForward }}</td>
+    </tr>
+    {% endif %}
+  </tbody>
+</table>
+{% endmacro %}
+
+{% macro totalsBlock(subscriptionValue, usageValue, creditValue, subtotal, tax, total, taxLabel) %}
+<section class="totals" data-testid="totals" aria-label="Invoice totals">
+  <div class="totals-inner">
+    <div class="total-row">
+      <span class="label">Subscription &amp; support</span>
+      <span class="value">{{ money(subscriptionValue) }}</span>
+    </div>
+    <div class="total-row">
+      <span class="label">Usage</span>
+      <span class="value">{{ money(usageValue) }}</span>
+    </div>
+    {% if creditValue != 0 %}
+    <div class="total-row">
+      <span class="label">Credits</span>
+      <span class="value">{{ money(creditValue) }}</span>
+    </div>
+    {% endif %}
+    <div class="total-row">
+      <span class="label">Subtotal</span>
+      <span class="value">{{ money(subtotal) }}</span>
+    </div>
+    <div class="total-row">
+      <span class="label">{{ taxLabel }}</span>
+      <span class="value">{{ money(tax) }}</span>
+    </div>
+    <div class="total-row total-due" data-testid="total-due">
+      <span class="label">Total due</span>
+      <span class="value">{{ money(total) }}</span>
+    </div>
+  </div>
+</section>
+{% endmacro %}
+
+{% macro paymentBlock(payment, notes) %}
+<section class="payment" data-testid="payment" aria-label="Payment details and notes">
+  <div class="payment-details">
+    <p class="eyebrow">Payment</p>
+    <p class="payment-method">{{ payment.method }}</p>
+    <p>
+      {{ payment.accountName }}<br>
+      Sort {{ payment.sortCode }} · Account {{ payment.accountNumber }}<br>
+      IBAN {{ payment.iban }}
+    </p>
+    <p class="reference">Reference <strong>{{ payment.reference }}</strong></p>
+  </div>
+  <div class="notes">
+    <p class="eyebrow">Notes</p>
+    <p>{{ notes }}</p>
+    <p class="thanks">Thank you.</p>
+  </div>
+  <div class="payment-side">
+    <p class="eyebrow">Pay online</p>
+    <p class="payment-url">{{ payment.url }}</p>
+    <p class="payment-note">Or use the bank details with {{ payment.reference }}.</p>
+  </div>
+</section>
+{% endmacro %}
+
+{% macro footerBlock(vendor, pageNumber, totalPages) %}
+<footer class="footer" data-testid="footer-{{ pageNumber }}">
+  <span>{{ vendor.email }} · {{ vendor.website }}</span>
+  <span>{{ vendor.vat }} · Page {{ pageNumber }} of {{ totalPages }}</span>
+</footer>
+{% endmacro %}
+
+{% set pageSizes = pageSizes | default([]) %}
+{% if pageSizes.length == 0 %}
+  {% if items.length <= 12 %}
+    {% set pageSizes = [items.length] %}
+  {% else %}
+    {% set pageSizes = [12] %}
+    {% set remaining = items.length - 12 %}
+    {% for i in range(0, items.length) %}
+      {% if remaining > 8 %}
+        {% set pageSizes = pageSizes.concat([14]) %}
+        {% set remaining = remaining - 14 %}
+      {% endif %}
+    {% endfor %}
+    {% if remaining > 0 %}
+      {% set pageSizes = pageSizes.concat([remaining]) %}
+    {% endif %}
+  {% endif %}
+{% endif %}
+
+{% set totalPages = 0 %}
+{% set start = 0 %}
+{% for size in pageSizes %}
+  {% if start < items.length %}
+    {% set totalPages = totalPages + 1 %}
+  {% endif %}
+  {% set start = start + size %}
+{% endfor %}
+{% set pageBudget = pageBudget | default(totalPages) %}
+
+{% set subscriptionValue = 0 %}
+{% set usageValue = 0 %}
+{% set creditValue = 0 %}
+{% set subtotal = 0 %}
+{% for item in items %}
+  {% set subtotal = subtotal + item.amountValue %}
+  {% if item.type == 'Usage' %}
+    {% set usageValue = usageValue + item.amountValue %}
+  {% elif item.type == 'Credit' %}
+    {% set creditValue = creditValue + item.amountValue %}
+  {% else %}
+    {% set subscriptionValue = subscriptionValue + item.amountValue %}
+  {% endif %}
+{% endfor %}
+{% set tax = subtotal * tax.rate %}
+{% set total = subtotal + tax %}
+
+{% set start = 0 %}
+{% set running = 0 %}
+{% set pageNumber = 0 %}
+
+{% for size in pageSizes %}
+  {% set pageItems = items.slice(start, start + size) %}
+  {% if pageItems.length > 0 %}
+    {% set pageNumber = pageNumber + 1 %}
+
+    {% set pageSubtotal = 0 %}
+    {% for item in pageItems %}
+      {% set pageSubtotal = pageSubtotal + item.amountValue %}
+    {% endfor %}
+
+    {% set broughtForward = null %}
+    {% if pageNumber > 1 %}
+      {% set broughtForward = running.toLocaleString('en-GB', { style: 'currency', currency: 'GBP' }) %}
+    {% endif %}
+
+    {% set carriedForward = null %}
+    {% if pageNumber < totalPages %}
+      {% set carriedForward = (running + pageSubtotal).toLocaleString('en-GB', { style: 'currency', currency: 'GBP' }) %}
+    {% endif %}
+
+    {% set pageClass = 'page--first' if pageNumber == 1 else ('page--last' if pageNumber == totalPages else 'page--middle') %}
+
+<main
+  class="page {{ pageClass }}"
+  data-layout="{{ 'single' if totalPages == 1 else 'multi-page' }}"
+  data-page-budget="{{ pageBudget }}"
+  data-page-sizes="{{ pageSizes | join(',') }}"
+  data-measure-pass="{{ measurePass | default(0) }}"
+  data-page="{{ pageNumber }}"
+  data-testid="page-{{ pageNumber }}"
+>
+  {% if pageNumber == 1 %}
+  {{ brandHeader(vendor, invoice, customer) }}
+  {{ pageIntro(customer, plan, invoice, subscriptionValue, usageValue, total) }}
+  {% else %}
+  {{ continuationHeader(vendor, invoice) }}
+  {% endif %}
+
+  <section class="items" data-testid="items-{{ pageNumber }}" aria-label="Invoice line items">
+    {{ lineTable(pageItems, broughtForward, carriedForward) }}
+    {% if pageNumber == totalPages and totalPages > 1 %}
+    <section class="invoice-summary" data-testid="invoice-summary">
+      {{ totalsBlock(subscriptionValue, usageValue, creditValue, subtotal, tax, total, tax.label) }}
+      {{ paymentBlock(payment, notes) }}
+    </section>
+    {% endif %}
+  </section>
+
+  {% if pageNumber == totalPages and totalPages == 1 %}
+  {{ totalsBlock(subscriptionValue, usageValue, creditValue, subtotal, tax, total, tax.label) }}
+  {{ paymentBlock(payment, notes) }}
+  {% endif %}
+
+  {{ footerBlock(vendor, pageNumber, totalPages) }}
+</main>
+
+    {% set running = running + pageSubtotal %}
+  {% endif %}
+  {% set start = start + size %}
+{% endfor %}
+
+</body>
+</html>

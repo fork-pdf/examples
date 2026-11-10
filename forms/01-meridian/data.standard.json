@@ -1,0 +1,151 @@
+{
+  "buyer": {
+    "name": "Meridian Works Ltd",
+    "shortName": "Meridian",
+    "mark": "M",
+    "tagline": "Infrastructure, procurement & operations",
+    "address": [
+      "8 Finsbury Circus",
+      "London EC2M 7EB"
+    ],
+    "companyNumber": "Company No. 09217441",
+    "email": "suppliers@meridianworks.co.uk",
+    "website": "meridianworks.co.uk",
+    "formOwner": "Procurement & Supplier Risk"
+  },
+  "options": {
+    "countries": [
+      "United Kingdom",
+      "Ireland",
+      "Germany",
+      "France",
+      "Netherlands",
+      "Denmark",
+      "United States",
+      "Other"
+    ],
+    "currencies": [
+      "GBP",
+      "EUR",
+      "USD"
+    ],
+    "yesNo": [
+      "Yes",
+      "No"
+    ]
+  },
+  "document": {
+    "type": "Supplier Onboarding Form",
+    "shortTitle": "Supplier onboarding",
+    "version": "2.0",
+    "classification": "Confidential",
+    "owner": "Procurement & Supplier Risk",
+    "issued": "10 Nov 2026",
+    "due": "30 Nov 2026",
+    "summary": "Use this form to provide the company, tax, banking, insurance, and compliance information required to onboard a new supplier to Meridian Works.",
+    "instructions": [
+      "Complete all required fields using the legal name shown on your company registration documents.",
+      "Provide bank details that match the supplier legal name. Changes after submission require written confirmation.",
+      "Attach your certificate of incorporation, insurance certificates, and any relevant compliance certificates.",
+      "Meridian will review the submission and contact the primary contact within five business days."
+    ],
+    "number": "MER-SUP-2026-041",
+    "status": {
+      "label": "Draft",
+      "key": "draft"
+    }
+  },
+  "supplier": {
+    "legalName": "Sable Supply Ltd",
+    "tradingName": "Sable",
+    "companyNumber": "11890452",
+    "country": "United Kingdom",
+    "incorporationDate": "14 Mar 2019",
+    "website": "sablesupply.co.uk",
+    "industry": "Packaging & fulfilment",
+    "registeredAddress": {
+      "line1": "42 Bermondsey Street",
+      "line2": "",
+      "city": "London",
+      "postcode": "SE1 3UD",
+      "country": "United Kingdom"
+    },
+    "primaryContact": {
+      "name": "Elena Ward",
+      "role": "Commercial Director",
+      "email": "elena@sablesupply.co.uk",
+      "phone": "+44 20 7946 0182"
+    },
+    "billingContact": {
+      "name": "Priya Shah",
+      "role": "Finance Manager",
+      "email": "billing@sablesupply.co.uk",
+      "phone": "+44 20 7946 0183",
+      "poRequired": "Yes"
+    },
+    "tax": {
+      "vatNumber": "GB 372 4190 28",
+      "taxId": "UTR 48271 9034",
+      "taxCountry": "United Kingdom",
+      "currency": "GBP"
+    },
+    "bank": {
+      "accountName": "Sable Supply Ltd",
+      "bankName": "Barclays Bank UK PLC",
+      "accountNumber": "87654321",
+      "sortCode": "20-45-67",
+      "iban": "GB12 BARC 2000 0087 6543 21",
+      "swift": "BARCGB22"
+    },
+    "ownership": [
+      {
+        "name": "Elena Ward",
+        "role": "Director",
+        "ownership": "45%",
+        "country": "United Kingdom"
+      },
+      {
+        "name": "Marcus Reed",
+        "role": "Director",
+        "ownership": "35%",
+        "country": "United Kingdom"
+      }
+    ],
+    "insurance": {
+      "professionalIndemnity": "£2,000,000",
+      "publicLiability": "£5,000,000",
+      "employersLiability": "£10,000,000",
+      "insurer": "Aviva",
+      "expiry": "31 Mar 2027"
+    },
+    "certifications": {
+      "iso27001": true,
+      "iso9001": true,
+      "cyber": true,
+      "modernSlavery": true,
+      "dpa": true
+    },
+    "attachments": {
+      "incorporation": true,
+      "insurance": true,
+      "iso": true,
+      "modernSlavery": true,
+      "bankLetter": false
+    },
+    "compliance": {
+      "sanctions": true,
+      "antiBribery": true,
+      "conflict": false,
+      "dataProtection": true
+    },
+    "notes": "We hold ISO 27001 and ISO 9001 certification. Our modern slavery statement is published on our website and is reviewed annually.",
+    "signatory": {
+      "name": "Elena Ward",
+      "title": "Commercial Director",
+      "email": "elena@sablesupply.co.uk",
+      "date": "10 Nov 2026"
+    },
+    "consent": true
+  },
+  "pageBudget": 4
+}

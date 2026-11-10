@@ -1,0 +1,151 @@
+{
+  "buyer": {
+    "name": "Meridian Works Ltd",
+    "shortName": "Meridian",
+    "mark": "M",
+    "tagline": "Infrastructure, procurement & operations",
+    "address": [
+      "8 Finsbury Circus",
+      "London EC2M 7EB"
+    ],
+    "companyNumber": "Company No. 09217441",
+    "email": "suppliers@meridianworks.co.uk",
+    "website": "meridianworks.co.uk",
+    "formOwner": "Procurement & Supplier Risk"
+  },
+  "options": {
+    "countries": [
+      "United Kingdom",
+      "Ireland",
+      "Germany",
+      "France",
+      "Netherlands",
+      "Denmark",
+      "United States",
+      "Other"
+    ],
+    "currencies": [
+      "GBP",
+      "EUR",
+      "USD"
+    ],
+    "yesNo": [
+      "Yes",
+      "No"
+    ]
+  },
+  "document": {
+    "type": "Supplier Onboarding Form",
+    "shortTitle": "Supplier onboarding",
+    "version": "2.0",
+    "classification": "Confidential",
+    "owner": "Procurement & Supplier Risk",
+    "issued": "10 Nov 2026",
+    "due": "30 Nov 2026",
+    "summary": "Use this form to provide the company, tax, banking, insurance, and compliance information required to onboard a new supplier to Meridian Works.",
+    "instructions": [
+      "Complete all required fields using the legal name shown on your company registration documents.",
+      "Provide bank details that match the supplier legal name. Changes after submission require written confirmation.",
+      "Attach your certificate of incorporation, insurance certificates, and any relevant compliance certificates.",
+      "Meridian will review the submission and contact the primary contact within five business days."
+    ],
+    "number": "MER-SUP-2026-043",
+    "status": {
+      "label": "In review",
+      "key": "review"
+    }
+  },
+  "supplier": {
+    "legalName": "Rook Engineering Ltd",
+    "tradingName": "Rook",
+    "companyNumber": "10482217",
+    "country": "United Kingdom",
+    "incorporationDate": "12 May 2017",
+    "website": "rookengineering.co.uk",
+    "industry": "Mechanical & electrical contracting",
+    "registeredAddress": {
+      "line1": "Unit 4, 18 Tanner Street",
+      "line2": "",
+      "city": "London",
+      "postcode": "SE1 3LE",
+      "country": "United Kingdom"
+    },
+    "primaryContact": {
+      "name": "Maya Chen",
+      "role": "Operations Director",
+      "email": "maya@rookengineering.co.uk",
+      "phone": "+44 20 7946 0244"
+    },
+    "billingContact": {
+      "name": "Tom Bell",
+      "role": "Finance Manager",
+      "email": "accounts@rookengineering.co.uk",
+      "phone": "+44 20 7946 0245",
+      "poRequired": "Yes"
+    },
+    "tax": {
+      "vatNumber": "GB 246 8135 79",
+      "taxId": "UTR 90817 4432",
+      "taxCountry": "United Kingdom",
+      "currency": "GBP"
+    },
+    "bank": {
+      "accountName": "Rook Engineering Ltd",
+      "bankName": "NatWest",
+      "accountNumber": "66321908",
+      "sortCode": "60-11-22",
+      "iban": "GB29 NWBK 6016 1331 9268 19",
+      "swift": "NWBKGB2L"
+    },
+    "ownership": [
+      {
+        "name": "Maya Chen",
+        "role": "Director",
+        "ownership": "60%",
+        "country": "United Kingdom"
+      },
+      {
+        "name": "Daniel Rook",
+        "role": "Director",
+        "ownership": "40%",
+        "country": "United Kingdom"
+      }
+    ],
+    "insurance": {
+      "professionalIndemnity": "£1,000,000",
+      "publicLiability": "£10,000,000",
+      "employersLiability": "£10,000,000",
+      "insurer": "AXA",
+      "expiry": "30 Jun 2027"
+    },
+    "certifications": {
+      "iso27001": false,
+      "iso9001": true,
+      "cyber": false,
+      "modernSlavery": true,
+      "dpa": true
+    },
+    "attachments": {
+      "incorporation": true,
+      "insurance": true,
+      "iso": true,
+      "modernSlavery": true,
+      "bankLetter": true
+    },
+    "compliance": {
+      "sanctions": true,
+      "antiBribery": true,
+      "conflict": true,
+      "dataProtection": true
+    },
+    "notes": "Rook Engineering provides mechanical and electrical maintenance across occupied commercial sites. All engineers hold current CSCS and relevant trade certifications.",
+    "signatory": {
+      "name": "Maya Chen",
+      "title": "Operations Director",
+      "email": "maya@rookengineering.co.uk",
+      "date": "10 Nov 2026"
+    },
+    "consent": true
+  },
+  "pageBudget": 4
+}

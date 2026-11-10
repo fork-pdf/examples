@@ -1,0 +1,779 @@
+/* ==========================================================================
+   Ironline Construction — progress-billing application
+   Graphite & Safety Amber
+   --------------------------------------------------------------------------
+   Print stability rules:
+   - Fonts are inlined as data URIs by render.ts; no remote font requests.
+   - Fixed A4 canvas and fixed grid slots.
+   - Fixed schedule-of-values columns and tabular figures.
+   - White page background with no full-page ink coverage.
+   - No transitions, animations, lazy loading, or layout-affecting JS.
+   ========================================================================== */
+
+:root {
+  --paper: #ffffff;
+  --ink: #15191c;
+  --graphite: #242a2f;
+  --ink-soft: #3f484f;
+  --muted: #798289;
+  --line: #d8dde0;
+  --line-strong: #1b1f22;
+  --amber: #d97706;
+  --amber-dark: #964a00;
+  --amber-soft: #fff4e2;
+  --steel: #f1f3f4;
+  --green: #157347;
+  --green-soft: #e9f7ef;
+
+  --body-size: 10px;
+  --label-size: 6.5px;
+  --display-size: 50px;
+  --table-pad-y: 1.65mm;
+  --items-min: 84mm;
+
+  --page-pad-top: 16mm;
+  --page-pad-x: 16mm;
+  --page-pad-bottom: 14mm;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: #ffffff;
+}
+
+body {
+  margin: 0;
+  padding: 12mm 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12mm;
+  color: var(--ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+/* --------------------------------------------------------------------------
+   Page canvas
+   -------------------------------------------------------------------------- */
+
+.page {
+  position: relative;
+  width: 210mm;
+  min-height: 297mm;
+  padding: var(--page-pad-top) var(--page-pad-x) var(--page-pad-bottom);
+  display: grid;
+  grid-template-rows:
+    28mm                          /* header */
+    48mm                          /* project / contract intro */
+    minmax(var(--items-min), 1fr)  /* schedule of values */
+    52mm                          /* totals */
+    36mm                          /* approval */
+    8mm;                          /* footer */
+  background: var(--paper);
+  color: var(--ink);
+  font-size: var(--body-size);
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 1mm 5mm rgba(21, 25, 28, 0.08);
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   Header
+   -------------------------------------------------------------------------- */
+
+.invoice-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12mm;
+  padding-bottom: 4mm;
+  border-bottom: 2px solid var(--line-strong);
+}
+
+.brand {
+  display: flex;
+  align-items: flex-start;
+  gap: 3.5mm;
+}
+
+.brand-mark {
+  flex: none;
+  width: 10mm;
+  height: 10mm;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--graphite) 0,
+    var(--graphite) 1.35mm,
+    var(--amber) 1.35mm,
+    var(--amber) 2.7mm
+  );
+}
+
+.brand-name {
+  margin: 0;
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.brand-tagline {
+  margin: 1.4mm 0 0;
+  font-size: var(--label-size);
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.invoice-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.invoice-meta-top {
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+  margin-bottom: 1.2mm;
+}
+
+.invoice-kicker {
+  margin: 0;
+  font-size: var(--label-size);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--amber-dark);
+}
+
+.status {
+  display: inline-block;
+  padding: 1mm 2mm;
+  border-radius: 0.6mm;
+  font-size: 6px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.status--submitted {
+  color: var(--amber-dark);
+  background: var(--amber-soft);
+}
+
+.status--approved {
+  color: var(--green);
+  background: var(--green-soft);
+}
+
+.invoice-title {
+  margin: 0;
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-size: var(--display-size);
+  font-weight: 700;
+  line-height: 0.82;
+  letter-spacing: -0.075em;
+  text-transform: uppercase;
+}
+
+.meta-list {
+  display: flex;
+  gap: 5mm;
+  margin: 3mm 0 0;
+}
+
+.meta-list div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6mm;
+}
+
+.meta-list dt {
+  font-size: 6px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.meta-list dd {
+  margin: 0;
+  font-size: 8.5px;
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Continuation header
+   -------------------------------------------------------------------------- */
+
+.continuation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12mm;
+  padding-bottom: 3.5mm;
+  border-bottom: 1.5px solid var(--line-strong);
+}
+
+.continuation-brand {
+  display: flex;
+  align-items: flex-start;
+  gap: 3mm;
+}
+
+.continuation-mark {
+  flex: none;
+  width: 7mm;
+  height: 7mm;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--graphite) 0,
+    var(--graphite) 1mm,
+    var(--amber) 1mm,
+    var(--amber) 2mm
+  );
+}
+
+.continuation-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6mm;
+}
+
+.continuation-name {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.continuation-tagline {
+  font-size: 6px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.continuation-meta {
+  font-size: 6.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   Project intro
+   -------------------------------------------------------------------------- */
+
+.page-intro {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-top: 3mm;
+  border-top: 2px solid var(--amber);
+}
+
+.intro-label {
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+  font-size: var(--label-size);
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.signal-dot {
+  width: 2mm;
+  height: 2mm;
+  background: var(--amber);
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 0.95fr 1.05fr;
+  gap: 6mm;
+  padding-top: 3.5mm;
+}
+
+.intro-block {
+  padding-top: 2mm;
+  border-top: 1px solid var(--line);
+}
+
+.eyebrow {
+  margin: 0 0 1.1mm;
+  font-size: 6px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.project-name {
+  margin: 0.9mm 0;
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  line-height: 1.14;
+}
+
+.project-address {
+  margin: 1mm 0 0;
+  font-size: 7.4px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.project-meta {
+  margin: 1mm 0 0;
+  font-size: 7px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.intro-block address {
+  margin: 0;
+  font-style: normal;
+  font-size: 7.8px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.intro-contract {
+  padding: 2.2mm 2.6mm 2.4mm;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--amber);
+  background: var(--steel);
+}
+
+.contract-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.8mm 4mm;
+}
+
+.contract-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4mm;
+}
+
+.stat-label {
+  font-size: 5.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.stat-value {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.intro-note {
+  display: flex;
+  align-items: baseline;
+  gap: 3mm;
+  margin: auto 0 0;
+  padding-top: 2mm;
+  border-top: 1px solid var(--line);
+  font-size: 7.1px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.intro-note-label {
+  flex: none;
+  font-size: 5.8px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--amber-dark);
+}
+
+/* --------------------------------------------------------------------------
+   Schedule of values
+   -------------------------------------------------------------------------- */
+
+.items {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding-top: 3mm;
+}
+
+.sov-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.sov-table th {
+  padding: 0 0 1.6mm;
+  border-bottom: 1.5px solid var(--line-strong);
+  font-size: 5.9px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: left;
+}
+
+.sov-table th.num,
+.sov-table td.num {
+  text-align: right;
+}
+
+.sov-table th:nth-child(3),
+.sov-table td:nth-child(3),
+.sov-table th:nth-child(4),
+.sov-table td:nth-child(4),
+.sov-table th:nth-child(5),
+.sov-table td:nth-child(5),
+.sov-table th:nth-child(6),
+.sov-table td:nth-child(6) {
+  padding-left: 1.6mm;
+}
+
+.sov-table th:last-child,
+.sov-table td:last-child {
+  padding-left: 1.6mm;
+}
+
+.sov-table td {
+  padding: var(--table-pad-y) 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.sov-table tbody tr {
+  break-inside: avoid;
+}
+
+.sov-table tbody tr:last-child td {
+  border-bottom: 1.5px solid var(--line-strong);
+}
+
+.item-no {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-size: 8px;
+  font-weight: 600;
+  color: var(--amber-dark);
+}
+
+.line-name {
+  display: block;
+  font-size: 8.8px;
+  font-weight: 600;
+  line-height: 1.32;
+}
+
+.line-detail {
+  display: block;
+  margin-top: 0.45mm;
+  font-size: 7.2px;
+  line-height: 1.32;
+  color: var(--muted);
+}
+
+.sov-table .num {
+  font-size: 8.1px;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.sov-table td:nth-child(3) {
+  color: var(--ink-soft);
+}
+
+.sov-table td:nth-child(4) {
+  color: var(--muted);
+}
+
+.sov-table td:nth-child(5) {
+  font-weight: 600;
+}
+
+.sov-table td:nth-child(6) {
+  font-weight: 600;
+}
+
+.percent {
+  font-size: 7.2px !important;
+  font-weight: 600;
+  color: var(--amber-dark);
+}
+
+.carry-row td {
+  padding: 2.2mm 0;
+  border-top: 1.5px solid var(--line-strong);
+  border-bottom: 1.5px solid var(--line-strong);
+  background: var(--amber-soft);
+  font-size: 6.3px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.carry-row td.num {
+  font-size: 8.5px;
+  letter-spacing: 0.02em;
+  color: var(--amber-dark);
+}
+
+/* --------------------------------------------------------------------------
+   Totals
+   -------------------------------------------------------------------------- */
+
+.totals {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding-top: 3mm;
+  border-top: 1px solid var(--line);
+  break-inside: avoid;
+}
+
+.totals-inner {
+  width: 92mm;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8mm;
+  padding: 0.8mm 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 8.3px;
+}
+
+.total-row .label {
+  font-size: 6.3px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.total-row .value {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.total-due {
+  margin-top: 1.2mm;
+  padding-top: 2.3mm;
+  border-top: 2px solid var(--line-strong);
+  border-bottom: none;
+  align-items: baseline;
+}
+
+.total-due .label {
+  font-size: 7.2px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.total-due .value {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--amber-dark);
+}
+
+/* --------------------------------------------------------------------------
+   Approval and remittance
+   -------------------------------------------------------------------------- */
+
+.approval {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr;
+  gap: 8mm;
+  align-items: start;
+  padding-top: 3mm;
+  border-top: 1px solid var(--line);
+  break-inside: avoid;
+}
+
+.approval p {
+  margin: 0;
+}
+
+.approval p + p {
+  margin-top: 1mm;
+}
+
+.approval-remit {
+  font-size: 7.8px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.payment-method {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.reference {
+  margin-top: 1.8mm !important;
+  padding-top: 1.8mm;
+  border-top: 1px solid var(--line);
+  font-size: 6.2px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.reference strong {
+  letter-spacing: 0.05em;
+  color: var(--ink);
+}
+
+.signature {
+  padding-left: 4mm;
+  border-left: 1px solid var(--line);
+}
+
+.signature-name {
+  font-size: 8.2px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+
+.signature-line {
+  height: 8mm;
+  margin-top: 2mm;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.signature-meta {
+  margin-top: 1.2mm !important;
+  font-size: 5.9px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+
+.footer {
+  position: absolute;
+  z-index: 2;
+  left: var(--page-pad-x);
+  right: var(--page-pad-x);
+  bottom: var(--page-pad-bottom);
+  display: flex;
+  justify-content: space-between;
+  gap: 10mm;
+  height: 5mm;
+  padding-top: 3mm;
+  border-top: 1px solid var(--line-strong);
+  box-sizing: border-box;
+  font-size: 6.2px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   Layout states
+   --------------------------------------------------------------------------
+   The template selects data-layout from the page count. pageSizes may be
+   patched by the self-healing test case after measuring occupied row heights.
+   -------------------------------------------------------------------------- */
+
+.page[data-layout='multi-page'] {
+  grid-template-rows:
+    28mm
+    48mm
+    minmax(0, 1fr)
+    8mm;
+  overflow: visible;
+}
+
+.page[data-layout='multi-page'].page--middle,
+.page[data-layout='multi-page'].page--last {
+  grid-template-rows: 16mm minmax(0, 1fr) 8mm;
+}
+
+.page[data-layout='multi-page'] .items {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.page[data-layout='multi-page'] .footer {
+  display: flex;
+}
+
+.page[data-layout='multi-page'].page--last .invoice-summary {
+  margin-top: auto;
+  height: 88mm;
+  display: grid;
+  grid-template-rows: 52mm 36mm;
+}
+
+.page[data-layout='multi-page'].page--last .invoice-summary .totals {
+  height: 52mm;
+}
+
+.page[data-layout='multi-page'].page--last .invoice-summary .approval {
+  height: 36mm;
+}
+
+/* --------------------------------------------------------------------------
+   Print
+   -------------------------------------------------------------------------- */
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff;
+    padding: 0;
+    margin: 0;
+    display: block;
+  }
+
+  .page {
+    box-shadow: none;
+    margin: 0;
+  }
+}

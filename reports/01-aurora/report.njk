@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aurora Grid plc — an accessible annual review rendered by the ForkPDF API.">
+  <title>{{ document.title }} {{ document.year }} — {{ company.name }}</title>
+</head>
+<body>
+
+{% macro statusBadge(status) %}
+<span class="status status--{{ status.key }}">{{ status.label }}</span>
+{% endmacro %}
+
+{% macro brand(company) %}
+<div class="brand">
+  <span class="brand-mark" aria-hidden="true">{{ company.mark }}</span>
+  <div class="brand-text">
+    <span class="brand-name">{{ company.name }}</span>
+    <span class="brand-tagline">{{ company.tagline }}</span>
+  </div>
+</div>
+{% endmacro %}
+
+{% macro pageHeader(company, document, sectionTitle) %}
+<header class="page-header">
+  <div class="header-brand">
+    <span class="header-mark" aria-hidden="true">{{ company.mark }}</span>
+    <div class="header-brand-text">
+      <span class="header-name">{{ company.shortName }}</span>
+      <span class="header-document">{{ document.shortTitle }}</span>
+    </div>
+  </div>
+  <span class="header-section">{{ sectionTitle }}</span>
+</header>
+{% endmacro %}
+
+{% macro pageFooter(company, document, pageNumber) %}
+<footer class="page-footer">
+  <span>{{ company.name }} · {{ document.shortTitle }} · {{ document.classification }}</span>
+  <span>Page {{ pageNumber }} of {{ document.pageCount }}</span>
+</footer>
+{% endmacro %}
+
+{% macro sectionHeader(number, title, note) %}
+<div class="section-header">
+  <span class="section-number">{{ number }}</span>
+  <div class="section-heading-text">
+    <p class="eyebrow">{{ note }}</p>
+    <h1>{{ title }}</h1>
+  </div>
+</div>
+{% endmacro %}
+
+{% macro kpiCard(kpi) %}
+<div class="kpi-card">
+  <span class="kpi-label">{{ kpi.label }}</span>
+  <strong class="kpi-value">{{ kpi.value }}</strong>
+  <span class="kpi-change">{{ kpi.change }}</span>
+  <span class="kpi-note">{{ kpi.note }}</span>
+</div>
+{% endmacro %}
+
+{% macro chartFrame(id, title, src, alt, note) %}
+<figure class="chart-frame" data-chart-id="{{ id }}" data-testid="chart-{{ id }}">
+  <figcaption class="chart-head">
+    <span class="chart-label">Performance</span>
+    <span class="chart-title">{{ title }}</span>
+    {% if note %}<span class="chart-note">{{ note }}</span>{% endif %}
+  </figcaption>
+  <div class="chart-canvas">
+    <img src="{{ src }}" alt="{{ alt }}" data-chart-image="{{ id }}">
+  </div>
+</figure>
+{% endmacro %}
+
+<main
+  class="page page--cover"
+  data-page="1"
+  data-total-pages="{{ document.pageCount }}"
+  data-testid="page-1"
+>
+  <header class="cover-header">
+    {{ brand(company) }}
+    {{ statusBadge(document.status) }}
+  </header>
+
+  <section class="cover-main">
+    <p class="cover-kicker">{{ company.name }} · {{ document.period }}</p>
+    <h1 class="cover-title">{{ document.title }} <em>{{ document.year }}</em></h1>
+    <p class="cover-headline">{{ report.headline }}</p>
+    <p class="cover-intro">{{ report.intro }}</p>
+
+    <div class="cover-visual">
+      <div class="cover-chart">
+        <div class="cover-chart-head">
+          <span>Revenue mix</span>
+          <span>FY2026</span>
+        </div>
+        <img src="{{ report.charts.segments }}" alt="Donut chart showing Aurora Grid revenue mix across infrastructure, grid services, and renewables">
+      </div>
+      <div class="cover-inside">
+        <span class="note-label">Inside this review</span>
+        <ol class="cover-inside-list">
+          {% for section in sections %}
+          {% if loop.index <= 4 %}
+          <li><span>0{{ loop.index }}</span>{{ section.title }}</li>
+          {% endif %}
+          {% endfor %}
+        </ol>
+      </div>
+    </div>
+
+    <div class="cover-stats">
+      {% for stat in report.coverStats %}
+      <div>
+        <span>{{ stat.label }}</span>
+        <strong>{{ stat.value }}</strong>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <div class="cover-meta">
+    <span>{{ document.reference }}</span>
+    <span>Published {{ document.published }}</span>
+    <span>{{ document.framework }}</span>
+  </div>
+
+  {{ pageFooter(company, document, 1) }}
+</main>
+
+<main
+  class="page page--contents"
+  data-page="2"
+  data-total-pages="{{ document.pageCount }}"
+  data-testid="page-2"
+>
+  {{ pageHeader(company, document, 'Contents') }}
+
+  <section class="contents-layout">
+    <div class="contents-main">
+      <p class="eyebrow">Report map</p>
+      <h1 class="contents-title">Contents</h1>
+
+      <div class="toc-list" data-testid="toc">
+        {% for section in sections %}
+        <div class="toc-row" data-toc-section="{{ section.id }}" data-toc-page="{{ section.page }}">
+          <span class="toc-index">0{{ loop.index }}</span>
+          <span class="toc-title">{{ section.title }}</span>
+          <span class="toc-leader" aria-hidden="true"></span>
+          <span class="toc-page">{{ section.page }}</span>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="contents-stats">
+        {% for stat in report.coverStats %}
+        <div>
+          <span>{{ stat.label }}</span>
+          <strong>{{ stat.value }}</strong>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="contents-guide">
+        <div>
+          <span class="note-label">For investors</span>
+          <p>Start with financial performance, then review the medium-term framework on page 9.</p>
+        </div>
+        <div>
+          <span class="note-label">For the board</span>
+          <p>Risk and governance on page 8 covers the principal risks and the current risk movement.</p>
+        </div>
+        <div>
+          <span class="note-label">For operators</span>
+          <p>Operational review on page 7 covers safety, availability, delivery, and the pipeline.</p>
+        </div>
+      </div>
+
+      <div class="contents-note">
+        <span class="note-label">Reporting basis</span>
+        <p>This review should be read alongside the FY2026 financial statements and the notes in the appendix. All figures are prepared under {{ document.framework }} unless stated otherwise.</p>
+      </div>
+    </div>
+
+    <aside class="doc-control" aria-label="Document control">
+      <p class="eyebrow">Document control</p>
+      <div class="control-status">{{ statusBadge(document.status) }}</div>
+      <dl class="control-list">
+        <div><dt>Reference</dt><dd>{{ document.reference }}</dd></div>
+        <div><dt>Period</dt><dd>{{ document.period }}</dd></div>
+        <div><dt>Published</dt><dd>{{ document.published }}</dd></div>
+        <div><dt>Framework</dt><dd>{{ document.framework }}</dd></div>
+        <div><dt>Auditor</dt><dd>{{ document.auditor }}</dd></div>
+        <div><dt>Classification</dt><dd>{{ document.classification }}</dd></div>
+      </dl>
+      <div class="control-footer">
+        <span>{{ company.registered }}</span>
+        <span>{{ company.website }}</span>
+      </div>
+    </aside>
+  </section>
+
+  {{ pageFooter(company, document, 2) }}
+</main>
+
+<main
+  class="page"
+  data-page="3"
+  data-section-id="executive"
+  data-total-pages="{{ document.pageCount }}"
+  data-testid="page-3"
+>
+  {{ pageHeader(company, document, 'Executive summary') }}
+
+  <div class="page-body">
+    {{ sectionHeader('01', 'Executive summary', 'Performance, priorities, and the year ahead') }}
+
+    <div class="kpi-grid">
+      {% for kpi in report.kpis %}{{ kpiCard(kpi) }}{% endfor %}
+    </div>
+
+    <div class="prose-grid">
+      {% for paragraph in report.executiveNarrative %}
+      <p>{{ paragraph }}</p>
+      {% endfor %}
+    </div>
+
+    <blockquote class="quote-panel">
+      <p>“{{ report.ceoQuote }}”</p>
+      <footer>Chief Executive</footer>
+    </blockquote>
+
+    <div class="priority-grid">
+      {% for priority in report.priorities %}
+      <div class="priority-card">
+        <span class="priority-index">0{{ loop.index }}</span>
+        <h3>{{ priority.title }}</h3>
+        <p>{{ priority.text }}</p>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="board-panel">
+      <span class="note-label">Board recommendation</span>
+      <p>{{ report.boardRecommendation }}</p>
+    </div>
+
+    <table class="report-table scorecard-table" data-table-id="scorecard">
+      <caption class="sr-only">FY2026 scorecard against target</caption>
+      <thead>
+        <tr><th scope="col">Measure</th><th scope="col" class="num">FY2025</th><th scope="col" class="num">FY2026</th><th scope="col" class="num">Target</th></tr>
+      </thead>
+      <tbody>
+        {% for row in report.scorecard %}
+        <tr><th scope="row">{{ row[0] }}</th><td class="num">{{ row[1] }}</td><td class="num">{{ row[2] }}</td><td class="num">{{ row[3] }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {{ pageFooter(company, document, 3) }}
+</main>
+
+<main
+  class="page"
+  data-page="4"
+  data-section-id="financial"
+  data-total-pages="{{ document.pageCount }}"
+  data-testid="page-4"
+>
+  {{ pageHeader(company, document, 'Financial performance') }}
+
+  <div class="page-body">
+    {{ sectionHeader('02', 'Financial performance', 'Revenue growth and cash generation') }}
+
+    {{ chartFrame('revenue', 'Revenue by quarter', report.charts.revenue, 'Bar chart showing revenue growth across four quarters', '£m · unaudited management view') }}
+
+    <div class="two-column">
+      <div class="prose">
+        {% for paragraph in report.financial.narrative %}<p>{{ paragraph }}</p>{% endfor %}
+      </div>
+      <div class="metric-panel">
+        <span class="metric-label">Operating cash conversion</span>
+        <strong>94%</strong>
+        <span>FY2026 · within target range</span>
+      </div>
+    </div>
+
+    <table class="report-table" data-table-id="financial-highlights">
+      <caption class="sr-only">Financial highlights for FY2026</caption>
+      <thead>
+        <tr><th scope="col">Metric</th><th scope="col" class="num">FY2026</th><th scope="col" class="num">Change</th></tr>
+      </thead>
+      <tbody>
+        {% for row in report.financial.highlights %}
+        <tr><th scope="row">{{ row[0] }}</th><td class="num">{{ row[1] }}</td><td class="num">{{ row[2] }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <table class="report-table compact-table" data-table-id="quarterly-revenue">
+      <caption class="sr-only">Quarterly revenue and margin</caption>
+      <thead>
+        <tr><th scope="col">Quarter</th><th scope="col" class="num">Revenue</th><th scope="col" class="num">EBITDA margin</th></tr>
+      </thead>
+      <tbody>
+        {% for quarter in report.financial.quarters %}
+        <tr><th scope="row">{{ quarter }}</th><td class="num">£{{ report.financial.revenue[loop.index0] }}m</td><td class="num">{{ report.financial.margin[loop.index0] }}%</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="cash-panel">
+      <div><span>Operating cash flow</span><strong>{{ report.financial.cash.operating }}</strong></div>
+      <div><span>Capital expenditure</span><strong>{{ report.financial.cash.capex }}</strong></div>
+      <div><span>Net debt</span><strong>{{ report.financial.cash.netDebt }}</strong></div>
+    </div>
+  </div>
+
+  {{ pageFooter(company, document, 4) }}
+</main>
+
+<main
+  class="page"
+  data-page="5"
+  data-section-id="margin"
+  data-total-pages="{{ document.pageCount }}"
+  data-testid="page-5"
+>
+  {{ pageHeader(company, document, 'Margin and cost') }}
+
+  <div class="page-body">
+    {{ sectionHeader('03', 'Margin and cost', 'Operating leverage and cost discipline') }}
+
+    {{ chartFrame('margin', 'Adjusted EBITDA margin', report.charts.margin, 'Line chart showing adjusted EBITDA margin improvement across four quarters', '% · adjusted EBITDA margin') }}
+
+    <div class="two-column">
+      <div class="prose">
+        {% for paragraph in report.margin.narrative %}<p>{{ paragraph }}</p>{% endfor %}
+      </div>
+      <div class="metric-panel metric-panel--copper">
+        <span class="metric-label">Gross margin</span>
+        <strong>29.5%</strong>
+        <span>Up 1.2pp year on year</span>
+      </div>
+    </div>
+
+    <table class="report-table" data-table-id="margin-summary">
+      <caption class="sr-only">Margin and cost summary</caption>
+      <thead>
+        <tr><th scope="col">Measure</th><th scope="col" class="num">FY2026</th><th scope="col" class="num">% of revenue</th></tr>
+      </thead>
+      <tbody>
+        {% for row in report.margin.rows %}
+        <tr><th scope="row">{{ row[0] }}</th><td class="num">{{ row[1] }}</td><td class="num">{{ row[2] }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <table class="report-table compact-table" data-table-id="margin-bridge">
+      <caption class="sr-only">Year-on-year margin bridge</caption>
+      <thead>
+        <tr><th scope="col">Driver</th><th scope="col" class="num">Impact</th></tr>
+      </thead>
+      <tbody>
+        {% for row in report.margin.bridge %}
+        <tr><th scope="row">{{ row[0] }}</th><td class="num">{{ row[1] }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {{ pageFooter(company, document, 5) }}
+</main>
+
+<main
+  class="page"
+  data-page="6"
+  data-section-id="segments"
+  data-total-pages="{{ document.pageCount }}"
+  data-testid="page-6"
+>
+  {{ pageHeader(company, document, 'Segment performance') }}
+
+  <div class="page-body">
+    {{ sectionHeader('04', 'Segment performance', 'A more balanced revenue mix') }}
+
+    <div class="segment-layout">
+      {{ chartFrame('segments', 'Revenue mix', report.charts.segments, 'Donut chart showing revenue mix across infrastructure, grid services, and renewables', 'Share of group revenue') }}
+      <div class="segment-legend">
+        <p class="eyebrow">Segments</p>
+        {% for segment in report.segments.data %}
+        <div class="legend-row legend-row--{{ loop.index }}">
+          <span class="legend-swatch" aria-hidden="true"></span>
+          <span class="legend-name">{{ segment.name }}</span>
+          <strong>{{ segment.value }}%</strong>
+        </div>
+        {% endfor %}
+        <p class="legend-note">{{ report.segments.narrative }}</p>
+      </div>
+    </div>
+
+    <table class="report-table" data-table-id="segment-summary">
+      <caption class="sr-only">Segment revenue, share, growth, and margin</caption>
+      <colgroup>
+        <col style="width: 26%">
+        <col style="width: 18%">
+        <col style="width: 12%">
+        <col style="width: 20%">
+        <col style="width: 24%">
+      </colgroup>
+      <thead>
+        <tr><th scope="col">Segment</th><th scope="col" class="num">Revenue</th><th scope="col" class="num">Share</th><th scope="col" class="num">Growth</th><th scope="col" class="num">EBITDA margin</th></tr>
+      </thead>
+      <tbody>
+        {% for segment in report.segments.data %}
+        <tr>
+          <th scope="row">{{ segment.name }}</th>
+          <td class="num">{{ segment.amount }}</td>
+          <td class="num">{{ segment.value }}%</td>
+          <td class="num">{{ segment.growth }}</td>
+          <td class="num">{{ segment.margin }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    {{ chartFrame('segment-growth', 'Revenue growth by segment', report.charts.segmentGrowth, 'Bar chart showing year-on-year revenue growth by segment', '% year on year') }}
+
+    <div class="callout">
+      <span class="callout-label">Mix shift</span>
+      <p>{{ report.segments.callout }}</p>
+    </div>
+  </div>
+
+  {{ pageFooter(company, document, 6) }}
+</main>
+
+<main
+  class="page"
+  data-page="7"
+  data-section-id="operations"
+  data-total-pages="{{ document.pageCount }}"
+  data-testid="page-7"
+>
+  {{ pageHeader(company, document, 'Operational review') }}
+
+  <div class="page-body">
+    {{ sectionHeader('05', 'Operational review', 'Safety, availability, and delivery') }}
+
+    <div class="operation-grid">
+      {% for item in report.operations.items %}
+      <div class="operation-card">
+        <span class="operation-label">{{ item.label }}</span>
+        <strong>{{ item.value }}</strong>
+        <span>{{ item.note }}</span>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="prose-grid prose-grid--single">
+      <p>{{ report.operations.narrative }}</p>
+    </div>
+
+    <table class="report-table" data-table-id="operations-summary">
+      <caption class="sr-only">Operational performance summary</caption>
+      <thead>
+        <tr><th scope="col">Measure</th><th scope="col" class="num">FY2026</th><th scope="col" class="num">Change</th></tr>
+      </thead>
+      <tbody>
+        {% for row in report.operations.rows %}
+        <tr><th scope="row">{{ row[0] }}</th><td class="num">{{ row[1] }}</td><td class="num">{{ row[2] }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <table class="report-table compact-table" data-table-id="delivery-pipeline">
+      <caption class="sr-only">Delivery pipeline</caption>
+      <thead>
+        <tr><th scope="col">Project</th><th scope="col" class="num">Capacity</th><th scope="col">Stage</th><th scope="col" class="num">Target</th></tr>
+      </thead>
+      <tbody>
+        {% for row in report.operations.pipeline %}
+        <tr><th scope="row">{{ row[0] }}</th><td class="num">{{ row[1] }}</td><td>{{ row[2] }}</td><td class="num">{{ row[3] }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <span class="callout-label">Operational focus</span>
+      <p>Asset resilience, delivery assurance, and customer service remain the operating priorities for FY2027.</p>
+    </div>
+  </div>
+
+  {{ pageFooter(company, document, 7) }}
+</main>
+
+<main
+  class="page"
+  data-page="8"
+  data-section-id="risk"
+  data-total-pages="{{ document.pageCount }}"
+  data-testid="page-8"
+>
+  {{ pageHeader(company, document, 'Risk and governance') }}
+
+  <div class="page-body">
+    {{ sectionHeader('06', 'Risk and governance', 'Principal risks and board oversight') }}
+
+    <div class="prose-grid prose-grid--single">
+      <p>{{ report.risks.narrative }}</p>
+    </div>
+
+    <table class="report-table risk-table" data-table-id="risk-register">
+      <caption class="sr-only">Principal risks and mitigations</caption>
+      <thead>
+        <tr><th scope="col">Risk</th><th scope="col">Impact</th><th scope="col">Mitigation</th><th scope="col">Owner</th></tr>
+      </thead>
+      <tbody>
+        {% for row in report.risks.rows %}
+        <tr>
+          <th scope="row">{{ row[0] }}</th>
+          <td><span class="risk-badge risk-badge--{{ row[1] | lower }}">{{ row[1] }}</span></td>
+          <td>{{ row[2] }}</td>
+          <td>{{ row[3] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <table class="report-table compact-table" data-table-id="risk-movement">
+      <caption class="sr-only">Risk movement during the year</caption>
+      <thead>
+        <tr><th scope="col">Risk</th><th scope="col" class="num">FY2025</th><th scope="col" class="num">FY2026</th><th scope="col" class="num">Movement</th></tr>
+      </thead>
+      <tbody>
+        {% for row in report.risks.movement %}
+        <tr><th scope="row">{{ row[0] }}</th><td class="num">{{ row[1] }}</td><td class="num">{{ row[2] }}</td><td class="num">{{ row[3] }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="two-column two-column--panels">
+      <div class="note-panel">
+        <span class="note-label">Board oversight</span>
+        <p>The audit and risk committee reviews the risk register quarterly and receives deep dives on the highest-rated risks.</p>
+      </div>
+      <div class="note-panel note-panel--copper">
+        <span class="note-label">Risk appetite</span>
+        <p>The group accepts measured delivery and regulatory risk where it is supported by clear controls and board visibility.</p>
+      </div>
+    </div>
+  </div>
+
+  {{ pageFooter(company, document, 8) }}
+</main>
+
+<main
+  class="page"
+  data-page="9"
+  data-section-id="outlook"
+  data-total-pages="{{ document.pageCount }}"
+  data-testid="page-9"
+>
+  {{ pageHeader(company, document, 'Outlook') }}
+
+  <div class="page-body">
+    {{ sectionHeader('07', 'Outlook', 'The next phase of growth') }}
+
+    <div class="target-grid">
+      {% for target in report.outlook.targets %}
+      <div class="target-card">
+        <span>{{ target.label }}</span>
+        <strong>{{ target.value }}</strong>
+        <small>{{ target.note }}</small>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="two-column">
+      <div class="prose">
+        <p>{{ report.outlook.narrative }}</p>
+      </div>
+      <div class="priority-panel">
+        <p class="eyebrow">FY2027 priorities</p>
+        <ol class="priority-list">
+          {% for priority in report.outlook.priorities %}
+          <li><span class="priority-list-num">0{{ loop.index }}</span><span>{{ priority }}</span></li>
+          {% endfor %}
+        </ol>
+      </div>
+    </div>
+
+    <div class="callout callout--forest">
+      <span class="callout-label">Capital allocation</span>
+      <p>Investment is prioritised toward connection capacity, flexibility, and storage, with returns assessed against a through-cycle hurdle.</p>
+    </div>
+
+    <table class="report-table" data-table-id="outlook-framework">
+      <caption class="sr-only">Medium-term financial framework</caption>
+      <thead>
+        <tr><th scope="col">Measure</th><th scope="col" class="num">FY2027</th><th scope="col" class="num">FY2028 ambition</th></tr>
+      </thead>
+      <tbody>
+        {% for row in report.outlook.framework %}
+        <tr><th scope="row">{{ row[0] }}</th><td class="num">{{ row[1] }}</td><td class="num">{{ row[2] }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <table class="report-table compact-table" data-table-id="outlook-scenarios">
+      <caption class="sr-only">Scenario framework</caption>
+      <thead>
+        <tr><th scope="col">Scenario</th><th scope="col" class="num">Revenue growth</th><th scope="col" class="num">EBITDA margin</th><th scope="col" class="num">Capital investment</th></tr>
+      </thead>
+      <tbody>
+        {% for row in report.outlook.scenarios %}
+        <tr><th scope="row">{{ row[0] }}</th><td class="num">{{ row[1] }}</td><td class="num">{{ row[2] }}</td><td class="num">{{ row[3] }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {{ pageFooter(company, document, 9) }}
+</main>
+
+<main
+  class="page"
+  data-page="10"
+  data-section-id="appendix"
+  data-total-pages="{{ document.pageCount }}"
+  data-testid="page-10"
+>
+  {{ pageHeader(company, document, 'Appendix') }}
+
+  <div class="page-body">
+    {{ sectionHeader('08', 'Appendix', 'Five-year financial summary') }}
+
+    <table class="report-table appendix-table" data-table-id="five-year-summary">
+      <caption class="sr-only">Five-year financial summary</caption>
+      <thead>
+        <tr>
+          <th scope="col">Year</th>
+          <th scope="col" class="num">Revenue</th>
+          <th scope="col" class="num">Adjusted EBITDA</th>
+          <th scope="col" class="num">EBITDA margin</th>
+          <th scope="col" class="num">Capital invested</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in report.appendix.rows %}
+        <tr>
+          <th scope="row">{{ row[0] }}</th>
+          <td class="num">{{ row[1] }}</td>
+          <td class="num">{{ row[2] }}</td>
+          <td class="num">{{ row[3] }}</td>
+          <td class="num">{{ row[4] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="two-column two-column--panels">
+      <div class="note-panel">
+        <span class="note-label">Reporting basis</span>
+        <p>{{ report.appendix.note }}</p>
+      </div>
+      <div class="note-panel note-panel--copper">
+        <span class="note-label">Document details</span>
+        <p>{{ document.reference }} · Prepared under {{ document.framework }} · Audited by {{ document.auditor }}.</p>
+      </div>
+    </div>
+
+    <table class="report-table measures-table" data-table-id="appendix-measures">
+      <caption class="sr-only">Alternative performance measures</caption>
+      <thead>
+        <tr><th scope="col">Measure</th><th scope="col" class="num">FY2026</th><th scope="col">Definition</th></tr>
+      </thead>
+      <tbody>
+        {% for row in report.appendix.measures %}
+        <tr><th scope="row">{{ row[0] }}</th><td class="num">{{ row[1] }}</td><td>{{ row[2] }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <table class="report-table compact-table" data-table-id="financial-calendar">
+      <caption class="sr-only">Financial calendar</caption>
+      <thead>
+        <tr><th scope="col">Event</th><th scope="col" class="num">Date</th></tr>
+      </thead>
+      <tbody>
+        {% for row in report.appendix.calendar %}
+        <tr><th scope="row">{{ row[0] }}</th><td class="num">{{ row[1] }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {{ pageFooter(company, document, 10) }}
+</main>
+
+</body>
+</html>

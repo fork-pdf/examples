@@ -1,0 +1,192 @@
+{
+  "vendor": {
+    "name": "Northstar Cloud",
+    "tagline": "Infrastructure for modern teams",
+    "email": "billing@northstar.cloud",
+    "website": "northstar.cloud",
+    "vat": "VAT GB 246 8135 79",
+    "address": [
+      "12 Clerkenwell Road",
+      "London EC1M 5PQ"
+    ]
+  },
+  "customer": {
+    "name": "Halcyon Labs Ltd",
+    "address": [
+      "8 Amelia Street",
+      "London SE17 3BJ"
+    ],
+    "email": "finance@halcyonlabs.io",
+    "accountId": "ACCT-20481"
+  },
+  "invoice": {
+    "number": "NS-2026-1184",
+    "issued": "10 Nov 2026",
+    "due": "10 Dec 2026",
+    "periodStart": "01 Oct 2026",
+    "periodEnd": "31 Oct 2026",
+    "status": "Due"
+  },
+  "plan": {
+    "name": "Scale",
+    "seats": 48,
+    "interval": "Monthly",
+    "unitPrice": "£29.00"
+  },
+  "payment": {
+    "method": "Bank transfer",
+    "accountName": "Northstar Cloud Ltd",
+    "sortCode": "04-00-04",
+    "accountNumber": "12345678",
+    "iban": "GB29 NWBK 6016 1331 9268 19",
+    "reference": "NS-2026-1184",
+    "url": "https://northstar.cloud/pay/NS-2026-1184"
+  },
+  "notes": "Payment due within 30 days. Usage is billed in arrears for the period shown.",
+  "tax": {
+    "label": "VAT 20%",
+    "rate": 0.2
+  },
+  "items": [
+    {
+      "type": "Subscription",
+      "description": "Scale plan — 48 seats",
+      "detail": "Monthly subscription for the production, staging and analytics workspaces, including the shared observability stack and priority routing.",
+      "quantity": 48,
+      "unit": "seat",
+      "unitPrice": "£29.00",
+      "amount": "£1,392.00",
+      "amountValue": 1392
+    },
+    {
+      "type": "Usage",
+      "description": "API requests",
+      "detail": "Requests across production, staging, partner integrations and scheduled workloads, including retries and idempotent replays.",
+      "quantity": 2.4,
+      "unit": "M",
+      "unitPrice": "£15.00",
+      "amount": "£36.00",
+      "amountValue": 36
+    },
+    {
+      "type": "Usage",
+      "description": "Object storage",
+      "detail": "Multi-region object storage with versioning, lifecycle rules and cross-region replication for audit copies.",
+      "quantity": 1.2,
+      "unit": "TB",
+      "unitPrice": "£10.00",
+      "amount": "£12.00",
+      "amountValue": 12
+    },
+    {
+      "type": "Usage",
+      "description": "Compute hours",
+      "detail": "Worker and batch compute across the data pipeline, including autoscaling headroom and nightly backfills.",
+      "quantity": 320,
+      "unit": "h",
+      "unitPrice": "£0.15",
+      "amount": "£48.00",
+      "amountValue": 48
+    },
+    {
+      "type": "Usage",
+      "description": "Egress",
+      "detail": "Outbound transfer to customers, partners and edge locations across UK and EU regions.",
+      "quantity": 480,
+      "unit": "GB",
+      "unitPrice": "£0.05",
+      "amount": "£24.00",
+      "amountValue": 24
+    },
+    {
+      "type": "Subscription",
+      "description": "Priority support",
+      "detail": "Business support with four-hour response, a named technical account manager and monthly service reviews.",
+      "quantity": 1,
+      "unit": "plan",
+      "unitPrice": "£150.00",
+      "amount": "£150.00",
+      "amountValue": 150
+    },
+    {
+      "type": "Usage",
+      "description": "Scheduled jobs",
+      "detail": "Background jobs for imports, exports, reconciliation and customer-triggered automation runs.",
+      "quantity": 18,
+      "unit": "K runs",
+      "unitPrice": "£1.50",
+      "amount": "£27.00",
+      "amountValue": 27
+    },
+    {
+      "type": "Usage",
+      "description": "Log ingestion",
+      "detail": "Application, access and audit logs retained for 90 days with search and alerting enabled.",
+      "quantity": 3,
+      "unit": "TB",
+      "unitPrice": "£6.00",
+      "amount": "£18.00",
+      "amountValue": 18
+    },
+    {
+      "type": "Usage",
+      "description": "Backup storage",
+      "detail": "Encrypted backups for production databases and object storage, retained across three regions.",
+      "quantity": 1.5,
+      "unit": "TB",
+      "unitPrice": "£8.00",
+      "amount": "£12.00",
+      "amountValue": 12
+    },
+    {
+      "type": "Usage",
+      "description": "CDN transfer",
+      "detail": "Edge delivery for the customer portal, documentation and campaign landing pages.",
+      "quantity": 6,
+      "unit": "TB",
+      "unitPrice": "£5.00",
+      "amount": "£30.00",
+      "amountValue": 30
+    },
+    {
+      "type": "Usage",
+      "description": "Queue operations",
+      "detail": "Message queue operations for event-driven workflows, retries and dead-letter processing.",
+      "quantity": 4.5,
+      "unit": "M",
+      "unitPrice": "£0.80",
+      "amount": "£3.60",
+      "amountValue": 3.6
+    },
+    {
+      "type": "Usage",
+      "description": "Premium routing",
+      "detail": "Low-latency routing for priority API traffic and partner integrations.",
+      "quantity": 250,
+      "unit": "K req",
+      "unitPrice": "£0.02",
+      "amount": "£5.00",
+      "amountValue": 5
+    },
+    {
+      "type": "Credit",
+      "description": "Launch credit",
+      "detail": "One-time onboarding and migration credit for the October billing period.",
+      "quantity": 1,
+      "unit": "credit",
+      "unitPrice": "—",
+      "amount": "-£100.00",
+      "amountValue": -100
+    },
+    {
+      "type": "Credit",
+      "description": "Support credit",
+      "detail": "Service credit for the September incident and follow-up remediation.",
+      "quantity": 1,
+      "unit": "credit",
+      "unitPrice": "—",
+      "amount": "-£150.00",
+      "amountValue": -150
+    }
+  ]
+}

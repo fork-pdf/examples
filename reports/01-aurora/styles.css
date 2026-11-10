@@ -1,0 +1,1285 @@
+/* ==========================================================================
+   Aurora Grid — Annual Review 2026
+   Forest & Copper
+   --------------------------------------------------------------------------
+   Print stability rules:
+   - Fonts inlined as data URIs by render.ts.
+   - Fixed A4 page shells with running header/footer.
+   - Charts are reserved image boxes; no chart reflow.
+   - White pages with no full-page ink coverage.
+   ========================================================================== */
+
+:root {
+  --paper: #ffffff;
+  --ink: #1b2420;
+  --ink-soft: #44504a;
+  --muted: #748079;
+  --line: #ddd6c9;
+  --line-soft: #ebe5da;
+  --line-strong: #233b31;
+  --forest: #1f4d3f;
+  --forest-dark: #14352c;
+  --forest-soft: #e9efeb;
+  --copper: #b46b3f;
+  --copper-soft: #f6ede5;
+  --sand: #f4efe4;
+  --sand-strong: #e5dbc9;
+  --green: #1f6d4a;
+  --green-soft: #eaf6ef;
+  --amber: #9a5b0a;
+  --amber-soft: #fdf3e3;
+
+  --page-pad-top: 16mm;
+  --page-pad-x: 17mm;
+  --page-pad-bottom: 14mm;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: #ffffff;
+}
+
+body {
+  margin: 0;
+  padding: 12mm 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12mm;
+  color: var(--ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+/* --------------------------------------------------------------------------
+   Page shell
+   -------------------------------------------------------------------------- */
+
+.page {
+  position: relative;
+  width: 210mm;
+  min-height: 297mm;
+  padding: var(--page-pad-top) var(--page-pad-x) var(--page-pad-bottom);
+  display: grid;
+  grid-template-rows: 12mm minmax(0, 1fr) 9mm;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 10.1px;
+  line-height: 1.52;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  box-shadow: 0 1mm 5mm rgba(27, 36, 32, 0.08);
+}
+
+.page--cover {
+  grid-template-rows: 14mm minmax(0, 1fr) 8mm 9mm;
+}
+
+.page--contents {
+  grid-template-rows: 12mm minmax(0, 1fr) 9mm;
+}
+
+.page-body {
+  min-height: 0;
+  padding-top: 3mm;
+}
+
+/* --------------------------------------------------------------------------
+   Brand / header / footer
+   -------------------------------------------------------------------------- */
+
+.brand {
+  display: flex;
+  align-items: flex-start;
+  gap: 3mm;
+}
+
+.brand-mark,
+.header-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  background: var(--forest);
+  color: #ffffff;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.brand-mark {
+  width: 9mm;
+  height: 9mm;
+  font-size: 18px;
+}
+
+.header-mark {
+  width: 5.6mm;
+  height: 5.6mm;
+  font-size: 11px;
+}
+
+.brand-text,
+.header-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6mm;
+}
+
+.brand-name {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.brand-tagline {
+  font-size: 5.9px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10mm;
+  padding-bottom: 2.5mm;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 2.4mm;
+}
+
+.header-name {
+  font-family: 'Inter', sans-serif;
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.header-document {
+  font-size: 5.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.header-section {
+  font-size: 5.9px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--forest);
+}
+
+.page-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10mm;
+  padding-top: 2.8mm;
+  border-top: 1px solid var(--line-strong);
+  font-size: 5.8px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   Status
+   -------------------------------------------------------------------------- */
+
+.status {
+  display: inline-block;
+  padding: 1.1mm 2.1mm;
+  border-radius: 0.6mm;
+  font-size: 5.9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.status--published {
+  color: var(--green);
+  background: var(--green-soft);
+}
+
+.status--draft {
+  color: var(--amber);
+  background: var(--amber-soft);
+}
+
+/* --------------------------------------------------------------------------
+   Cover
+   -------------------------------------------------------------------------- */
+
+.cover-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10mm;
+  padding-bottom: 3mm;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.cover-main {
+  padding-top: 22mm;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.cover-kicker {
+  margin: 0;
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--copper);
+}
+
+.cover-title {
+  max-width: 165mm;
+  margin: 5mm 0 0;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+}
+
+.cover-title em {
+  color: var(--forest);
+  font-style: normal;
+}
+
+.cover-headline {
+  max-width: 145mm;
+  margin: 6mm 0 0;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--forest);
+}
+
+.cover-intro {
+  max-width: 142mm;
+  margin: 4mm 0 0;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 9.8px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.cover-visual {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 8mm;
+  margin-top: 7mm;
+}
+
+.cover-chart {
+  padding-top: 2.5mm;
+  border-top: 1px solid var(--line-strong);
+}
+
+.cover-chart-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 4mm;
+  margin-bottom: 2mm;
+  font-size: 5.8px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cover-chart img {
+  display: block;
+  width: 100%;
+  height: 65mm;
+  object-fit: contain;
+}
+
+.cover-inside {
+  padding-top: 2.5mm;
+  border-top: 2px solid var(--copper);
+}
+
+.cover-inside-list {
+  list-style: none;
+  margin: 2mm 0 0;
+  padding: 0;
+}
+
+.cover-inside-list li {
+  display: flex;
+  gap: 2mm;
+  padding: 1.1mm 0;
+  border-bottom: 1px solid var(--line);
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 8.2px;
+  line-height: 1.25;
+  color: var(--ink-soft);
+}
+
+.cover-inside-list li span {
+  font-family: 'Inter', sans-serif;
+  font-size: 5.5px;
+  font-weight: 600;
+  color: var(--copper);
+}
+
+.cover-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6mm;
+  margin-top: auto;
+  padding-top: 5mm;
+  border-top: 1px solid var(--line-strong);
+}
+
+.cover-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4mm;
+}
+
+.cover-stats span {
+  font-size: 5.7px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cover-stats strong {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.cover-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 5mm;
+  padding-top: 2mm;
+  border-top: 1px solid var(--line);
+  font-size: 5.8px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   Contents
+   -------------------------------------------------------------------------- */
+
+.contents-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 56mm;
+  gap: 12mm;
+  min-height: 0;
+  height: 100%;
+  padding-top: 7mm;
+}
+
+.contents-main {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.eyebrow {
+  margin: 0 0 1.4mm;
+  font-size: 6px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--copper);
+}
+
+.contents-title {
+  margin: 0;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 43px;
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.toc-list {
+  margin-top: 7mm;
+}
+
+.toc-row {
+  display: flex;
+  align-items: baseline;
+  gap: 2.5mm;
+  padding: 3.15mm 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.toc-index {
+  flex: none;
+  width: 8mm;
+  font-size: 5.9px;
+  font-weight: 600;
+  color: var(--copper);
+}
+
+.toc-title {
+  flex: none;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 11px;
+  line-height: 1.25;
+}
+
+.toc-leader {
+  flex: 1;
+  min-width: 2mm;
+  border-bottom: 1px dotted var(--sand-strong);
+  transform: translateY(-0.8mm);
+}
+
+.toc-page {
+  flex: none;
+  font-size: 7.2px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.contents-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5mm;
+  margin-top: 5mm;
+  padding-top: 3mm;
+  border-top: 1px solid var(--line-strong);
+}
+
+.contents-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2mm;
+}
+
+.contents-stats span {
+  font-size: 5.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.contents-stats strong {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.contents-guide {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4mm;
+  margin-top: 5mm;
+  padding-top: 3mm;
+  border-top: 1px solid var(--line);
+}
+
+.contents-guide p {
+  margin: 0;
+  font-size: 6.9px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.contents-note {
+  margin-top: auto;
+  padding-top: 3mm;
+  border-top: 1px solid var(--line-strong);
+}
+
+.contents-note p {
+  margin: 0;
+  font-size: 7.3px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.doc-control {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 5mm 5mm 5.5mm;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--forest);
+  background: var(--sand);
+}
+
+.control-status {
+  margin: 0 0 4mm;
+}
+
+.control-list {
+  margin: 0;
+}
+
+.control-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: 3mm;
+  padding: 1.8mm 0;
+  border-bottom: 1px solid var(--sand-strong);
+}
+
+.control-list dt {
+  font-size: 5.6px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.control-list dd {
+  margin: 0;
+  font-size: 7px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: right;
+  color: var(--ink-soft);
+}
+
+.control-footer {
+  margin-top: auto;
+  padding-top: 4mm;
+  border-top: 1px solid var(--sand-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 1.2mm;
+  font-size: 5.7px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   Section headings and prose
+   -------------------------------------------------------------------------- */
+
+.section-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 4mm;
+  padding-bottom: 3mm;
+  margin-bottom: 4mm;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.section-number {
+  flex: none;
+  width: 9mm;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--copper);
+}
+
+.section-heading-text h1 {
+  margin: 0;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.section-heading-text .eyebrow {
+  margin-bottom: 1.2mm;
+  color: var(--forest);
+}
+
+.prose-grid {
+  column-count: 2;
+  column-gap: 8mm;
+  margin: 4mm 0;
+}
+
+.prose-grid--single {
+  column-count: 1;
+  max-width: 165mm;
+}
+
+.prose-grid p,
+.prose p {
+  margin: 0 0 2mm;
+  break-inside: avoid;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 10.2px;
+  line-height: 1.58;
+  color: var(--ink-soft);
+}
+
+.prose-grid p:last-child,
+.prose p:last-child {
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   KPI cards
+   -------------------------------------------------------------------------- */
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4mm;
+  margin-bottom: 4mm;
+}
+
+.kpi-card {
+  min-height: 39mm;
+  padding: 3.6mm 3.2mm 3.2mm;
+  border-top: 2px solid var(--forest);
+  background: var(--sand);
+  display: flex;
+  flex-direction: column;
+}
+
+.kpi-label {
+  font-size: 5.7px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.kpi-value {
+  margin-top: 2mm;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.kpi-change {
+  margin-top: auto;
+  font-size: 7.2px;
+  font-weight: 600;
+  color: var(--copper);
+}
+
+.kpi-note {
+  margin-top: 0.8mm;
+  font-size: 5.8px;
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   Quote and priorities
+   -------------------------------------------------------------------------- */
+
+.quote-panel {
+  margin: 4mm 0;
+  padding: 6.5mm 7mm;
+  background: var(--forest);
+  color: #ffffff;
+}
+
+.quote-panel p {
+  margin: 0;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 14.8px;
+  line-height: 1.45;
+  letter-spacing: -0.012em;
+}
+
+.quote-panel footer {
+  margin-top: 2.5mm;
+  font-size: 5.8px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #c8d8d1;
+}
+
+.priority-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4mm;
+  margin-top: 5mm;
+}
+
+.priority-card {
+  padding-top: 2.8mm;
+  border-top: 2px solid var(--copper);
+}
+
+.priority-index {
+  font-size: 5.8px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--copper);
+}
+
+.priority-card h3 {
+  margin: 1.4mm 0 1mm;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.priority-card p {
+  margin: 0;
+  font-size: 8px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   Charts
+   -------------------------------------------------------------------------- */
+
+.chart-frame {
+  margin: 4mm 0;
+  padding-top: 2.5mm;
+  border-top: 2px solid var(--forest);
+}
+
+.chart-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 5mm;
+  margin-bottom: 2.5mm;
+}
+
+.chart-label {
+  display: none;
+}
+
+.chart-title {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.chart-note {
+  font-size: 5.8px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  text-align: right;
+}
+
+.chart-canvas {
+  height: 78mm;
+  background: #ffffff;
+}
+
+.page[data-section-id="financial"] .chart-canvas {
+  height: 65mm;
+}
+
+.page[data-section-id="financial"] .report-table td,
+.page[data-section-id="financial"] .report-table tbody th {
+  padding-top: 2.5mm;
+  padding-bottom: 2.5mm;
+}
+
+.page[data-section-id="financial"] .cash-panel {
+  padding: 2.4mm 0;
+}
+
+.chart-canvas img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.two-column {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 8mm;
+  align-items: start;
+  margin: 4mm 0;
+}
+
+.two-column--panels {
+  grid-template-columns: 1fr 1fr;
+}
+
+.metric-panel {
+  padding: 4mm;
+  border-left: 3px solid var(--forest);
+  background: var(--forest-soft);
+}
+
+.metric-panel--copper {
+  border-left-color: var(--copper);
+  background: var(--copper-soft);
+}
+
+.metric-label {
+  display: block;
+  font-size: 5.7px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.metric-panel strong {
+  display: block;
+  margin: 2mm 0 1.2mm;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--forest);
+}
+
+.metric-panel--copper strong {
+  color: var(--copper);
+}
+
+.metric-panel span:last-child {
+  font-size: 6.4px;
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   Segment layout
+   -------------------------------------------------------------------------- */
+
+.segment-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 8mm;
+  align-items: start;
+  margin-bottom: 2mm;
+}
+
+.segment-layout .chart-frame {
+  margin-top: 0;
+}
+
+.segment-layout .chart-canvas {
+  height: 52mm;
+}
+
+.segment-legend {
+  padding-top: 2.5mm;
+  border-top: 2px solid var(--copper);
+}
+
+.legend-row {
+  display: flex;
+  align-items: baseline;
+  gap: 2.5mm;
+  padding: 1.6mm 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.legend-swatch {
+  width: 3mm;
+  height: 3mm;
+  flex: none;
+}
+
+.legend-row--1 .legend-swatch {
+  background: var(--forest);
+}
+
+.legend-row--2 .legend-swatch {
+  background: var(--copper);
+}
+
+.legend-row--3 .legend-swatch {
+  background: var(--sand);
+  border: 1px solid var(--sand-strong);
+}
+
+.legend-name {
+  font-size: 7.2px;
+  font-weight: 500;
+}
+
+.legend-row strong {
+  margin-left: auto;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.legend-note {
+  margin: 3mm 0 0;
+  font-size: 7px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.board-panel {
+  margin: 4mm 0;
+  padding: 3.5mm 4.5mm;
+  border-left: 3px solid var(--forest);
+  background: var(--forest-soft);
+}
+
+.board-panel p {
+  margin: 0;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 9.2px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* --------------------------------------------------------------------------
+   Tables
+   -------------------------------------------------------------------------- */
+
+.report-table {
+  width: 100%;
+  margin: 4mm 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.report-table th {
+  padding: 0 2mm 1.8mm 0;
+  border-bottom: 1.5px solid var(--line-strong);
+  font-size: 5.7px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--muted);
+}
+
+.report-table td {
+  padding: 2.9mm 2mm 2.9mm 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  font-size: 9px;
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+
+.report-table tbody th {
+  padding: 2.9mm 2mm 2.9mm 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+  text-align: left;
+}
+
+.report-table tr:last-child td,
+.report-table tr:last-child th {
+  border-bottom: 1.5px solid var(--line-strong);
+}
+
+.compact-table th,
+.compact-table td {
+  padding-top: 2.2mm;
+  padding-bottom: 2.2mm;
+}
+
+.cash-panel {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5mm;
+  padding: 3mm 0;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.cash-panel div {
+  display: flex;
+  flex-direction: column;
+  gap: 1mm;
+}
+
+.cash-panel span {
+  font-size: 5.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cash-panel strong {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.report-table .num {
+  text-align: right;
+}
+
+.report-table th.num,
+.report-table td.num {
+  text-align: right;
+}
+
+.report-table th:last-child,
+.report-table td:last-child {
+  padding-right: 0;
+}
+
+.risk-table td {
+  padding-top: 4.4mm;
+  padding-bottom: 4.4mm;
+  font-size: 8.2px;
+}
+
+.risk-table tbody th {
+  padding-top: 4.4mm;
+  padding-bottom: 4.4mm;
+  font-size: 8.6px;
+}
+
+.risk-badge {
+  display: inline-block;
+  padding: 0.8mm 1.6mm;
+  border-radius: 0.5mm;
+  font-size: 5.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.risk-badge--high {
+  color: #7e2d1f;
+  background: #f8e6e1;
+}
+
+.risk-badge--medium {
+  color: var(--amber);
+  background: var(--amber-soft);
+}
+
+/* --------------------------------------------------------------------------
+   Operations and outlook
+   -------------------------------------------------------------------------- */
+
+.operation-grid,
+.target-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4mm;
+  margin: 4mm 0;
+}
+
+.operation-card {
+  min-height: 38mm;
+  padding: 4mm 3.5mm 3.2mm;
+  border-top: 2px solid var(--forest);
+  background: var(--sand);
+}
+
+.operation-label,
+.target-card span:first-child {
+  display: block;
+  font-size: 5.7px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.operation-card strong,
+.target-card strong {
+  display: block;
+  margin: 2.4mm 0 1.2mm;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.operation-card span:last-child,
+.target-card small {
+  font-size: 6.2px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.target-card {
+  min-height: 38mm;
+  padding: 4mm 3.5mm 3.2mm;
+  border-top: 2px solid var(--copper);
+  background: var(--copper-soft);
+}
+
+.target-card strong {
+  color: var(--copper);
+}
+
+.priority-panel {
+  padding: 4mm;
+  background: var(--sand);
+  border-left: 3px solid var(--copper);
+}
+
+.priority-panel .eyebrow {
+  color: var(--forest);
+}
+
+.priority-panel ol {
+  margin: 2mm 0 0;
+  padding-left: 4mm;
+}
+
+.priority-panel li {
+  margin-bottom: 2.4mm;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 9px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.priority-panel li:last-child {
+  margin-bottom: 0;
+}
+
+.priority-list {
+  list-style: none;
+  padding-left: 0 !important;
+}
+
+.priority-list li {
+  display: flex;
+  gap: 2mm;
+}
+
+.priority-list-num {
+  flex: none;
+  padding-top: 0.2mm;
+  font-family: 'Inter', sans-serif;
+  font-size: 5.6px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--copper);
+}
+
+.callout {
+  margin-top: 4mm;
+  padding: 3mm 4mm;
+  border-left: 2px solid var(--copper);
+  background: var(--copper-soft);
+}
+
+.callout--forest {
+  border-left-color: var(--forest);
+  background: var(--forest-soft);
+}
+
+.callout-label,
+.note-label {
+  display: block;
+  margin-bottom: 1mm;
+  font-size: 5.6px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--forest);
+}
+
+.callout p,
+.note-panel p {
+  margin: 0;
+  font-size: 8px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.note-panel {
+  padding: 4mm;
+  border-top: 2px solid var(--forest);
+  background: var(--forest-soft);
+}
+
+.note-panel--copper {
+  border-top-color: var(--copper);
+  background: var(--copper-soft);
+}
+
+.note-panel--copper .note-label {
+  color: var(--copper);
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility helper
+   -------------------------------------------------------------------------- */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Print
+   -------------------------------------------------------------------------- */
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff;
+    padding: 0;
+    margin: 0;
+    display: block;
+  }
+
+  .page {
+    box-shadow: none;
+    margin: 0;
+  }
+}

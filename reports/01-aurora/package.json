@@ -1,0 +1,22 @@
+{
+  "name": "forkpdf-aurora-annual-report-example",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "Aurora Grid accessible annual review rendered through the ForkPDF API with PDF/A-4 and PDF/UA-2.",
+  "scripts": {
+    "render": "tsx render.ts",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "forkpdf": "^1.7.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

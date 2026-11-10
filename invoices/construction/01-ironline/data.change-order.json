@@ -1,0 +1,202 @@
+{
+  "contractor": {
+    "name": "Ironline Construction",
+    "tagline": "Commercial build & fit-out",
+    "email": "billing@ironline.build",
+    "website": "ironline.build",
+    "vat": "VAT GB 372 4190 28",
+    "address": [
+      "Unit 7, 42 Bermondsey Street",
+      "London SE1 3UD"
+    ]
+  },
+  "owner": {
+    "name": "Bramble & Co.",
+    "address": [
+      "18 Curtain Road",
+      "London EC2A 3PT"
+    ],
+    "email": "projects@brambleandco.com",
+    "contact": "Elena Ward"
+  },
+  "architect": {
+    "name": "Morrow Architects",
+    "email": "cert@morrowarchitects.com"
+  },
+  "project": {
+    "name": "Bramble House — Cat B fit-out",
+    "number": "BRM-24-08",
+    "address": "18 Curtain Road, London EC2A 3PT",
+    "contractDate": "12 May 2026",
+    "applicationNumber": "03",
+    "period": "01 Oct – 31 Oct 2026",
+    "issued": "10 Nov 2026",
+    "due": "10 Dec 2026",
+    "status": "Approved"
+  },
+  "contract": {
+    "originalSum": 842000,
+    "changeOrders": 18650,
+    "retainageRate": 0.05,
+    "previousPayments": 276400
+  },
+  "payment": {
+    "method": "Bank transfer",
+    "accountName": "Ironline Construction Ltd",
+    "sortCode": "20-45-67",
+    "accountNumber": "87654321",
+    "iban": "GB12 NWBK 6016 1331 9268 19",
+    "reference": "BRM-24-08-03"
+  },
+  "notes": "This application is submitted for certification. Retainage is held at 5% of completed work.",
+  "tax": {
+    "label": "VAT 20%",
+    "rate": 0.2
+  },
+  "items": [
+    {
+      "item": "01",
+      "description": "Site setup and enabling works",
+      "detail": "Hoarding, welfare, temporary power and site clearance.",
+      "scheduledValue": 48000,
+      "previousCompleted": 48000,
+      "thisPeriod": 0
+    },
+    {
+      "item": "02",
+      "description": "Groundworks and drainage",
+      "detail": "Excavation, foundations, drainage and service trenches.",
+      "scheduledValue": 96000,
+      "previousCompleted": 72000,
+      "thisPeriod": 24000
+    },
+    {
+      "item": "03",
+      "description": "Frame and roof structure",
+      "detail": "Structural frame, roof structure and secondary steel.",
+      "scheduledValue": 90000,
+      "previousCompleted": 54000,
+      "thisPeriod": 18000
+    },
+    {
+      "item": "04",
+      "description": "Roof structure and coverings",
+      "detail": "Roof deck, insulation, waterproofing and rooflights.",
+      "scheduledValue": 42000,
+      "previousCompleted": 30000,
+      "thisPeriod": 6000
+    },
+    {
+      "item": "05",
+      "description": "Roof coverings and rainwater",
+      "detail": "Membrane, parapets, outlets and rainwater goods.",
+      "scheduledValue": 58000,
+      "previousCompleted": 40000,
+      "thisPeriod": 10000
+    },
+    {
+      "item": "06",
+      "description": "Facade and brickwork",
+      "detail": "Brick facade, masonry supports and cavity barriers.",
+      "scheduledValue": 78000,
+      "previousCompleted": 46000,
+      "thisPeriod": 16000
+    },
+    {
+      "item": "07",
+      "description": "Glazing and entrance screen",
+      "detail": "Windows, curtain wall and automatic entrance screen.",
+      "scheduledValue": 40000,
+      "previousCompleted": 24000,
+      "thisPeriod": 8000
+    },
+    {
+      "item": "08",
+      "description": "Mechanical and HVAC",
+      "detail": "Heating, ventilation, cooling and controls.",
+      "scheduledValue": 60000,
+      "previousCompleted": 36000,
+      "thisPeriod": 12000
+    },
+    {
+      "item": "09",
+      "description": "Plumbing and drainage",
+      "detail": "Above-ground drainage, sanitaryware and water services.",
+      "scheduledValue": 36000,
+      "previousCompleted": 20000,
+      "thisPeriod": 8000
+    },
+    {
+      "item": "10",
+      "description": "Electrical and power",
+      "detail": "Power, lighting, distribution and fire alarm infrastructure.",
+      "scheduledValue": 50000,
+      "previousCompleted": 20000,
+      "thisPeriod": 10000
+    },
+    {
+      "item": "11",
+      "description": "Data, AV and security",
+      "detail": "Structured cabling, AV, access control and CCTV.",
+      "scheduledValue": 38000,
+      "previousCompleted": 18000,
+      "thisPeriod": 8000
+    },
+    {
+      "item": "12",
+      "description": "Interiors and partitions",
+      "detail": "Partitions, ceilings, doors and finishes.",
+      "scheduledValue": 64000,
+      "previousCompleted": 12000,
+      "thisPeriod": 12000
+    },
+    {
+      "item": "13",
+      "description": "Joinery and feature stair",
+      "detail": "Bespoke joinery, reception desk and feature stair.",
+      "scheduledValue": 56000,
+      "previousCompleted": 8000,
+      "thisPeriod": 8000
+    },
+    {
+      "item": "14",
+      "description": "Fit-out and furniture",
+      "detail": "Loose furniture, soft furnishings and installation.",
+      "scheduledValue": 22000,
+      "previousCompleted": 4000,
+      "thisPeriod": 4000
+    },
+    {
+      "item": "15",
+      "description": "Signage and wayfinding",
+      "detail": "External and internal signage, wayfinding and graphics.",
+      "scheduledValue": 12000,
+      "previousCompleted": 2000,
+      "thisPeriod": 2000
+    },
+    {
+      "item": "16",
+      "description": "Commissioning and handover",
+      "detail": "Testing, commissioning, O&M manuals and handover.",
+      "scheduledValue": 52000,
+      "previousCompleted": 6000,
+      "thisPeriod": 6000
+    },
+    {
+      "item": "17",
+      "description": "Additional power distribution",
+      "detail": "Approved change order for additional distribution and containment.",
+      "scheduledValue": 9000,
+      "previousCompleted": 0,
+      "thisPeriod": 9000
+    },
+    {
+      "item": "18",
+      "description": "Revised signage package",
+      "detail": "Approved change order for the revised retail signage package.",
+      "scheduledValue": 9650,
+      "previousCompleted": 0,
+      "thisPeriod": 9650
+    }
+  ]
+}

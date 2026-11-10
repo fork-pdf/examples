@@ -1,0 +1,236 @@
+{
+  "provider": {
+    "name": "Ardent Systems Ltd",
+    "shortName": "Ardent",
+    "tagline": "Product engineering & cloud operations",
+    "address": [
+      "17 Clerkenwell Green",
+      "London EC1R 0DP"
+    ],
+    "companyNumber": "Company No. 10482217",
+    "email": "legal@ardent.systems",
+    "website": "ardent.systems",
+    "initials": "AS",
+    "signatoryName": "Maya Chen",
+    "signatoryTitle": "Managing Director"
+  },
+  "customer": {
+    "name": "Kestrel Labs Ltd",
+    "shortName": "Kestrel",
+    "address": [
+      "42 Bermondsey Street",
+      "London SE1 3UD"
+    ],
+    "companyNumber": "Company No. 11890452",
+    "contact": "Elena Ward",
+    "email": "legal@kestrellabs.io",
+    "initials": "KL",
+    "signatoryName": "Elena Ward",
+    "signatoryTitle": "Chief Operating Officer"
+  },
+  "execution": {
+    "intro": "This Agreement is entered into by the Parties as of the Effective Date. Each Party confirms that it has authority to enter into this Agreement and has received independent legal advice or had the opportunity to obtain it.",
+    "note": "This Agreement may be executed in any number of counterparts, each of which is an original and all of which together constitute one instrument. Electronic signatures are permitted."
+  },
+  "document": {
+    "type": "Mutual Non-Disclosure Agreement",
+    "shortTitle": "NDA",
+    "number": "ARD-NDA-2026-009",
+    "version": "1.0",
+    "status": {
+      "label": "For signature",
+      "key": "signature"
+    },
+    "effectiveDate": "18 November 2026",
+    "governingLaw": "England and Wales",
+    "jurisdiction": "London",
+    "classification": "Confidential",
+    "owner": "Legal & Commercial",
+    "summary": "A mutual confidentiality agreement covering the exchange of information while the Parties evaluate a potential commercial relationship."
+  },
+  "blocks": [
+    {
+      "id": "preamble",
+      "kind": "preamble",
+      "lead": "Purpose",
+      "text": "Ardent Systems Ltd and Kestrel Labs Ltd wish to explore a potential commercial relationship. In doing so, each Party may disclose confidential and proprietary information to the other. This Agreement sets out how that information must be protected."
+    },
+    {
+      "id": "1-h",
+      "kind": "heading",
+      "section": "1",
+      "title": "Definitions"
+    },
+    {
+      "id": "1.1",
+      "kind": "para",
+      "section": "1",
+      "number": "1.1",
+      "text": "In this Agreement, the following terms have the meanings set out below."
+    },
+    {
+      "id": "1.2",
+      "kind": "para",
+      "section": "1",
+      "number": "1.2",
+      "text": "means any information disclosed by or on behalf of a Party that is marked as confidential or would reasonably be understood to be confidential, including technical, commercial, financial, product, and security information.",
+      "lead": "Confidential Information"
+    },
+    {
+      "id": "1.3",
+      "kind": "para",
+      "section": "1",
+      "number": "1.3",
+      "text": "means the Party disclosing Confidential Information and the Party receiving it, respectively.",
+      "lead": "Disclosing Party and Receiving Party"
+    },
+    {
+      "id": "2-h",
+      "kind": "heading",
+      "section": "2",
+      "title": "Obligations"
+    },
+    {
+      "id": "2.1",
+      "kind": "para",
+      "section": "2",
+      "number": "2.1",
+      "text": "The Receiving Party will use the Confidential Information only to evaluate and pursue the potential relationship between the Parties. It will not use the information for any other purpose without the Disclosing Party’s prior written consent."
+    },
+    {
+      "id": "2.2",
+      "kind": "para",
+      "section": "2",
+      "number": "2.2",
+      "text": "The Receiving Party will protect the Confidential Information using at least reasonable care and will not disclose it to any person except its employees, professional advisers, and contractors who need to know it for the permitted purpose and are bound by confidentiality obligations."
+    },
+    {
+      "id": "2.3",
+      "kind": "para",
+      "section": "2",
+      "number": "2.3",
+      "text": "The Receiving Party is responsible for any breach of this Agreement by a person to whom it discloses Confidential Information."
+    },
+    {
+      "id": "3-h",
+      "kind": "heading",
+      "section": "3",
+      "title": "Exclusions and compelled disclosure"
+    },
+    {
+      "id": "3.1",
+      "kind": "para",
+      "section": "3",
+      "number": "3.1",
+      "text": "The obligations in clause 2 do not apply to information that is publicly available through no breach of this Agreement, was lawfully known to the Receiving Party before disclosure, is independently developed without use of the Confidential Information, or is received from a third party without a duty of confidence."
+    },
+    {
+      "id": "3.2",
+      "kind": "para",
+      "section": "3",
+      "number": "3.2",
+      "text": "If the Receiving Party is required by law or a competent authority to disclose Confidential Information, it will give the Disclosing Party prompt notice where lawful and will co-operate with any reasonable request to limit the disclosure."
+    },
+    {
+      "id": "4-h",
+      "kind": "heading",
+      "section": "4",
+      "title": "Term, return and destruction"
+    },
+    {
+      "id": "4.1",
+      "kind": "para",
+      "section": "4",
+      "number": "4.1",
+      "text": "This Agreement starts on the Effective Date and continues for three years. The confidentiality obligations continue for five years after the date of each disclosure, and indefinitely for trade secrets."
+    },
+    {
+      "id": "4.2",
+      "kind": "para",
+      "section": "4",
+      "number": "4.2",
+      "text": "On written request, the Receiving Party will return or destroy the Confidential Information and confirm that it has done so. It may retain copies required by law or in routine backup systems, provided that those copies remain subject to this Agreement."
+    },
+    {
+      "id": "5-h",
+      "kind": "heading",
+      "section": "5",
+      "title": "Remedies"
+    },
+    {
+      "id": "5.1",
+      "kind": "para",
+      "section": "5",
+      "number": "5.1",
+      "text": "The Parties acknowledge that a breach of this Agreement may cause irreparable harm for which damages would be an inadequate remedy. The Disclosing Party may seek injunctive relief in addition to any other remedy available at law or in equity."
+    },
+    {
+      "id": "6-h",
+      "kind": "heading",
+      "section": "6",
+      "title": "No licence or obligation"
+    },
+    {
+      "id": "6.1",
+      "kind": "para",
+      "section": "6",
+      "number": "6.1",
+      "text": "Nothing in this Agreement grants either Party any licence or other right in the other Party’s intellectual property, except the limited right to use Confidential Information for the permitted purpose."
+    },
+    {
+      "id": "6.2",
+      "kind": "para",
+      "section": "6",
+      "number": "6.2",
+      "text": "Nothing in this Agreement obliges either Party to enter into a further agreement, disclose particular information, or proceed with a commercial relationship."
+    },
+    {
+      "id": "7-h",
+      "kind": "heading",
+      "section": "7",
+      "title": "No warranty"
+    },
+    {
+      "id": "7.1",
+      "kind": "para",
+      "section": "7",
+      "number": "7.1",
+      "text": "Confidential Information is provided “as is”. The Disclosing Party gives no warranty as to its accuracy, completeness, or fitness for a particular purpose, and the Receiving Party relies on it at its own risk."
+    },
+    {
+      "id": "8-h",
+      "kind": "heading",
+      "section": "8",
+      "title": "Governing law"
+    },
+    {
+      "id": "8.1",
+      "kind": "para",
+      "section": "8",
+      "number": "8.1",
+      "text": "This Agreement is governed by the laws of England and Wales. The Parties submit to the exclusive jurisdiction of the courts of England and Wales."
+    },
+    {
+      "id": "9-h",
+      "kind": "heading",
+      "section": "9",
+      "title": "General"
+    },
+    {
+      "id": "9.1",
+      "kind": "para",
+      "section": "9",
+      "number": "9.1",
+      "text": "This Agreement is the entire agreement between the Parties in relation to its subject matter and supersedes all prior discussions and understandings relating to confidentiality."
+    },
+    {
+      "id": "9.2",
+      "kind": "para",
+      "section": "9",
+      "number": "9.2",
+      "text": "No variation of this Agreement is effective unless made in writing and signed by authorised representatives of both Parties. A waiver of a breach is not a waiver of any later breach."
+    }
+  ],
+  "schedules": [],
+  "pageBudget": 8
+}

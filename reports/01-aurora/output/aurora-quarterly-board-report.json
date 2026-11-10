@@ -1,0 +1,157 @@
+{
+  "document": {
+    "number": "AUR-BRD-2026-Q3",
+    "title": "Quarterly Board Report 2026",
+    "period": "Q3 2026"
+  },
+  "sourcePdf": "aurora-quarterly-board.pdf",
+  "coordinateSystem": "top-left",
+  "unit": "pt",
+  "pageSize": {
+    "width": 595.28,
+    "height": 841.94
+  },
+  "pageCount": 10,
+  "sections": [
+    {
+      "id": "executive",
+      "page": 3
+    },
+    {
+      "id": "financial",
+      "page": 4
+    },
+    {
+      "id": "margin",
+      "page": 5
+    },
+    {
+      "id": "segments",
+      "page": 6
+    },
+    {
+      "id": "operations",
+      "page": 7
+    },
+    {
+      "id": "risk",
+      "page": 8
+    },
+    {
+      "id": "outlook",
+      "page": 9
+    },
+    {
+      "id": "appendix",
+      "page": 10
+    }
+  ],
+  "charts": [
+    {
+      "id": "revenue",
+      "page": 4,
+      "loaded": true,
+      "box": {
+        "x": 47.98,
+        "y": 142.5,
+        "width": 499.31,
+        "height": 215.92
+      }
+    },
+    {
+      "id": "margin",
+      "page": 5,
+      "loaded": true,
+      "box": {
+        "x": 47.98,
+        "y": 142.5,
+        "width": 499.31,
+        "height": 251.91
+      }
+    },
+    {
+      "id": "segments",
+      "page": 6,
+      "loaded": true,
+      "box": {
+        "x": 47.98,
+        "y": 141.75,
+        "width": 274.4,
+        "height": 178.43
+      }
+    },
+    {
+      "id": "segment-growth",
+      "page": 6,
+      "loaded": true,
+      "box": {
+        "x": 47.98,
+        "y": 448.38,
+        "width": 499.31,
+        "height": 251.91
+      }
+    }
+  ],
+  "tables": [
+    {
+      "id": "scorecard",
+      "page": 3
+    },
+    {
+      "id": "financial-highlights",
+      "page": 4
+    },
+    {
+      "id": "quarterly-revenue",
+      "page": 4
+    },
+    {
+      "id": "margin-summary",
+      "page": 5
+    },
+    {
+      "id": "margin-bridge",
+      "page": 5
+    },
+    {
+      "id": "segment-summary",
+      "page": 6
+    },
+    {
+      "id": "operations-summary",
+      "page": 7
+    },
+    {
+      "id": "delivery-pipeline",
+      "page": 7
+    },
+    {
+      "id": "risk-register",
+      "page": 8
+    },
+    {
+      "id": "risk-movement",
+      "page": 8
+    },
+    {
+      "id": "outlook-framework",
+      "page": 9
+    },
+    {
+      "id": "outlook-scenarios",
+      "page": 9
+    },
+    {
+      "id": "five-year-summary",
+      "page": 10
+    },
+    {
+      "id": "appendix-measures",
+      "page": 10
+    },
+    {
+      "id": "financial-calendar",
+      "page": 10
+    }
+  ]
+}

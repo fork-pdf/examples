@@ -1,0 +1,212 @@
+{
+  "vendor": {
+    "name": "Northstar Cloud",
+    "tagline": "Infrastructure for modern teams",
+    "email": "billing@northstar.cloud",
+    "website": "northstar.cloud",
+    "vat": "VAT GB 246 8135 79",
+    "address": [
+      "12 Clerkenwell Road",
+      "London EC1M 5PQ"
+    ]
+  },
+  "customer": {
+    "name": "Halcyon Labs Ltd",
+    "address": [
+      "8 Amelia Street",
+      "London SE17 3BJ"
+    ],
+    "email": "finance@halcyonlabs.io",
+    "accountId": "ACCT-20481"
+  },
+  "invoice": {
+    "number": "NS-2026-1184",
+    "issued": "10 Nov 2026",
+    "due": "10 Dec 2026",
+    "periodStart": "01 Oct 2026",
+    "periodEnd": "30 Sep 2027",
+    "status": "Due"
+  },
+  "plan": {
+    "name": "Scale Annual",
+    "seats": 48,
+    "interval": "Annual",
+    "unitPrice": "£310.00"
+  },
+  "payment": {
+    "method": "Bank transfer",
+    "accountName": "Northstar Cloud Ltd",
+    "sortCode": "04-00-04",
+    "accountNumber": "12345678",
+    "iban": "GB29 NWBK 6016 1331 9268 19",
+    "reference": "NS-2026-1184",
+    "url": "https://northstar.cloud/pay/NS-2026-1184"
+  },
+  "notes": "Payment due within 30 days. Usage is billed in arrears for the period shown.",
+  "tax": {
+    "label": "VAT 20%",
+    "rate": 0.2
+  },
+  "items": [
+    {
+      "type": "Subscription",
+      "description": "Scale Annual — 48 seats",
+      "detail": "Annual subscription, 01 Oct 2026 – 30 Sep 2027.",
+      "quantity": 48,
+      "unit": "seat",
+      "unitPrice": "£310.00",
+      "amount": "£14,880.00",
+      "amountValue": 14880
+    },
+    {
+      "type": "Subscription",
+      "description": "Annual support",
+      "detail": "Priority support for the annual term.",
+      "quantity": 1,
+      "unit": "plan",
+      "unitPrice": "£1,800.00",
+      "amount": "£1,800.00",
+      "amountValue": 1800
+    },
+    {
+      "type": "Usage",
+      "description": "API requests",
+      "detail": "12.8M requests across production and staging.",
+      "quantity": 12.8,
+      "unit": "M",
+      "unitPrice": "£15.00",
+      "amount": "£192.00",
+      "amountValue": 192
+    },
+    {
+      "type": "Usage",
+      "description": "Object storage",
+      "detail": "8.4TB-month across three regions.",
+      "quantity": 8.4,
+      "unit": "TB",
+      "unitPrice": "£10.00",
+      "amount": "£84.00",
+      "amountValue": 84
+    },
+    {
+      "type": "Usage",
+      "description": "Compute hours",
+      "detail": "1,240 vCPU hours across workers.",
+      "quantity": 1240,
+      "unit": "h",
+      "unitPrice": "£0.15",
+      "amount": "£186.00",
+      "amountValue": 186
+    },
+    {
+      "type": "Usage",
+      "description": "Egress",
+      "detail": "2,100GB outbound transfer.",
+      "quantity": 2100,
+      "unit": "GB",
+      "unitPrice": "£0.05",
+      "amount": "£105.00",
+      "amountValue": 105
+    },
+    {
+      "type": "Usage",
+      "description": "Scheduled jobs",
+      "detail": "2.0M background job runs.",
+      "quantity": 2,
+      "unit": "M runs",
+      "unitPrice": "£4.00",
+      "amount": "£8.00",
+      "amountValue": 8
+    },
+    {
+      "type": "Usage",
+      "description": "Log ingestion",
+      "detail": "3.0TB of application and audit logs.",
+      "quantity": 3,
+      "unit": "TB",
+      "unitPrice": "£6.00",
+      "amount": "£18.00",
+      "amountValue": 18
+    },
+    {
+      "type": "Usage",
+      "description": "Backup storage",
+      "detail": "1.5TB of encrypted backups.",
+      "quantity": 1.5,
+      "unit": "TB",
+      "unitPrice": "£8.00",
+      "amount": "£12.00",
+      "amountValue": 12
+    },
+    {
+      "type": "Usage",
+      "description": "CDN transfer",
+      "detail": "6.0TB of edge delivery.",
+      "quantity": 6,
+      "unit": "TB",
+      "unitPrice": "£5.00",
+      "amount": "£30.00",
+      "amountValue": 30
+    },
+    {
+      "type": "Usage",
+      "description": "Additional regions",
+      "detail": "12 region add-ons.",
+      "quantity": 12,
+      "unit": "region",
+      "unitPrice": "£25.00",
+      "amount": "£300.00",
+      "amountValue": 300
+    },
+    {
+      "type": "Usage",
+      "description": "Additional seats",
+      "detail": "6 seats added mid-term.",
+      "quantity": 6,
+      "unit": "seat",
+      "unitPrice": "£29.00",
+      "amount": "£174.00",
+      "amountValue": 174
+    },
+    {
+      "type": "Usage",
+      "description": "Premium routing",
+      "detail": "250K premium routing requests.",
+      "quantity": 250,
+      "unit": "K req",
+      "unitPrice": "£0.02",
+      "amount": "£5.00",
+      "amountValue": 5
+    },
+    {
+      "type": "Usage",
+      "description": "Seat proration",
+      "detail": "Mid-cycle seat increase, prorated.",
+      "quantity": 1,
+      "unit": "proration",
+      "unitPrice": "£96.00",
+      "amount": "£96.00",
+      "amountValue": 96
+    },
+    {
+      "type": "Credit",
+      "description": "Annual commitment credit",
+      "detail": "Commitment discount applied to the annual plan.",
+      "quantity": 1,
+      "unit": "credit",
+      "unitPrice": "—",
+      "amount": "-£2,400.00",
+      "amountValue": -2400
+    },
+    {
+      "type": "Credit",
+      "description": "Support credit",
+      "detail": "Service credit for the September incident.",
+      "quantity": 1,
+      "unit": "credit",
+      "unitPrice": "—",
+      "amount": "-£300.00",
+      "amountValue": -300
+    }
+  ]
+}
