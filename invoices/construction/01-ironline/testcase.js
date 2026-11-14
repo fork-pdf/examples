@@ -1,11 +1,85 @@
-// One test case shared by every payload. The template owns pagination and
-// carry-forward values, so this checks the rendered layout, not fixture counts.
+// One test case shared by every payload. The template owns the carry-forward
+// values. This test owns the page plan: it measures the page chrome from a page
+// that fits, packs every row in one pass, and returns one pageSizes patch.
 
-const page = doc.querySelector('.page');
+// One test case shared by every payload. The template owns the carry-forward
+// values. This test owns the page plan: it measures the page chrome from a page
+// that fits, packs every row in one pass, and returns one pageSizes patch.
+
+// Build one index instead of running a full-document query for every selector.
+// On a 500-row invoice the repeated selector scans are slower than the solver.
+const index = {
+  pages: [],
+  items: [],
+  tables: [],
+  tableHeads: [],
+  fullHeaders: [],
+  continuationHeaders: [],
+  intros: [],
+  rows: [],
+  carried: [],
+  brought: [],
+  totals: [],
+  payments: [],
+  summaries: [],
+  footers: []
+};
+
+for (let i = 0; i < doc.nodes.length; i += 1) {
+  const node = doc.nodes[i];
+  const attrs = node.attributes || {};
+  const className = attrs.class ? String(attrs.class) : '';
+  const classes = className ? className.split(/\s+/) : [];
+
+  if (node.tag_name === 'main' && classes.indexOf('page') !== -1) {
+    index.pages.push(node);
+  }
+  if (node.tag_name === 'section' && classes.indexOf('items') !== -1) {
+    index.items.push(node);
+  }
+  if (node.tag_name === 'table' && classes.indexOf('sov-table') !== -1) {
+    index.tables.push(node);
+  }
+  if (node.tag_name === 'thead') {
+    index.tableHeads.push(node);
+  }
+  if (classes.indexOf('invoice-header') !== -1) {
+    index.fullHeaders.push(node);
+  }
+  if (classes.indexOf('continuation-header') !== -1) {
+    index.continuationHeaders.push(node);
+  }
+  if (classes.indexOf('page-intro') !== -1) {
+    index.intros.push(node);
+  }
+  if (node.tag_name === 'tr' && classes.indexOf('sov-row') !== -1) {
+    index.rows.push(node);
+  }
+  if (attrs['data-role'] === 'carried-forward') {
+    index.carried.push(node);
+  }
+  if (attrs['data-role'] === 'brought-forward') {
+    index.brought.push(node);
+  }
+  if (attrs['data-testid'] === 'totals') {
+    index.totals.push(node);
+  }
+  if (attrs['data-testid'] === 'approval') {
+    index.payments.push(node);
+  }
+  if (classes.indexOf('invoice-summary') !== -1) {
+    index.summaries.push(node);
+  }
+  if (classes.indexOf('footer') !== -1) {
+    index.footers.push(node);
+  }
+}
+
+const page = index.pages[0];
 const pageBudget =
   page && page.attributes && page.attributes['data-page-budget']
     ? parseInt(page.attributes['data-page-budget'], 10)
-    : 1;
+    : 0;
 const pageSizes =
   page && page.attributes && page.attributes['data-page-sizes']
     ? page.attributes['data-page-sizes'].split(',').map(Number)
@@ -14,14 +88,20 @@ const measurePass =
   page && page.attributes && page.attributes['data-measure-pass']
     ? parseInt(page.attributes['data-measure-pass'], 10)
     : 0;
-const rows = doc.querySelectorAll('tbody tr.sov-row');
-const carried = doc.querySelectorAll('[data-role="carried-forward"]');
-const brought = doc.querySelectorAll('[data-role="brought-forward"]');
-const totals = doc.querySelector('[data-testid="totals"]');
-const approval = doc.querySelector('[data-testid="approval"]');
-const footers = doc.querySelectorAll('.footer');
+const probePass =
+  page && page.attributes && page.attributes['data-probe-pass']
+    ? parseInt(page.attributes['data-probe-pass'], 10)
+    : 0;
+const rows = index.rows;
+const carried = index.carried;
+const brought = index.brought;
+const totals = index.totals[0];
+const approval = index.payments[0];
+const summary = index.summaries[0];
+const footers = index.footers;
 const footer = footers[footers.length - 1];
 const lastRow = rows[rows.length - 1];
+const renderedPageCount = index.pages.length;
 
 function sameSizes(a, b) {
   if (!a || !b || a.length !== b.length) return false;
@@ -31,22 +111,43 @@ function sameSizes(a, b) {
   return true;
 }
 
+function pageNumberForNode(node) {
+  let current = node;
+  while (current) {
+    if (current.attributes && current.attributes['data-page']) {
+      return parseInt(current.attributes['data-page'], 10);
+    }
+    current = current.parentNode;
+  }
+  return null;
+}
+
+function findByPage(nodes, pageNumber) {
+  for (let i = 0; i < nodes.length; i += 1) {
+    if (pageNumberForNode(nodes[i]) === pageNumber) return nodes[i];
+  }
+  return null;
+}
+
 let measureError = '';
 
 function measurePageSizes() {
   measureError = '';
-  const pageNodes = doc.querySelectorAll('main.page');
-  const itemsSections = doc.querySelectorAll('section.items');
-  const fullHeader = doc.querySelector('.invoice-header');
-  const continuationHeader = doc.querySelector('.continuation-header');
-  const pageIntro = doc.querySelector('.page-intro');
+  const pageNodes = index.pages;
+  const itemsSections = index.items;
+  const tables = index.tables;
+  const tableHeads = index.tableHeads;
+  const fullHeader = index.fullHeaders[0];
+  const continuationHeaders = index.continuationHeaders;
+  const intro = index.intros[0];
 
   if (
     !pageNodes.length ||
     !itemsSections.length ||
+    !tables.length ||
+    !tableHeads.length ||
     !fullHeader ||
-    !continuationHeader ||
-    !pageIntro ||
+    !intro ||
     !totals ||
     !approval
   ) {
@@ -54,91 +155,197 @@ function measurePageSizes() {
     return null;
   }
 
-  const lastPageNode = pageNodes[pageNodes.length - 1];
-  const lastPageNumber = parseInt(lastPageNode.attributes['data-page'], 10);
-  const lastItems = itemsSections[itemsSections.length - 1];
-
-  function pageNumberForRow(row) {
-    let node = row;
-    while (node) {
-      if (node.attributes && node.attributes['data-page']) {
-        return parseInt(node.attributes['data-page'], 10);
-      }
-      node = node.parentNode;
+  // A page that fits on one physical page gives exact chrome measurements.
+  // Pages that overflow have a multi-page bounding box and must not be used.
+  let fitIndex = -1;
+  for (let i = 0; i < pageNodes.length; i += 1) {
+    if (pageNodes[i].pages && pageNodes[i].pages.length === 1) {
+      fitIndex = i;
+      break;
     }
+  }
+
+  if (fitIndex < 0) {
+    measureError = 'no fitting page';
     return null;
   }
 
-  const lastRows = rows.filter(
-    (row) => pageNumberForRow(row) === lastPageNumber
-  );
+  const fitPage = pageNodes[fitIndex];
+  const fitPageNumber = parseInt(fitPage.attributes['data-page'], 10);
+  const fitItems = findByPage(itemsSections, fitPageNumber);
+  const fitTable = findByPage(tables, fitPageNumber);
+  const fitHead = findByPage(tableHeads, fitPageNumber);
+  const fitFooter = findByPage(footers, fitPageNumber);
+  const fitHeader =
+    fitPageNumber === 1
+      ? fullHeader
+      : findByPage(continuationHeaders, fitPageNumber);
 
   if (
-    !lastRows.length ||
-    !lastRows[0].geometry ||
-    !lastItems.geometry ||
-    !totals.geometry ||
-    !approval.geometry ||
-    !fullHeader.geometry ||
-    !continuationHeader.geometry ||
-    !pageIntro.geometry
+    !fitItems ||
+    !fitItems.geometry ||
+    !fitTable ||
+    !fitTable.geometry ||
+    !fitHead ||
+    !fitHead.geometry ||
+    !fitFooter ||
+    !fitFooter.geometry ||
+    !fitHeader ||
+    !fitHeader.geometry
   ) {
-    measureError = 'missing last page geometry';
+    measureError = 'missing fitting page geometry';
     return null;
   }
 
-  const lastFirstTop = lastRows[0].geometry.y + lastRows[0].geometry.height;
-  const availableMiddle = lastFirstTop - lastItems.geometry.y;
-  const summaryHeight = totals.geometry.height + approval.geometry.height;
-  const availableLast = availableMiddle - summaryHeight;
+  const pageHeight = doc.printableHeight;
+  const paddingTop = Math.max(
+    0,
+    pageHeight - (fitHeader.geometry.y + fitHeader.geometry.height)
+  );
+  const paddingBottom = Math.max(0, fitFooter.geometry.y);
+  const footerRowHeight = fitItems.geometry.y - paddingBottom;
+  const itemsPaddingTop =
+    fitItems.geometry.y +
+    fitItems.geometry.height -
+    (fitTable.geometry.y + fitTable.geometry.height);
+  const tableHeaderHeight = fitHead.geometry.height;
 
+  if (
+    !pageHeight ||
+    footerRowHeight <= 0 ||
+    itemsPaddingTop < 0 ||
+    tableHeaderHeight <= 0
+  ) {
+    measureError = 'invalid page chrome';
+    return null;
+  }
+
+  const fullHeaderHeight = fullHeader.geometry.height;
+  const introHeight = intro.geometry.height;
+  const continuationHeader = continuationHeaders.length
+    ? continuationHeaders[0]
+    : null;
+
+  if (!continuationHeader || !continuationHeader.geometry) {
+    measureError = 'missing continuation header';
+    return null;
+  }
+
+  const continuationHeaderHeight = continuationHeader.geometry.height;
+  const summaryHeight =
+    summary && summary.geometry
+      ? summary.geometry.height
+      : totals.geometry.height + approval.geometry.height;
   const broughtHeight =
-    brought[0] && brought[0].geometry ? brought[0].geometry.height : 0;
+    brought.length && brought[0].geometry ? brought[0].geometry.height : 0;
   const carryHeight =
-    carried[0] && carried[0].geometry ? carried[0].geometry.height : 0;
-  const headerDelta =
-    fullHeader.geometry.height - continuationHeader.geometry.height;
-  const introHeight = pageIntro.geometry.height;
+    carried.length && carried[0].geometry ? carried[0].geometry.height : 0;
 
-  const availableFirst =
-    availableMiddle + broughtHeight - headerDelta - introHeight;
-  // Print tolerance in PDF points for rounded row heights and borders.
+  if (summaryHeight <= 0) {
+    measureError = 'invalid summary height';
+    return null;
+  }
+
+  const contentHeight = pageHeight - paddingTop - paddingBottom;
+  const firstItemsHeight =
+    contentHeight - fullHeaderHeight - introHeight - footerRowHeight;
+  const middleItemsHeight =
+    contentHeight - continuationHeaderHeight - footerRowHeight;
+  const lastItemsHeight = middleItemsHeight - summaryHeight;
+  // Print tolerance in PDF points for rounded edges and collapsed borders.
   const SAFETY_POINTS = 8;
+
+  const firstCapacity =
+    firstItemsHeight -
+    itemsPaddingTop -
+    tableHeaderHeight -
+    carryHeight -
+    SAFETY_POINTS;
+  const middleCapacity =
+    middleItemsHeight -
+    itemsPaddingTop -
+    tableHeaderHeight -
+    broughtHeight -
+    carryHeight -
+    SAFETY_POINTS;
+  const lastCapacity =
+    lastItemsHeight -
+    itemsPaddingTop -
+    tableHeaderHeight -
+    broughtHeight -
+    SAFETY_POINTS;
+  const singleCapacity =
+    contentHeight -
+    fullHeaderHeight -
+    introHeight -
+    summaryHeight -
+    footerRowHeight -
+    itemsPaddingTop -
+    tableHeaderHeight -
+    SAFETY_POINTS;
+
+  if (
+    firstCapacity <= 0 ||
+    middleCapacity <= 0 ||
+    lastCapacity <= 0 ||
+    singleCapacity <= 0
+  ) {
+    measureError = 'non-positive page capacity';
+    return null;
+  }
+
+  // Measure row advances top-to-top on the same template page. This removes
+  // the collapsed-border overlap from the individual row heights. At a page
+  // boundary the next row is on a new page, so use the row height instead.
+  let overlapSum = 0;
+  let overlapCount = 0;
+  for (let i = 0; i < rows.length - 1; i += 1) {
+    const current = rows[i];
+    const next = rows[i + 1];
+    if (
+      !current.geometry ||
+      !next.geometry ||
+      pageNumberForNode(current) !== pageNumberForNode(next)
+    ) {
+      continue;
+    }
+    const advance =
+      current.geometry.y +
+      current.geometry.height -
+      (next.geometry.y + next.geometry.height);
+    const overlap = current.geometry.height - advance;
+    if (advance > 0 && overlap > 0 && overlap < 3) {
+      overlapSum += overlap;
+      overlapCount += 1;
+    }
+  }
+  const borderOverlap = overlapCount ? overlapSum / overlapCount : 0.75;
 
   const rowHeights = [];
   for (let i = 0; i < rows.length; i += 1) {
-    if (!rows[i].geometry || !rows[i].geometry.height) {
+    const row = rows[i];
+    if (!row.geometry || !row.geometry.height) {
       measureError = 'missing row geometry';
       return null;
     }
-    rowHeights.push(rows[i].geometry.height);
-  }
 
-  let firstCapacity = availableFirst - carryHeight - SAFETY_POINTS;
-  const middleCapacity = availableMiddle - carryHeight - SAFETY_POINTS;
-  const lastCapacity = availableLast - SAFETY_POINTS;
-  const singleCapacity = availableLast - headerDelta - introHeight - SAFETY_POINTS;
-
-  // If page 1 did not overflow, measure its body area directly instead of
-  // deriving it from a continuation page. This avoids under-estimating the
-  // first-page capacity when the last page is only lightly filled.
-  const firstPageNode = pageNodes[0];
-  const firstItems = itemsSections[0];
-  const firstPageRow = rows.find((row) => pageNumberForRow(row) === 1);
-  if (
-    firstPageNode &&
-    firstPageNode.pages.length === 1 &&
-    firstPageRow &&
-    firstPageRow.geometry &&
-    firstItems &&
-    firstItems.geometry
-  ) {
-    // This page already fits, so its capacity is exact. SAFETY_POINTS is only
-    // used for capacities derived from a different page.
-    const firstRowTop =
-      firstPageRow.geometry.y + firstPageRow.geometry.height;
-    firstCapacity =
-      firstRowTop - firstItems.geometry.y - carryHeight;
+    let advance = Math.max(0, row.geometry.height - borderOverlap);
+    if (i + 1 < rows.length) {
+      const next = rows[i + 1];
+      if (
+        next.geometry &&
+        pageNumberForNode(row) === pageNumberForNode(next)
+      ) {
+        const delta =
+          row.geometry.y +
+          row.geometry.height -
+          (next.geometry.y + next.geometry.height);
+        if (delta > 0 && delta <= row.geometry.height + 2) {
+          advance = delta;
+        }
+      }
+    }
+    rowHeights.push(advance);
   }
 
   function capacitiesFor(pageCount) {
@@ -157,40 +364,91 @@ function measurePageSizes() {
     return capacities;
   }
 
-  function greedySplit(pageCount) {
+  function split(pageCount) {
     const capacities = capacitiesFor(pageCount);
+    const totalRows = rowHeights.length;
+    const sizes = new Array(pageCount).fill(0);
 
-    function solve(rowIndex, pageIndex) {
-      if (pageIndex === pageCount) {
-        return rowIndex === rowHeights.length ? [] : null;
-      }
-
-      const remainingPages = pageCount - pageIndex;
-      const maxCount = rowHeights.length - rowIndex - (remainingPages - 1);
-      const candidates = [];
+    if (pageCount === 1) {
       let used = 0;
-
-      for (let count = 1; count <= maxCount; count += 1) {
-        used += rowHeights[rowIndex + count - 1];
-        if (used > capacities[pageIndex]) break;
-        candidates.push(count);
+      for (let i = 0; i < totalRows; i += 1) {
+        used += rowHeights[i];
       }
-
-      for (let i = candidates.length - 1; i >= 0; i -= 1) {
-        const count = candidates[i];
-        const rest = solve(rowIndex + count, pageIndex + 1);
-        if (rest) return [count].concat(rest);
-      }
-
-      return null;
+      if (used > capacities[0]) return null;
+      sizes[0] = totalRows;
+      return sizes;
     }
 
-    return solve(0, 0);
+    // minIndex[r] is the earliest row index that fits in the last r pages.
+    // Filling backward once gives a suffix-feasibility table in linear time.
+    const minIndex = new Array(pageCount).fill(totalRows);
+    let index = totalRows;
+    for (let r = 1; r <= pageCount - 1; r += 1) {
+      const capacity =
+        r === 1 ? capacities[pageCount - 1] : capacities[pageCount - 2];
+      let used = 0;
+      const start = index;
+      while (index > 0) {
+        const next = used + rowHeights[index - 1];
+        if (next > capacity) break;
+        used = next;
+        index -= 1;
+      }
+      if (index === start) return null;
+      minIndex[r] = index;
+    }
+
+    // Fill forward using the suffix table. This keeps the first page as full
+    // as possible while still leaving a feasible suffix.
+    let current = 0;
+    let remainingPages = pageCount - 1;
+    let capacity = capacities[0];
+    let used = 0;
+    let count = 0;
+    while (current + count < totalRows - remainingPages) {
+      const next = used + rowHeights[current + count];
+      if (next > capacity) break;
+      used = next;
+      count += 1;
+    }
+    if (count === 0 || current + count < minIndex[remainingPages]) {
+      return null;
+    }
+    sizes[0] = count;
+    current += count;
+
+    for (let p = 1; p <= pageCount - 2; p += 1) {
+      remainingPages = pageCount - 1 - p;
+      capacity = capacities[p];
+      used = 0;
+      count = 0;
+      while (current + count < totalRows - remainingPages) {
+        const next = used + rowHeights[current + count];
+        if (next > capacity) break;
+        used = next;
+        count += 1;
+      }
+      if (count === 0 || current + count < minIndex[remainingPages]) {
+        return null;
+      }
+      sizes[p] = count;
+      current += count;
+    }
+
+    const lastCount = totalRows - current;
+    if (lastCount <= 0) return null;
+    used = 0;
+    for (let i = current; i < totalRows; i += 1) {
+      used += rowHeights[i];
+    }
+    if (used > capacities[pageCount - 1]) return null;
+    sizes[pageCount - 1] = lastCount;
+    return sizes;
   }
 
   for (let pageCount = 1; pageCount <= rowHeights.length; pageCount += 1) {
-    const greedy = greedySplit(pageCount);
-    if (greedy) return greedy;
+    const sizes = split(pageCount);
+    if (sizes) return sizes;
   }
 
   measureError = 'no split found';
@@ -203,6 +461,10 @@ if (!rows.length || !lastRow || !totals || !approval || !footer) {
 
 const problems = [];
 
+if (renderedPageCount !== pageSizes.length) {
+  problems.push('Rendered page count does not match pageSizes');
+}
+
 if (carried.length !== brought.length) {
   problems.push('Carried/brought row count mismatch');
 }
@@ -214,54 +476,87 @@ for (let i = 0; i < carried.length; i += 1) {
   }
 }
 
-const totalPages = Math.max(...doc.nodes.flatMap((node) => node.pages || []), -1) + 1;
+const totalPages =
+  Math.max(...doc.nodes.flatMap((node) => node.pages || []), -1) + 1;
 const lastPage = lastRow.pages[lastRow.pages.length - 1];
-const overBudget = totalPages > pageBudget;
+const overBudget = pageBudget > 0 && totalPages > pageBudget;
 const separated =
   totals.pages[0] !== lastPage ||
   approval.pages[0] !== lastPage ||
   footer.pages[footer.pages.length - 1] !== lastPage;
 const broken = problems.length > 0 || overBudget || separated;
 
-// Multi-page renders always get a measurement pass; a single-page render that
-// fits is already the best layout. No font or spacing reduction is applied.
-const continuationHeader = doc.querySelector('.continuation-header');
-const shouldMeasure = broken || (totalPages > 1 && measurePass === 0);
+// A single-page seed that overflows has no continuation page to measure. Make
+// one probe render with a continuation page; the next run calculates the final
+// plan. This is one probe, not a page-by-page loop.
+const continuationHeader = index.continuationHeaders[0];
+if (
+  broken &&
+  !continuationHeader &&
+  rows.length > 1 &&
+  measurePass === 0 &&
+  probePass === 0
+) {
+  return {
+    reason: 'Forcing continuation geometry for one measurement',
+    patch: {
+      pageSizes: [1, rows.length - 1],
+      probePass: 1
+    }
+  };
+}
 
-if (shouldMeasure) {
-  // A single-page seed that overflows never renders a continuation header.
-  // Force a two-page probe so the next pass can expose and measure it.
-  if (!continuationHeader && rows.length > 1 && measurePass === 0) {
-    const half = Math.ceil(rows.length / 2);
+// A single-page render that already fits needs no patch.
+if (!broken && pageSizes.length === 1 && measurePass === 0 && probePass === 0) {
+  return {
+    success: true,
+    pageBudget: pageBudget > 0 ? pageBudget : totalPages,
+    pageSizes: pageSizes,
+    totalPages: totalPages,
+    lineItems: rows.length,
+    carriedRows: carried.length,
+    broughtRows: brought.length
+  };
+}
+
+if ((measurePass === 0 && probePass === 0) || probePass === 1) {
+  const measured = measurePageSizes();
+
+  if (!measured) {
+    if (measureError === 'no fitting page' && measurePass === 0 && probePass === 0) {
+      return {
+        reason: 'Forcing a fitting page for measurement',
+        patch: { pageSizes: [1, rows.length - 1], probePass: 1 }
+      };
+    }
     return {
-      reason: 'Forcing a continuation page for measurement',
-      patch: {
-        pageSizes: [half, rows.length - half],
-        measurePass: measurePass + 1
-      }
+      success: false,
+      reason:
+        'Measured pagination failed: ' +
+        measureError +
+        '; pageSizes=' +
+        pageSizes.join(',') +
+        '; totalPages=' +
+        totalPages +
+        '; measurePass=' +
+        measurePass +
+        '; probePass=' +
+        probePass
     };
   }
 
-  if (measurePass < 2) {
-    const measured = measurePageSizes();
-    if (measured && !sameSizes(measured, pageSizes)) {
-      const addsPage = measured.length > totalPages;
-
-      // If the current render fits, do not add a page just because the
-      // conservative solver could not fit the same content. Rebalance within
-      // the existing page count instead.
-      if (broken || !addsPage) {
-        return {
-          reason:
-            measurePass === 0
-              ? broken
-                ? 'Content overflowed; applying measured page split'
-                : 'Applying measured occupancy split'
-              : 'Measured split still overflowed; applying revised page split',
-          patch: { pageSizes: measured, measurePass: measurePass + 1 }
-        };
+  if (!sameSizes(measured, pageSizes)) {
+    return {
+      reason:
+        probePass === 1
+          ? 'Applied final page plan after probe'
+          : 'Calculated all page sizes in one measurement',
+      patch: {
+        pageSizes: measured,
+        measurePass: 1,
+        probePass: 0
       }
-    }
+    };
   }
 }
 
@@ -272,22 +567,24 @@ if (broken) {
       (measureError
         ? 'Measured pagination failed: ' + measureError
         : problems.length
-          ? problems[0] + ' after measured retry'
+          ? problems[0] + ' after measured patch'
           : overBudget
-            ? 'Invoice still exceeds its page budget after measured retry'
-            : 'Summary still broken after measured retry') +
+            ? 'Invoice still exceeds its page budget after measured patch'
+            : 'Summary still broken after measured patch') +
       '; pageSizes=' +
       pageSizes.join(',') +
       '; totalPages=' +
       totalPages +
       '; measurePass=' +
-      measurePass
+      measurePass +
+      '; probePass=' +
+      probePass
   };
 }
 
 return {
   success: true,
-  pageBudget: pageBudget,
+  pageBudget: pageBudget > 0 ? pageBudget : totalPages,
   pageSizes: pageSizes,
   totalPages: totalPages,
   lineItems: rows.length,

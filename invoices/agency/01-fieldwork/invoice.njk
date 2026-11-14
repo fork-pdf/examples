@@ -241,7 +241,7 @@
   {% endif %}
   {% set start = start + size %}
 {% endfor %}
-{% set pageBudget = pageBudget | default(totalPages) %}
+{% set pageBudget = pageBudget | default(0) %}
 
 {% set usedHours = 0 %}
 {% set timeValue = 0 %}
@@ -296,6 +296,7 @@
   data-page-budget="{{ pageBudget }}"
   data-page-sizes="{{ pageSizes | join(',') }}"
   data-measure-pass="{{ measurePass | default(0) }}"
+  data-probe-pass="{{ probePass | default(0) }}"
   data-page="{{ pageNumber }}"
   data-testid="page-{{ pageNumber }}"
 >

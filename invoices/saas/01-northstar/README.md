@@ -79,17 +79,17 @@ Totals are computed in the template from line items and the 20% VAT rate:
 
 ## Pagination
 
-The template seeds a measurement probe from `items.length`:
+The template seeds a normal invoice layout from `items.length`:
 
 - up to 12 items: one page
 - otherwise: 12 on page 1, 14 on continuation pages, and the remainder on the
   final page
 
-Every multi-page render gets a measurement pass. The test measures row heights
-and page capacities, applies a greedy fill, and patches `pageSizes` for the final
-pass. Earlier pages are filled first; the last page receives the remainder plus
-totals/payment. If the measured split would add a page while the probe already
-fits, the probe is kept.
+The test measures the page chrome from a page that fits on one physical page,
+calculates every page capacity, packs all items by measured row height, and
+patches `pageSizes` once. Each page is filled as far as the measured row heights
+allow; the final page receives the remainder plus totals/payment. The seed is not
+the final layout; the test case owns the page plan.
 
 Measured results:
 
@@ -105,12 +105,12 @@ only `pageSizes`; no font or spacing reduction is applied.
 
 ```js
 return {
-  reason: 'Applying measured occupancy split',
+  reason: 'Calculated all page sizes in one measurement',
   patch: { pageSizes: [11, 3], measurePass: 1 }
 };
 ```
 
-The final render is the measured second pass for multi-page invoices.
+The final render is the single measured patch for multi-page invoices.
 
 ## Design behavior
 

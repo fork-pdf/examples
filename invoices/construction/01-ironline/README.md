@@ -86,17 +86,17 @@ contract terms:
 
 ## Pagination
 
-The template seeds a measurement probe from `items.length`:
+The template seeds a normal invoice layout from `items.length`:
 
 - up to 10 items: one page
 - otherwise: 10 on page 1, 12 on continuation pages, and the remainder on the
   final page
 
-Every multi-page render gets a measurement pass. The test measures row heights
-and page capacities, applies a greedy fill, and patches `pageSizes` for the final
-pass. Earlier pages are filled first; the last page receives the remainder plus
-totals and approval. If the measured split would add a page while the probe
-already fits, the probe is kept.
+The test measures the page chrome from a page that fits on one physical page,
+calculates every page capacity, packs all items by measured row height, and
+patches `pageSizes` once. Each page is filled as far as the measured row heights
+allow; the final page receives the remainder plus totals and approval. The seed
+is not the final layout; the test case owns the page plan.
 
 Measured results:
 
@@ -121,12 +121,12 @@ no font, padding, or density reduction is applied.
 
 ```js
 return {
-  reason: 'Applying measured occupancy split',
+  reason: 'Calculated all page sizes in one measurement',
   patch: { pageSizes: [15, 1], measurePass: 1 }
 };
 ```
 
-The final render is the measured second pass for multi-page invoices.
+The final render is the single measured patch for multi-page invoices.
 
 ## Design behavior
 

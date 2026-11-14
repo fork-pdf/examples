@@ -3,20 +3,86 @@
 // This test measures prose blocks, patches only the body page plan, and can
 // return signature/date/initials geometry when the field-map mode is enabled.
 
-const firstPageNode = doc.querySelector('main.page');
-const firstBodyPage = doc.querySelector('.page--body');
-const bodyPages = doc.querySelectorAll('.page--body');
-const bodyNodes = doc.querySelectorAll('.contract-body');
-const blocks = doc.querySelectorAll('[data-block]');
-const headings = doc.querySelectorAll('[data-block-kind="heading"]');
-const totals = doc.querySelector('[data-testid="signature"]');
-const schedules = doc.querySelectorAll('main.page--schedule');
-const signatureBody = doc.querySelector('.signature-body');
-const scheduleBodies = doc.querySelectorAll('.schedule-body');
-const tocEntries = doc.querySelectorAll('[data-toc-entry]');
-const initials = doc.querySelectorAll('[data-testid="initials"]');
-const footers = doc.querySelectorAll('.page-footer');
-const fieldNodes = doc.querySelectorAll('[data-field-id]');
+// Build one index instead of re-scanning every node for each selector. This is
+// the difference between a 500-block contract fitting the test-script budget
+// and timing out.
+const index = {
+  pages: [],
+  bodyPages: [],
+  bodyNodes: [],
+  blocks: [],
+  headings: [],
+  totals: [],
+  schedules: [],
+  signatureBodies: [],
+  scheduleBodies: [],
+  tocEntries: [],
+  initials: [],
+  footers: [],
+  fieldNodes: []
+};
+
+for (let i = 0; i < doc.nodes.length; i += 1) {
+  const node = doc.nodes[i];
+  const attrs = node.attributes || {};
+  const className = attrs.class ? String(attrs.class) : '';
+  const classes = className ? className.split(/\s+/) : [];
+
+  if (node.tag_name === 'main' && classes.indexOf('page') !== -1) {
+    index.pages.push(node);
+  }
+  if (node.tag_name === 'main' && classes.indexOf('page--body') !== -1) {
+    index.bodyPages.push(node);
+  }
+  if (classes.indexOf('contract-body') !== -1) {
+    index.bodyNodes.push(node);
+  }
+  if (attrs['data-block'] !== undefined) {
+    index.blocks.push(node);
+  }
+  if (attrs['data-block-kind'] === 'heading') {
+    index.headings.push(node);
+  }
+  if (attrs['data-testid'] === 'signature') {
+    index.totals.push(node);
+  }
+  if (node.tag_name === 'main' && classes.indexOf('page--schedule') !== -1) {
+    index.schedules.push(node);
+  }
+  if (classes.indexOf('signature-body') !== -1) {
+    index.signatureBodies.push(node);
+  }
+  if (classes.indexOf('schedule-body') !== -1) {
+    index.scheduleBodies.push(node);
+  }
+  if (attrs['data-toc-entry'] !== undefined) {
+    index.tocEntries.push(node);
+  }
+  if (attrs['data-testid'] === 'initials') {
+    index.initials.push(node);
+  }
+  if (classes.indexOf('page-footer') !== -1) {
+    index.footers.push(node);
+  }
+  if (attrs['data-field-id'] !== undefined) {
+    index.fieldNodes.push(node);
+  }
+}
+
+const firstPageNode = index.pages[0];
+const firstBodyPage = index.bodyPages[0];
+const bodyPages = index.bodyPages;
+const bodyNodes = index.bodyNodes;
+const blocks = index.blocks;
+const headings = index.headings;
+const totals = index.totals[0];
+const schedules = index.schedules;
+const signatureBody = index.signatureBodies[0];
+const scheduleBodies = index.scheduleBodies;
+const tocEntries = index.tocEntries;
+const initials = index.initials;
+const footers = index.footers;
+const fieldNodes = index.fieldNodes;
 
 const pageWidth =
   firstPageNode && firstPageNode.geometry
@@ -38,6 +104,10 @@ const pageSizes =
 const measurePass =
   firstBodyPage && firstBodyPage.attributes
     ? parseInt(firstBodyPage.attributes['data-measure-pass'], 10)
+    : 0;
+const probePass =
+  firstBodyPage && firstBodyPage.attributes
+    ? parseInt(firstBodyPage.attributes['data-probe-pass'], 10)
     : 0;
 const pageBudget =
   firstPageNode && firstPageNode.attributes
@@ -123,25 +193,45 @@ function measurePageSizes() {
     return null;
   }
 
-  const firstBody = bodyNodes[0];
-  const firstBlock = blocks[0];
+  // Measure the body area from a body section that fits on one physical page.
+  // The page wrapper can span a page boundary even when its body does not, so
+  // use the .contract-body node itself for the capacity measurement.
+  let fitBody = null;
+  for (let i = 0; i < bodyNodes.length; i += 1) {
+    if (bodyNodes[i].pages && bodyNodes[i].pages.length === 1) {
+      fitBody = bodyNodes[i];
+      break;
+    }
+  }
+
+  if (!fitBody) {
+    measureError = 'no fitting body page';
+    return null;
+  }
+
+  const fitPageNumber = pageNumberForNode(fitBody);
+  const fitBlock = blocks.find(
+    (block) => pageNumberForNode(block) === fitPageNumber
+  );
 
   if (
-    !firstBody.geometry ||
-    !firstBlock.geometry ||
-    !firstBlock.geometry.height
+    !fitBody ||
+    !fitBody.geometry ||
+    !fitBlock ||
+    !fitBlock.geometry ||
+    !fitBlock.geometry.height
   ) {
-    measureError = 'missing body geometry';
+    measureError = 'missing fitting body geometry';
     return null;
   }
 
   // Spatial geometry uses a bottom-left origin, so the top edge of a node is
   // y + height. The body section includes its top padding; remove that offset
   // so block heights can be packed directly into the available body area.
-  const bodyTop = firstBody.geometry.y + firstBody.geometry.height;
-  const firstBlockTop = firstBlock.geometry.y + firstBlock.geometry.height;
+  const bodyTop = fitBody.geometry.y + fitBody.geometry.height;
+  const firstBlockTop = fitBlock.geometry.y + fitBlock.geometry.height;
   const paddingTop = Math.max(0, bodyTop - firstBlockTop);
-  const capacity = firstBody.geometry.height - paddingTop;
+  const capacity = fitBody.geometry.height - paddingTop;
 
   if (capacity <= 0) {
     measureError = 'invalid body capacity';
@@ -165,46 +255,104 @@ function measurePageSizes() {
     );
   }
 
-  function greedySplit(pageCount) {
-    function solve(blockIndex, pageIndex) {
-      if (pageIndex === pageCount) {
-        return blockIndex === blockHeights.length ? [] : null;
+  // Keep every heading with its first following block. The unit is atomic, so
+  // a page can never end on an orphaned clause heading.
+  const units = [];
+  for (let i = 0; i < blocks.length; i += 1) {
+    if (isHeading(i)) {
+      if (i + 1 >= blocks.length || isHeading(i + 1)) {
+        measureError = 'heading has no following block';
+        return null;
       }
-
-      const remainingPages = pageCount - pageIndex;
-      const maxCount = blockHeights.length - blockIndex - (remainingPages - 1);
-      const candidates = [];
-      let used = 0;
-
-      for (let count = 1; count <= maxCount; count += 1) {
-        used += blockHeights[blockIndex + count - 1];
-        if (used > capacity) break;
-        // A page may not end with a clause heading. Keep the heading with at
-        // least the first following block.
-        if (isHeading(blockIndex + count - 1)) continue;
-        candidates.push(count);
-      }
-
-      for (let i = candidates.length - 1; i >= 0; i -= 1) {
-        const count = candidates[i];
-        const rest = solve(blockIndex + count, pageIndex + 1);
-        if (rest) return [count].concat(rest);
-      }
-
-      return null;
+      units.push({ height: blockHeights[i] + blockHeights[i + 1], blocks: 2 });
+      i += 1;
+    } else {
+      units.push({ height: blockHeights[i], blocks: 1 });
     }
-
-    return solve(0, 0);
   }
 
-  if (blockHeights.some((height) => height > capacity)) {
+  if (units.some((unit) => unit.height > capacity)) {
     measureError = 'a block is taller than the body page';
     return null;
   }
 
-  for (let pageCount = 1; pageCount <= blockHeights.length; pageCount += 1) {
-    const greedy = greedySplit(pageCount);
-    if (greedy) return greedy;
+  function splitUnitPages(pageCount) {
+    const totalUnits = units.length;
+    const sizes = new Array(pageCount).fill(0);
+
+    if (pageCount === 1) {
+      let used = 0;
+      for (let i = 0; i < totalUnits; i += 1) {
+        used += units[i].height;
+      }
+      if (used > capacity) return null;
+      sizes[0] = totalUnits;
+      return sizes;
+    }
+
+    // minIndex[r] is the earliest unit that fits in the last r pages.
+    const minIndex = new Array(pageCount).fill(totalUnits);
+    let index = totalUnits;
+    for (let r = 1; r <= pageCount; r += 1) {
+      let used = 0;
+      const start = index;
+      while (index > 0) {
+        const next = used + units[index - 1].height;
+        if (next > capacity) break;
+        used = next;
+        index -= 1;
+      }
+      if (index === start) return null;
+      minIndex[r] = index;
+    }
+
+    // Fill forward. Earlier pages get as many units as possible while still
+    // leaving a suffix that fits in the remaining pages.
+    let current = 0;
+    for (let p = 0; p < pageCount - 1; p += 1) {
+      const remainingPages = pageCount - 1 - p;
+      let used = 0;
+      let count = 0;
+      while (current + count < totalUnits - remainingPages) {
+        const next = used + units[current + count].height;
+        if (next > capacity) break;
+        used = next;
+        count += 1;
+      }
+      if (count === 0 || current + count < minIndex[remainingPages]) {
+        return null;
+      }
+      sizes[p] = count;
+      current += count;
+    }
+
+    const lastCount = totalUnits - current;
+    if (lastCount <= 0) return null;
+    let used = 0;
+    for (let i = current; i < totalUnits; i += 1) {
+      used += units[i].height;
+    }
+    if (used > capacity) return null;
+    sizes[pageCount - 1] = lastCount;
+    return sizes;
+  }
+
+  for (let pageCount = 1; pageCount <= units.length; pageCount += 1) {
+    const measuredSizes = splitUnitPages(pageCount);
+    if (!measuredSizes) continue;
+    const unitSizes = measuredSizes;
+
+    const blockSizes = [];
+    let unitIndex = 0;
+    for (let p = 0; p < unitSizes.length; p += 1) {
+      let blocksOnPage = 0;
+      for (let k = 0; k < unitSizes[p]; k += 1) {
+        blocksOnPage += units[unitIndex].blocks;
+        unitIndex += 1;
+      }
+      blockSizes.push(blocksOnPage);
+    }
+    return blockSizes;
   }
 
   measureError = 'no block split found';
@@ -408,47 +556,81 @@ if (initials.length < bodyPages.length) {
   problems.push('A body page is missing initials');
 }
 
-const overBudget = actualTotalPages > pageBudget;
+const overBudget = pageBudget > 0 && actualTotalPages > pageBudget;
 const broken = problems.length > 0 || overBudget;
 
-// Multi-page bodies always get one measurement pass. A single-page body that
-// fits is already the best layout. No font or spacing reduction is applied.
-const shouldMeasure = broken || (bodyPages.length > 1 && measurePass === 0);
+// A single-page body that overflows has no second body page to measure. Make
+// one probe render, then calculate every body page in one patch.
+if (
+  broken &&
+  bodyPages.length === 1 &&
+  blocks.length > 1 &&
+  measurePass === 0 &&
+  probePass === 0
+) {
+  return {
+    reason: 'Forcing a second body page for one measurement',
+    patch: {
+      pageSizes: [1, blocks.length - 1],
+      probePass: 1,
+    },
+  };
+}
 
-if (shouldMeasure) {
-  // A single-page seed that overflows never exposes a second body page.
-  // Force a two-page probe so the next pass can measure the body capacity.
-  if (bodyPages.length === 1 && blocks.length > 1 && measurePass === 0) {
-    const half = Math.ceil(blocks.length / 2);
+// A single body page that already fits needs no patch.
+if (
+  !broken &&
+  bodyPages.length === 1 &&
+  measurePass === 0 &&
+  probePass === 0
+) {
+  return {
+    success: true,
+    pageBudget: pageBudget > 0 ? pageBudget : actualTotalPages,
+    pageSizes: pageSizes,
+    totalPages: actualTotalPages,
+    bodyPages: bodyPages.length,
+    blocks: blocks.length,
+    schedulePages: schedules.length,
+    tocEntries: tocEntries.length,
+    initialsPages: initials.length,
+    footers: footers.length,
+    ...(fieldMap ? { fieldMap: fieldMap } : {}),
+  };
+}
+
+if ((measurePass === 0 && probePass === 0) || probePass === 1) {
+  const measured = measurePageSizes();
+
+  if (!measured) {
     return {
-      reason: 'Forcing a second body page for measurement',
-      patch: {
-        pageSizes: [half, blocks.length - half],
-        measurePass: measurePass + 1,
-      },
+      success: false,
+      reason:
+        'Measured pagination failed: ' +
+        measureError +
+        '; pageSizes=' +
+        pageSizes.join(',') +
+        '; bodyPages=' +
+        bodyPages.length +
+        '; measurePass=' +
+        measurePass +
+        '; probePass=' +
+        probePass,
     };
   }
 
-  if (measurePass < 2) {
-    const measured = measurePageSizes();
-    if (measured && !sameSizes(measured, pageSizes)) {
-      const addsPage = measured.length > bodyPages.length;
-
-      // If the current render fits, do not add a page just because the
-      // conservative solver cannot fit the same content. Rebalance within the
-      // existing page count instead.
-      if (broken || !addsPage) {
-        return {
-          reason:
-            measurePass === 0
-              ? broken
-                ? 'Content overflowed; applying measured block split'
-                : 'Applying measured occupancy split'
-              : 'Measured split still overflowed; applying revised block split',
-          patch: { pageSizes: measured, measurePass: measurePass + 1 },
-        };
-      }
-    }
+  if (!sameSizes(measured, pageSizes)) {
+    return {
+      reason:
+        probePass === 1
+          ? 'Applied final body plan after probe'
+          : 'Calculated all body page sizes in one measurement',
+      patch: {
+        pageSizes: measured,
+        measurePass: 1,
+        probePass: 0,
+      },
+    };
   }
 }
 
@@ -459,20 +641,22 @@ if (broken) {
       (measureError
         ? 'Measured pagination failed: ' + measureError
         : problems.length
-          ? problems[0] + ' after measured retry'
-          : 'Contract still exceeds its page budget after measured retry') +
+          ? problems[0] + ' after measured patch'
+          : 'Contract still exceeds its page budget after measured patch') +
       '; pageSizes=' +
       pageSizes.join(',') +
       '; bodyPages=' +
       bodyPages.length +
       '; measurePass=' +
-      measurePass,
+      measurePass +
+      '; probePass=' +
+      probePass,
   };
 }
 
 return {
   success: true,
-  pageBudget: pageBudget,
+  pageBudget: pageBudget > 0 ? pageBudget : actualTotalPages,
   pageSizes: pageSizes,
   totalPages: actualTotalPages,
   bodyPages: bodyPages.length,

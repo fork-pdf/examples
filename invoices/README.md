@@ -36,8 +36,8 @@ Part of the [ForkPDF HTML-to-PDF examples](../README.md).
 Atelier, Fieldwork, Northstar, and Ironline use the hosted ForkPDF API.
 Credentials are read from `FORKPDF_API_KEY` and `FORKPDF_PROJECT_ID`.
 
-Atelier’s stress payload runs the self-healing test in 3 attempts using measured
-page sizes only; typography and spacing stay unchanged.
+Atelier’s stress payload runs the self-healing test in 3 attempts with a measured
+`8 / 6` split, using page sizes only; typography and spacing stay unchanged.
 
 Fieldwork’s stress payload runs in 2 attempts with a measured `10 / 4` split,
 also without changing typography or spacing.

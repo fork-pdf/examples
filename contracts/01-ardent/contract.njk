@@ -135,17 +135,19 @@
   {% if blocks.length <= 4 %}
     {% set pageSizes = [blocks.length] %}
   {% else %}
-    {% set pageSizes = [] %}
-    {% set remaining = blocks.length %}
+    {# One block on page 1 guarantees a fitting body page for measurement.
+       The test case calculates the final body plan in one patch. #}
+    {% set pageSizes = [1] %}
+    {% set remaining = blocks.length - 1 %}
     {% for i in range(0, blocks.length) %}
       {% if remaining > 0 %}
         {% if remaining > 4 %}
-          {% set take = 4 %}
+          {% set pageSizes = pageSizes.concat([4]) %}
+          {% set remaining = remaining - 4 %}
         {% else %}
-          {% set take = remaining %}
+          {% set pageSizes = pageSizes.concat([remaining]) %}
+          {% set remaining = 0 %}
         {% endif %}
-        {% set pageSizes = pageSizes.concat([take]) %}
-        {% set remaining = remaining - take %}
       {% endif %}
     {% endfor %}
   {% endif %}
@@ -172,7 +174,7 @@
 <main
   class="page page--cover"
   data-page="1"
-  data-page-budget="{{ pageBudget | default(totalPages) }}"
+  data-page-budget="{{ pageBudget | default(0) }}"
   data-total-pages="{{ totalPages }}"
   data-field-map="{% if showFieldMap %}true{% else %}false{% endif %}"
   data-testid="page-1"
@@ -218,7 +220,7 @@
 <main
   class="page page--contents"
   data-page="2"
-  data-page-budget="{{ pageBudget | default(totalPages) }}"
+  data-page-budget="{{ pageBudget | default(0) }}"
   data-total-pages="{{ totalPages }}"
   data-testid="page-2"
 >
@@ -292,7 +294,8 @@
   data-page="{{ pageNumber }}"
   data-page-sizes="{{ pageSizes | join(',') }}"
   data-measure-pass="{{ measurePass | default(0) }}"
-  data-page-budget="{{ pageBudget | default(totalPages) }}"
+  data-probe-pass="{{ probePass | default(0) }}"
+  data-page-budget="{{ pageBudget | default(0) }}"
   data-total-pages="{{ totalPages }}"
   data-testid="page-{{ pageNumber }}"
 >

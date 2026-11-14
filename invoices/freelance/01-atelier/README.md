@@ -99,32 +99,33 @@ committed for the README; `render.ts` produces the PDFs only.
 
 ## Template defaults
 
-The client sends business data. The initial page seed is computed from the item
-count, so every item is always rendered:
+The client sends business data. The initial page seed is a normal invoice
+layout, so a direct render is still readable:
 
 - up to 12 items: one page
 - otherwise: 12 on page 1, 15 on continuation pages, and the remainder on the
   final page
 
-The seed always covers every item; a 50-item render uses `[12, 15, 15, 8]` and
-produces 4 pages with all 50 line items. Every multi-page render is measured. If
-the measured split would add a page while the probe already fits, the probe is
-kept; otherwise the measured split is patched.
+The test case measures the page chrome from a page that fits on one physical
+page, calculates every page capacity, packs all rows by measured row height, and
+returns one `pageSizes` patch. Each page is filled as far as the measured row
+heights allow; the final page receives the remainder plus the summary.
 
-If a single-page seed overflows, the test first forces a two-page probe so the
-continuation header is rendered, then measures the exact split. Verified with a
-9-item long-description invoice: 2 attempts, final `[5, 4]`.
+If no page in the seed fits on one physical page, the test makes one probe render
+with one row on page 1, then calculates the final split on the next pass. That is
+one probe, not a page-by-page loop.
 
 The self-healing patch can replace the seed at runtime:
 
 ```njk
 {% set pageSizes = pageSizes | default([]) %}
 {# seed: [12], then 15 per continuation page, then the remainder #}
-{% set pageBudget = pageBudget | default(totalPages) %}
+{% set pageBudget = pageBudget | default(0) %}
 ```
 
-`measurePass` starts at `0` and is patched alongside `pageSizes`, so the test can
-remeasure once before giving up.
+`measurePass` and `probePass` start at `0`. The test sets `measurePass: 1` on
+the single final patch. If that render still fails, the test returns a hard
+failure instead of guessing again.
 
 The template slices `items`, calculates each page subtotal, and formats carried
 and brought-forward totals with `toLocaleString`. The long and stress payloads
@@ -140,7 +141,7 @@ All payloads use the same template and table structure. Each line item carries
 |---|---:|---:|---|
 | `data.short.json` | 5 | 1 | full header + Billed to / Project |
 | `data.balanced.json` | 7 | 1 | full header + Billed to / Project |
-| `data.long.json` | 35 | 3 | 12 / 14 / 9 rows, measured, carried/brought forward |
+| `data.long.json` | 35 | 3 | 12 / 15 / 8 rows, measured, carried/brought forward |
 | `data.stress.json` | 14 | 2 | long descriptions; measured 8 / 6 split |
 
 ## Why this needs ForkPDF
@@ -159,49 +160,40 @@ rows from the new slices.
 ## Self-healing proof
 
 One independent `testcase.js` is passed to every render. It is not generated per
-variant and hardcodes no row or page counts. It reads the page budget and page
-sizes from the rendered page and checks:
+variant and hardcodes no row or page counts. It reads the page plan from the
+rendered page and checks:
 
 - the invoice stays within its page budget
 - totals, payment, and footer share the last line item's page
 - each carried-forward row continues on the next page as brought forward
 
 The test uses measured pagination only. It does not reduce font size or table
-spacing. First it measures the rendered spatial geometry and returns a page
-split:
+spacing. It measures the page chrome from a page that fits on one physical page,
+then returns the complete page plan in one patch:
 
 ```js
 return {
-  reason: 'Content overflowed; applying measured page split',
-  patch: { pageSizes: [9, 5] }
-};
-```
-
-If the revised layout still overflows, the test remeasures once from that layout
-and returns a revised split:
-
-```js
-return {
-  reason: 'Measured split still overflowed; applying revised page split',
-  patch: { pageSizes: [8, 6] }
+  reason: 'Calculated all page sizes in one measurement',
+  patch: { pageSizes: [8, 6], measurePass: 1 }
 };
 ```
 
 The measurement uses:
 
-- `tr.item-row` height in PDF points
-- the continuation-page body height
-- the summary block height
-- brought/carried row heights
-- header and project block heights
+- `tr.item-row` advances in PDF points, measured top-to-top on the same template
+  page so collapsed borders are not counted twice
+- first-page chrome, continuation header, footer row, summary block, and
+  brought/carried row heights
+- a safety margin in PDF points
 
-It partitions rows into non-empty pages, applies a safety margin, and returns the
-first valid split. The template then re-slices `items` and recalculates the
-carries.
+It partitions all rows into non-empty pages in one solve, filling each page as
+far as the measured row heights allow. The template re-slices `items` and
+recalculates the carries. A failed final render returns a hard error instead of
+trying another patch.
 
-The stress payload has 14 rows with long project and item descriptions. The
-default count split overflows, the first measured split still overflows, and the
-revised split passes on the third attempt:
+The stress payload has 14 rows with long project and item descriptions. The seed
+does not expose a fitting page, so the test uses one probe render, then applies
+the final split:
 
 ```text
 stress: 3 attempt(s)
@@ -220,10 +212,11 @@ testResults {
 No font size or table spacing is reduced. Carry-forward pagination handles the
 overflow, so the stress typography matches the other three payloads.
 
-Short and balanced complete in **1 attempt**. Long and stress use the measured
-second pass (**2 and 3 attempts**). The long payload's measured split is
-12 / 14 / 9. This is the real Tier-1 self-healing loop:
-measured pagination only, with no fixed row counts.
+Short and balanced complete in **1 attempt**. `data.long.json` also completes in
+**1 attempt** because its seed split already matches the measured split. Stress
+uses **3 attempts** because of the one fitting-page probe. The long payload's
+measured split is 12 / 15 / 8. This is measured pagination only, with no fixed
+row counts.
 
 ![Stress page 1](output/atelier-stress-page-1.png)
 
@@ -237,8 +230,8 @@ Carry-forward values for the long payload:
 | Page | Rows | Brought forward | Carried forward |
 |---|---:|---:|---:|
 | 1 | 12 | — | £39,010.00 |
-| 2 | 14 | £39,010.00 | £112,140.00 |
-| 3 | 9 | £112,140.00 | — |
+| 2 | 15 | £39,010.00 | £112,140.00 |
+| 3 | 8 | £112,140.00 | — |
 
 Final subtotal: **£172,250.00**.
 

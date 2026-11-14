@@ -82,19 +82,18 @@ from the entries.
 
 ## Pagination
 
-The template seeds a measurement probe from `entries.length`:
+The template seeds a normal invoice layout from `entries.length`:
 
 - up to 12 entries: one page
 - otherwise: 12 on page 1, 14 on continuation pages, and the remainder on the
   final page
 
-This always covers every entry and guarantees a continuation page when the
-invoice needs one. Every multi-page render then gets a measurement pass: the
-test measures row heights and page capacities, applies a greedy fill, and
-patches `pageSizes` for the final pass. Earlier pages are filled first; the last
-page receives the remainder plus totals/payment. If the measured split would add
-a page while the probe already fits, the probe is kept. Single-page invoices
-that fit are already final.
+The test measures the page chrome from a page that fits on one physical page,
+calculates every page capacity, packs all entries by measured row height, and
+returns one `pageSizes` patch. Each page is filled as far as the measured row
+heights allow; the final page receives the remainder plus totals/payment. The
+seed is not the final layout; the test case owns the page plan. Single-page
+invoices that fit are already final.
 
 The final splits are measured, not hardcoded:
 
@@ -109,8 +108,10 @@ the rendered row geometry and re-renders with the measured split.
 
 Verified edge cases:
 
-- 9 long entries → 2 attempts, final `[5, 4]`, 2 pages
-- 50 entries → 4 pages, all 50 rows, 2 attempts, final `[14, 18, 17, 1]`
+- 9 long entries → one probe render when the seed exposes no fitting page, then
+  the final measured split
+- 50 entries → all 50 rows, filled page by page with the remainder on the last
+  page
 
 ## Self-healing proof
 
@@ -120,14 +121,14 @@ geometry, checks page budget, summary placement, and carry rows, and patches onl
 
 ```js
 return {
-  reason: 'Content overflowed; applying measured page split',
-  patch: { pageSizes: [10, 4] }
+  reason: 'Calculated all page sizes in one measurement',
+  patch: { pageSizes: [10, 4], measurePass: 1 }
 };
 ```
 
 No font size or spacing is reduced. If a one-page seed overflows before a
-continuation header exists, the test forces a two-page probe, then measures the
-exact split.
+continuation header exists, the test makes one probe render, then calculates the
+final split on the next pass.
 
 Stress result:
 
@@ -146,7 +147,7 @@ testResults {
 ```
 
 The standard and retainer payloads complete in **1 attempt**; long and stress use
-the measured second pass (**2 attempts**).
+one measurement patch (**2 attempts** each).
 
 ![Stress page 1](output/fieldwork-stress-page-1.png)
 

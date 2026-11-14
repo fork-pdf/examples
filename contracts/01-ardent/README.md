@@ -71,13 +71,13 @@ merged into the HTML before rendering, so Nunjucks works in both files.
 | Payload | Document | Blocks | Body pages | Total pages | Schedules | Final body split |
 |---|---|---:|---:|---:|---:|---|
 | `data.nda.json` | Mutual NDA | 27 | 2 | 5 | 0 | `[17, 10]` |
-| `data.msa.json` | Master Services Agreement | 80 | 5 | 10 | 2 | `[17, 16, 16, 17, 14]` |
+| `data.msa.json` | Master Services Agreement | 80 | 5 | 10 | 2 | `[17, 16, 18, 16, 13]` |
 | `data.sow.json` | Statement of Work | 25 | 2 | 7 | 2 | `[16, 9]` |
-| `data.stress.json` | Long-form MSA | 101 | 6 | 12 | 3 | `[17, 16, 16, 17, 19, 16]` |
+| `data.stress.json` | Long-form MSA | 101 | 6 | 12 | 3 | `[17, 16, 18, 16, 18, 16]` |
 
-Every multi-page payload takes two attempts: a conservative first-pass probe,
-followed by the measured best-fit render. NDA, MSA, SOW, and stress all finish on
-the second attempt.
+Every multi-page payload takes two attempts: a measurement probe with one block
+on the first body page, followed by the complete measured body plan. NDA, MSA,
+SOW, and stress all finish on the second attempt.
 
 ## Page architecture
 
@@ -96,10 +96,11 @@ the execution page are included in the same numbering sequence.
 
 ## Self-healing
 
-The first pass seeds four content blocks per body page. That is deliberate: it is
-a measurement probe, not the final layout. `testcase.js` measures the actual
-height of every `[data-block]` node and the body area, then greedily packs blocks
-into the fewest pages.
+The first pass seeds one content block on the first body page and four on each
+continuation page. That is deliberate: it gives the test a body section that fits
+on one physical page without using a multi-page bounding box. `testcase.js`
+measures the actual height of every `[data-block]` node and the body area, then
+packs all blocks into the fewest pages in one patch.
 
 It enforces:
 
@@ -118,8 +119,8 @@ spacing reduction is applied.
 
 ```js
 return {
-  reason: 'Applying measured occupancy split',
-  patch: { pageSizes: [17, 16, 16, 17, 14], measurePass: 1 }
+  reason: 'Calculated all body page sizes in one measurement',
+  patch: { pageSizes: [17, 16, 18, 16, 13], measurePass: 1 }
 };
 ```
 
