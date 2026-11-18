@@ -68,12 +68,12 @@ body {
   padding: var(--page-pad-top) var(--page-pad-x) var(--page-pad-bottom);
   display: grid;
   grid-template-rows:
-    28mm                         /* header */
-    minmax(44mm, auto)           /* page intro */
+    28mm                          /* header */
+    minmax(44mm, auto)            /* page intro */
     minmax(var(--items-min), 1fr) /* line items */
-    48mm                         /* totals */
-    38mm                         /* payment */
-    8mm;                         /* footer */
+    minmax(48mm, auto)            /* totals */
+    minmax(38mm, auto)            /* payment */
+    8mm;                          /* footer */
   background: var(--paper);
   color: var(--ink);
   font-size: var(--body-size);
@@ -719,17 +719,17 @@ body {
 
 .page[data-layout='multi-page'].page--last .invoice-summary {
   margin-top: auto;
-  height: 86mm;
+  min-height: 86mm;
   display: grid;
-  grid-template-rows: 48mm 38mm;
+  grid-template-rows: minmax(48mm, auto) minmax(38mm, auto);
 }
 
 .page[data-layout='multi-page'].page--last .invoice-summary .totals {
-  height: 48mm;
+  min-height: 48mm;
 }
 
 .page[data-layout='multi-page'].page--last .invoice-summary .payment {
-  height: 38mm;
+  min-height: 38mm;
 }
 
 /* --------------------------------------------------------------------------

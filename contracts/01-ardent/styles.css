@@ -73,7 +73,7 @@ body {
 }
 
 .page--cover {
-  grid-template-rows: 14mm minmax(0, 1fr) 28mm 10mm;
+  grid-template-rows: 14mm minmax(0, 1fr) minmax(28mm, auto) 10mm;
 }
 
 .page--contents {

@@ -69,12 +69,12 @@ body {
   padding: var(--page-pad-top) var(--page-pad-x) var(--page-pad-bottom);
   display: grid;
   grid-template-rows:
-    28mm                          /* header */
-    48mm                          /* project / contract intro */
+    28mm                           /* header */
+    minmax(48mm, auto)             /* project / contract intro */
     minmax(var(--items-min), 1fr)  /* schedule of values */
-    52mm                          /* totals */
-    36mm                          /* approval */
-    8mm;                          /* footer */
+    minmax(52mm, auto)             /* totals */
+    minmax(36mm, auto)             /* approval */
+    8mm;                           /* footer */
   background: var(--paper);
   color: var(--ink);
   font-size: var(--body-size);
@@ -718,7 +718,7 @@ body {
 .page[data-layout='multi-page'] {
   grid-template-rows:
     28mm
-    48mm
+    minmax(48mm, auto)
     minmax(0, 1fr)
     8mm;
   overflow: visible;
@@ -741,17 +741,17 @@ body {
 
 .page[data-layout='multi-page'].page--last .invoice-summary {
   margin-top: auto;
-  height: 88mm;
+  min-height: 88mm;
   display: grid;
-  grid-template-rows: 52mm 36mm;
+  grid-template-rows: minmax(52mm, auto) minmax(36mm, auto);
 }
 
 .page[data-layout='multi-page'].page--last .invoice-summary .totals {
-  height: 52mm;
+  min-height: 52mm;
 }
 
 .page[data-layout='multi-page'].page--last .invoice-summary .approval {
-  height: 36mm;
+  min-height: 36mm;
 }
 
 /* --------------------------------------------------------------------------

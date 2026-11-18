@@ -122,7 +122,7 @@ no font, padding, or density reduction is applied.
 ```js
 return {
   reason: 'Calculated all page sizes in one measurement',
-  patch: { pageSizes: [15, 1], measurePass: 1 }
+  patch: { pageSizes: [13, 1], measurePass: 1 }
 };
 ```
 

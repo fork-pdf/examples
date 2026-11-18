@@ -142,7 +142,7 @@ All payloads use the same template and table structure. Each line item carries
 | `data.short.json` | 5 | 1 | full header + Billed to / Project |
 | `data.balanced.json` | 7 | 1 | full header + Billed to / Project |
 | `data.long.json` | 35 | 3 | 12 / 15 / 8 rows, measured, carried/brought forward |
-| `data.stress.json` | 14 | 2 | long descriptions; measured 8 / 6 split |
+| `data.stress.json` | 14 | 2 | long descriptions; measured 7 / 7 split |
 
 ## Why this needs ForkPDF
 
@@ -174,7 +174,7 @@ then returns the complete page plan in one patch:
 ```js
 return {
   reason: 'Calculated all page sizes in one measurement',
-  patch: { pageSizes: [8, 6], measurePass: 1 }
+  patch: { pageSizes: [7, 7], measurePass: 1 }
 };
 ```
 
@@ -200,7 +200,7 @@ stress: 3 attempt(s)
 testResults {
   success: true,
   pageBudget: 2,
-  pageSizes: [8, 6],
+  pageSizes: [7, 7],
   totalPages: 2,
   lineItems: 14,
   carriedRows: 1,
